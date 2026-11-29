@@ -172,7 +172,7 @@ export const DEFAULT_SHORTCUTS: KeyboardShortcut[] = [
   { id: 'nav-down', key: 'ArrowDown', description: 'Navigate to next task' },
   { id: 'nav-prev-list', key: '[', meta: true, description: 'Go to previous list' },
   { id: 'nav-next-list', key: ']', meta: true, description: 'Go to next list' },
-  { id: 'toggle-sidebar', key: 'e', meta: true, description: 'Toggle sidebar' },
+  { id: 'toggle-sidebar', key: 's', meta: true, shift: true, description: 'Toggle sidebar' },
 ];
 
 export const TASK_LIST_INDENT_SHIFT_SIZE = 28;

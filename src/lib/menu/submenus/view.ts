@@ -187,7 +187,7 @@ export const createViewSubmenu = async ({
         await MenuItem.new({
           id: 'toggle-sidebar',
           text: sidebarCollapsed ? 'Show Sidebar' : 'Hide Sidebar',
-          accelerator: getAcceleratorOrDefault(shortcuts, 'toggle-sidebar', 'CmdOrCtrl+E'),
+          accelerator: getAcceleratorOrDefault(shortcuts, 'toggle-sidebar', 'CmdOrCtrl+Shift+S'),
           enabled: isAppActionEnabled(),
           action: () => {
             emit(MENU_EVENTS.TOGGLE_SIDEBAR);
