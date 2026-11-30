@@ -60,7 +60,7 @@
     "@vitejs/plugin-react": "^6.0.5",
     "@vitest/coverage-v8": "^4.1.10",
     "@xmldom/xmldom": "^0.9.10",
-    "jsdom": "^30.0.1",
+    "jsdom": "^31.0.1",
     "lint-staged": "^17.3.0",
     "tailwindcss": "^4.3.3",
     "typescript": "^7.0.2",
