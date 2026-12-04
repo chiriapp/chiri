@@ -1,4 +1,4 @@
-import type { DragEventHandler, ReactNode } from 'react';
+import type { DragEventHandler, ReactNode, Ref } from 'react';
 
 interface ModalBackdropProps {
   children: ReactNode;
@@ -8,6 +8,8 @@ interface ModalBackdropProps {
   onDragLeave?: DragEventHandler<HTMLDivElement>;
   className?: string;
   backdropClassName?: string;
+  /** the dim element, e.g. to read how far its fade-in got before the layer closes */
+  dimRef?: Ref<HTMLDivElement>;
   zIndex?: string;
   animate?: boolean;
   animateFromDimmed?: boolean;
@@ -28,6 +30,7 @@ export const ModalBackdrop = ({
   onDragLeave,
   className = '',
   backdropClassName = 'bg-black/50',
+  dimRef,
   zIndex = 'z-60',
   animate = true,
   animateFromDimmed = false,
@@ -43,6 +46,7 @@ export const ModalBackdrop = ({
     onDragLeave={onDragLeave}
   >
     <div
+      ref={dimRef}
       aria-hidden="true"
       className={`pointer-events-none absolute inset-0 ${backdropClassName}`}
     />

@@ -83,7 +83,7 @@ export const ModalWrapper = ({
   dialogAnimationDelayMs = 0,
   className,
 }: ModalWrapperProps) => {
-  const { isAnyModalOpen } = useModalState();
+  const { isAnyModalOpen, registerBackdropLayer, fadeOutBackdrop } = useModalState();
   const previousIsOpenRef = useRef(false);
   const animateBackdropRef = useRef(false);
   const pendingNestedBackdropRef = useRef(false);
@@ -122,6 +122,29 @@ export const ModalWrapper = ({
     onClose();
   };
 
+  const backdropDimRef = useRef<HTMLDivElement>(null);
+  const backdropFadeConfigRef = useRef({ animateBackdrop, zIndex, backdropClassName });
+  backdropFadeConfigRef.current = { animateBackdrop, zIndex, backdropClassName };
+
+  // the dim belongs to this layer, so it would leave with it: hand it over for one fade
+  useLayoutEffect(() => {
+    if (!isOpen) return;
+
+    registerBackdropLayer();
+
+    return () => {
+      const config = backdropFadeConfigRef.current;
+      if (!config.animateBackdrop) return;
+
+      const dim = backdropDimRef.current;
+      fadeOutBackdrop({
+        zIndex: config.zIndex,
+        backdropClassName: config.backdropClassName,
+        startOpacity: dim ? window.getComputedStyle(dim).opacity || undefined : undefined,
+      });
+    };
+  }, [isOpen, registerBackdropLayer, fadeOutBackdrop]);
+
   // WebKit can keep showing the cursor from the element that opened the modal
   // until the mouse moves, even when the modal now sits under the pointer
   useResetStaleCursorOnLayerOpen(isOpen);
@@ -157,6 +180,7 @@ export const ModalWrapper = ({
     <ModalBackdrop
       className="cursor-default p-4"
       backdropClassName={backdropClassName}
+      dimRef={backdropDimRef}
       zIndex={zIndex}
       animate={animateBackdropRef.current || isNestedModalOpen}
       animateFromDimmed={animateBackdrop && !animateBackdropRef.current && !isNestedModalOpen}

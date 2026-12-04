@@ -86,6 +86,7 @@ export const importSettings = (json: string, defaultState: SettingsState): Setti
       'allDayReminderNotificationsEnabled',
       'taskListDensity',
       'taskTitleLines',
+      'newTaskReveal',
       'defaultTagColor',
       'defaultCalendarColor',
       'quietHoursEnabled',
