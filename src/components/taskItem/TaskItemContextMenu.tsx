@@ -47,7 +47,6 @@ export const TaskItemContextMenu = ({
   contextMenu,
   onClose,
   setContextMenu,
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Single and multi-task menus intentionally share the same action surface.
 }: TaskItemContextMenuProps) => {
   const { data: tasks = [] } = useTasks();
   const { selectedTaskIds, clearSelection } = useTaskSelection();
@@ -363,7 +362,7 @@ export const TaskItemContextMenu = ({
                 className="flex w-full items-center gap-2 rounded-b-md px-3 py-2 text-semantic-error text-sm outline-hidden hover:bg-semantic-error/15 focus-visible:ring-2 focus-visible:ring-semantic-error focus-visible:ring-inset"
               >
                 <Trash2 className="h-4 w-4" />
-                {isMultiTaskContext ? 'Delete selected tasks' : 'Delete'}
+                Delete
               </button>
             </>
           )}
