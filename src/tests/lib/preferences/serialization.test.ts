@@ -172,3 +172,38 @@ describe('snooze duration limits', () => {
     expect(imported?.notificationActions.snoozeDurations[0].value).toBe(52);
   });
 });
+
+describe('task list scrolling', () => {
+  it('round-trips the new task reveal preference', async () => {
+    const { exportSettings, importSettings } = await import('$lib/preferences/serialization');
+    const { defaultState } = await import('$context/settingsDefaults');
+
+    const imported = importSettings(
+      exportSettings({ ...defaultState, newTaskReveal: 'highlight' }),
+      defaultState,
+    );
+
+    expect(imported?.newTaskReveal).toBe('highlight');
+  });
+
+  it('scrolls to new tasks when importing older settings', async () => {
+    const { importSettings } = await import('$lib/preferences/serialization');
+    const { defaultState } = await import('$context/settingsDefaults');
+
+    const imported = importSettings(JSON.stringify({ version: 1 }), defaultState);
+
+    expect(imported?.newTaskReveal).toBe('scroll');
+  });
+
+  it('falls back to scrolling for an unknown new task reveal', async () => {
+    const { importSettings } = await import('$lib/preferences/serialization');
+    const { defaultState } = await import('$context/settingsDefaults');
+
+    const imported = importSettings(
+      JSON.stringify({ version: 1, newTaskReveal: 'pulse' }),
+      defaultState,
+    );
+
+    expect(imported?.newTaskReveal).toBe('scroll');
+  });
+});

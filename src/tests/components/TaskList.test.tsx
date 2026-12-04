@@ -6,14 +6,18 @@ import type { FlattenedTask } from '$types/store/tasks';
 
 const taskListMocks = vi.hoisted(() => ({
   activeView: 'tasks',
+  createdTask: null as FlattenedTask | null,
   createTask: vi.fn(),
+  highlightTask: vi.fn(),
+  highlightedTaskId: null as string | null,
   isEmpty: false,
+  newTaskReveal: 'scroll' as 'off' | 'scroll' | 'highlight',
   searchQuery: '',
   selectedTaskId: null as string | null,
   taskCount: 3400,
 }));
 
-const tasks: FlattenedTask[] = Array.from({ length: 3400 }, (_, index) => ({
+const makeTask = (index: number): FlattenedTask => ({
   id: `task-${index}`,
   uid: `uid-${index}`,
   title: `Task ${index}`,
@@ -29,7 +33,9 @@ const tasks: FlattenedTask[] = Array.from({ length: 3400 }, (_, index) => ({
   synced: true,
   ancestorIds: [],
   depth: 0,
-}));
+});
+
+const tasks: FlattenedTask[] = Array.from({ length: 3400 }, (_, index) => makeTask(index));
 
 const measureElement = vi.fn();
 const resizeItem = vi.fn();
@@ -85,12 +91,16 @@ vi.mock('$components/taskItem/TaskItem', () => ({
 }));
 
 vi.mock('$context/taskHighlightContext', () => ({
-  useTaskHighlight: () => ({ highlightedTaskId: null }),
+  useTaskHighlight: () => ({
+    highlightedTaskId: taskListMocks.highlightedTaskId,
+    highlightTask: taskListMocks.highlightTask,
+  }),
 }));
 
 vi.mock('$context/settingsContext', () => ({
   useSettingsStore: () => ({
     keyboardShortcuts: [{ id: 'new-task', key: 'n', meta: true, description: 'Create new task' }],
+    newTaskReveal: taskListMocks.newTaskReveal,
   }),
 }));
 
@@ -118,7 +128,12 @@ vi.mock('$hooks/queries/useVisibleTasks', () => ({
     {
       key: 'all',
       label: 'All tasks',
-      tasks: taskListMocks.isEmpty ? [] : tasks.slice(0, taskListMocks.taskCount),
+      tasks: taskListMocks.isEmpty
+        ? []
+        : [
+            ...tasks.slice(0, taskListMocks.taskCount),
+            ...(taskListMocks.createdTask ? [taskListMocks.createdTask] : []),
+          ],
     },
   ],
 }));
@@ -165,6 +180,28 @@ vi.mock('$utils/platform', () => ({
   isMacPlatform: () => true,
 }));
 
+const submitQuickAdd = async (input: HTMLInputElement, title: string) => {
+  const inputValueSetter = Object.getOwnPropertyDescriptor(
+    window.HTMLInputElement.prototype,
+    'value',
+  )?.set;
+
+  await act(async () => {
+    inputValueSetter?.call(input, title);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+  });
+};
+
+// the store publishes the created task before the mutation settles
+const mockCreateTaskPublishingTask = () => {
+  taskListMocks.createTask.mockImplementation((_input, { onSuccess }) => {
+    const createdTask = makeTask(3400);
+    taskListMocks.createdTask = createdTask;
+    onSuccess(createdTask);
+  });
+};
+
 const stubRowGeometry = ({
   rowHeight,
   viewportHeight,
@@ -189,8 +226,11 @@ describe('TaskList virtualization', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     taskListMocks.activeView = 'tasks';
+    taskListMocks.createdTask = null;
     taskListMocks.createTask = vi.fn();
+    taskListMocks.highlightedTaskId = null;
     taskListMocks.isEmpty = false;
+    taskListMocks.newTaskReveal = 'scroll';
     taskListMocks.searchQuery = '';
     taskListMocks.selectedTaskId = null;
     taskListMocks.taskCount = 3400;
@@ -289,6 +329,14 @@ describe('TaskList virtualization', () => {
     expect(scrollToIndex).toHaveBeenCalledWith(3000, { align: 'auto' });
   });
 
+  it('centres a highlighted task, where the highlight reads best', async () => {
+    taskListMocks.highlightedTaskId = 'task-3000';
+
+    await act(async () => root.render(<TaskList />));
+
+    expect(scrollToIndex).toHaveBeenCalledWith(3000, { align: 'center' });
+  });
+
   it('does not scroll again when the list re-renders with the same selection', async () => {
     taskListMocks.selectedTaskId = 'task-3000';
     await act(async () => root.render(<TaskList />));
@@ -330,18 +378,55 @@ describe('TaskList virtualization', () => {
     expect(input).not.toBeNull();
     expect(container.textContent).toContain('No tasks match this filter');
 
-    const inputValueSetter = Object.getOwnPropertyDescriptor(
-      window.HTMLInputElement.prototype,
-      'value',
-    )?.set;
-    await act(async () => {
-      inputValueSetter?.call(input, '  Filter task  ');
-      input?.dispatchEvent(new Event('input', { bubbles: true }));
-      input?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
-    });
+    if (!input) throw new Error('quick-add field is missing');
+    await submitQuickAdd(input, '  Filter task  ');
 
-    expect(taskListMocks.createTask).toHaveBeenCalledWith({ title: 'Filter task' });
-    expect(input?.value).toBe('');
+    expect(taskListMocks.createTask).toHaveBeenCalledWith(
+      { title: 'Filter task' },
+      { onSuccess: expect.any(Function) },
+    );
+    expect(input.value).toBe('');
+  });
+
+  it('reveals a task added from the quick-add field', async () => {
+    mockCreateTaskPublishingTask();
+
+    await act(async () => root.render(<TaskList />));
+
+    const input = container.querySelector<HTMLInputElement>('#add-task-input');
+    if (!input) throw new Error('quick-add field is missing');
+    await submitQuickAdd(input, 'Task 3400');
+
+    // the new task is far past the rows the virtualizer has mounted
+    expect(container.querySelector('[data-task-id="task-3400"]')).toBeNull();
+    expect(scrollToIndex.mock.calls).toEqual([[3400, { align: 'auto' }]]);
+  });
+
+  it('leaves the list alone when new tasks are set to stay put', async () => {
+    taskListMocks.newTaskReveal = 'off';
+    mockCreateTaskPublishingTask();
+
+    await act(async () => root.render(<TaskList />));
+
+    const input = container.querySelector<HTMLInputElement>('#add-task-input');
+    if (!input) throw new Error('quick-add field is missing');
+    await submitQuickAdd(input, 'Task 3400');
+
+    expect(scrollToIndex).not.toHaveBeenCalled();
+    expect(taskListMocks.highlightTask).not.toHaveBeenCalled();
+  });
+
+  it('highlights a task added from the quick-add field', async () => {
+    taskListMocks.newTaskReveal = 'highlight';
+    mockCreateTaskPublishingTask();
+
+    await act(async () => root.render(<TaskList />));
+
+    const input = container.querySelector<HTMLInputElement>('#add-task-input');
+    if (!input) throw new Error('quick-add field is missing');
+    await submitQuickAdd(input, 'Task 3400');
+
+    expect(taskListMocks.highlightTask).toHaveBeenCalledWith('task-3400');
   });
 
   it('does not show the quick-add field in Recently Deleted', async () => {

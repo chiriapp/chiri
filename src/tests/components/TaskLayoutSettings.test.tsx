@@ -11,6 +11,7 @@ const mockSetEditorFieldOrder = vi.fn();
 const mockSetTaskBadgeVisibility = vi.fn();
 const mockSetTaskBadgeOrder = vi.fn();
 const mockSetTaskTitleLines = vi.fn();
+const mockSetNewTaskReveal = vi.fn();
 
 const mockStore = {
   editorFieldVisibility: { ...defaultState.editorFieldVisibility },
@@ -25,6 +26,8 @@ const mockStore = {
   setTaskListDensity: vi.fn(),
   taskTitleLines: defaultState.taskTitleLines,
   setTaskTitleLines: mockSetTaskTitleLines,
+  newTaskReveal: defaultState.newTaskReveal,
+  setNewTaskReveal: mockSetNewTaskReveal,
 };
 
 vi.mock('$context/settingsContext', () => ({
@@ -135,5 +138,24 @@ describe('task layout settings resets', () => {
 
     await act(async () => multipleLinesButton?.click());
     expect(mockSetTaskTitleLines).toHaveBeenCalledWith('multiple');
+  });
+
+  it('updates what the list does with a new task', async () => {
+    await act(async () => root.render(<TaskListLayoutSettings />));
+
+    const select = container.querySelector<HTMLSelectElement>('select');
+    expect(select?.value).toBe('scroll');
+
+    if (!select) throw new Error('new task select is missing');
+    const valueSetter = Object.getOwnPropertyDescriptor(
+      window.HTMLSelectElement.prototype,
+      'value',
+    )?.set;
+    await act(async () => {
+      valueSetter?.call(select, 'highlight');
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+
+    expect(mockSetNewTaskReveal).toHaveBeenCalledWith('highlight');
   });
 });

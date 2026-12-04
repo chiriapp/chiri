@@ -81,6 +81,7 @@ export const defaultState: SettingsState = {
   showCursorPointers: true,
   taskListDensity: 'comfortable',
   taskTitleLines: 'one',
+  newTaskReveal: 'scroll',
   defaultTagColor: 'accent',
   defaultCalendarColor: 'accent',
   quietHoursEnabled: false,

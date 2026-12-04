@@ -10,7 +10,11 @@ import type {
   TaskBadgeKey,
   TaskBadgeVisibility,
 } from '$types/settings/categories/editor';
-import type { TaskListDensity, TaskTitleLines } from '$types/settings/categories/layout';
+import type {
+  NewTaskReveal,
+  TaskListDensity,
+  TaskTitleLines,
+} from '$types/settings/categories/layout';
 import type { DefaultLaunchView, SidebarSectionKey } from '$types/settings/categories/navigation';
 import type { NetworkProxyMode } from '$types/settings/categories/network';
 import type { DateFormat, StartOfWeek, TimeFormat } from '$types/settings/categories/region';
@@ -301,6 +305,10 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
     (lines: TaskTitleLines) => settingsStore.setTaskTitleLines(lines),
     [],
   );
+  const setNewTaskReveal = useCallback(
+    (reveal: NewTaskReveal) => settingsStore.setNewTaskReveal(reveal),
+    [],
+  );
   const setDefaultTagColor = useCallback(
     (color: string) => settingsStore.setDefaultTagColor(color),
     [],
@@ -476,6 +484,7 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
     setShowCursorPointers,
     setTaskListDensity,
     setTaskTitleLines,
+    setNewTaskReveal,
     setDefaultTagColor,
     setDefaultCalendarColor,
     setQuietHoursEnabled,

@@ -1,28 +1,31 @@
 import type { Virtualizer } from '@tanstack/react-virtual';
 import { type RefObject, useLayoutEffect, useRef } from 'react';
 
-interface UseSelectedTaskScrollOptions {
+interface UseTaskRowScrollOptions {
   taskId: string | null;
   rowIndex: number | undefined;
   lastRowIndex: number;
+  /** `center` asks for a deliberate "here it is"; `auto` only moves as far as the row needs */
+  align?: 'auto' | 'center';
   virtualizer: Virtualizer<HTMLDivElement, Element>;
   scrollElementRef: RefObject<HTMLDivElement | null>;
   contentRef: RefObject<HTMLDivElement | null>;
 }
 
 /**
- * keeps the selected or highlighted task in view, scrolling to it in the same
- * commit as the selection: a scroll that lands one paint later reads as the list
- * jumping on its own
+ * reveals a task's row in the list, scrolling to it in the same commit as the change
+ * that asked for it: a scroll that lands one paint later reads as the list jumping
+ * on its own
  */
-export const useSelectedTaskScroll = ({
+export const useTaskRowScroll = ({
   taskId,
   rowIndex,
   lastRowIndex,
+  align = 'auto',
   virtualizer,
   scrollElementRef,
   contentRef,
-}: UseSelectedTaskScrollOptions) => {
+}: UseTaskRowScrollOptions) => {
   const scrolledTaskIdRef = useRef<string | null>(null);
 
   useLayoutEffect(() => {
@@ -30,8 +33,8 @@ export const useSelectedTaskScroll = ({
       scrolledTaskIdRef.current = null;
       return;
     }
-    // rows can land after a selection is restored (tasks still loading), so only
-    // remember a task once its row exists
+    // rows can land after a reveal is requested (tasks still loading, a creation
+    // still being published), so only remember a task once its row exists
     if (rowIndex === undefined || scrolledTaskIdRef.current === taskId) return;
     scrolledTaskIdRef.current = taskId;
 
@@ -49,7 +52,7 @@ export const useSelectedTaskScroll = ({
       virtualizer.resizeItem(virtualizer.indexFromElement(row), height);
     }
 
-    virtualizer.scrollToIndex(rowIndex, { align: 'auto' });
+    virtualizer.scrollToIndex(rowIndex, { align });
 
     // a half-visible last row reads as a card cut in half, so a click on one of the
     // final rows shows the end of the list instead; anything further up has no
@@ -71,5 +74,5 @@ export const useSelectedTaskScroll = ({
     if (visibleHeight <= lastRowRect.bottom - viewportBottom) return;
 
     virtualizer.scrollToIndex(lastRowIndex, { align: 'end' });
-  }, [contentRef, lastRowIndex, rowIndex, scrollElementRef, taskId, virtualizer]);
+  }, [align, contentRef, lastRowIndex, rowIndex, scrollElementRef, taskId, virtualizer]);
 };

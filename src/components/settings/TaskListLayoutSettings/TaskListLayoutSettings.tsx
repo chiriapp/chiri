@@ -1,9 +1,14 @@
 import AlignJustify from 'lucide-react/icons/align-justify';
 import LayoutList from 'lucide-react/icons/layout-list';
 import type { ReactNode } from 'react';
+import { Select } from '$components/Select';
 import { TaskListLayoutSettingsDensityPreview } from '$components/settings/TaskListLayoutSettings/TaskListLayoutSettingsDensityPreview';
 import { useSettingsStore } from '$context/settingsContext';
-import type { TaskListDensity, TaskTitleLines } from '$types/settings/categories/layout';
+import type {
+  NewTaskReveal,
+  TaskListDensity,
+  TaskTitleLines,
+} from '$types/settings/categories/layout';
 
 const DENSITY_OPTIONS: { value: TaskListDensity; label: string; icon: ReactNode }[] = [
   { value: 'comfortable', label: 'Comfortable', icon: <LayoutList className="h-4 w-4" /> },
@@ -13,6 +18,12 @@ const DENSITY_OPTIONS: { value: TaskListDensity; label: string; icon: ReactNode 
 const TITLE_LINE_OPTIONS: { value: TaskTitleLines; label: string }[] = [
   { value: 'one', label: 'Single line' },
   { value: 'multiple', label: 'Multiple lines' },
+];
+
+const NEW_TASK_REVEAL_OPTIONS: { value: NewTaskReveal; label: string }[] = [
+  { value: 'off', label: "Don't jump" },
+  { value: 'scroll', label: 'Scroll to it' },
+  { value: 'highlight', label: 'Scroll and highlight' },
 ];
 
 const SWITCHER_CLASS =
@@ -29,8 +40,14 @@ const INLINE_SWITCHER_INACTIVE =
   'border-transparent bg-surface-100 text-surface-500 hover:bg-surface-100 hover:text-surface-700 dark:bg-surface-700/50 dark:text-surface-400 dark:hover:bg-surface-700 dark:hover:text-surface-300';
 
 export const TaskListLayoutSettings = () => {
-  const { taskListDensity, setTaskListDensity, taskTitleLines, setTaskTitleLines } =
-    useSettingsStore();
+  const {
+    taskListDensity,
+    setTaskListDensity,
+    taskTitleLines,
+    setTaskTitleLines,
+    newTaskReveal,
+    setNewTaskReveal,
+  } = useSettingsStore();
 
   return (
     <div className="space-y-4">
@@ -83,6 +100,27 @@ export const TaskListLayoutSettings = () => {
               </button>
             ))}
           </div>
+        </div>
+      </div>
+      <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+        <div className="flex items-center justify-between gap-4 p-4">
+          <div>
+            <p className="text-sm text-surface-700 dark:text-surface-300">New tasks</p>
+            <p className="text-surface-500 text-xs dark:text-surface-400">
+              What the list does with a task added from the Add a task field
+            </p>
+          </div>
+          <Select
+            value={newTaskReveal}
+            onChange={(event) => setNewTaskReveal(event.target.value as NewTaskReveal)}
+            className="shrink-0 rounded-lg border border-transparent bg-surface-100 text-sm text-surface-800 outline-hidden transition-colors focus:border-primary-ink focus:bg-white dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800"
+          >
+            {NEW_TASK_REVEAL_OPTIONS.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </Select>
         </div>
       </div>
     </div>

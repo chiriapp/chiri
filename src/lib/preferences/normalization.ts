@@ -8,6 +8,7 @@ import { DEFAULT_NTFY_SERVER_URL } from '$lib/push/providers/ntfy';
 import { getPercentCompleteForStatus } from '$lib/task/status';
 import type { NotificationActionSettings } from '$types/notifications/settings';
 import type { EditorFieldKey, EditorFieldVisibility } from '$types/settings/categories/editor';
+import { isNewTaskReveal } from '$types/settings/categories/layout';
 import type { WorkingDay } from '$types/settings/categories/scheduling';
 import { isProgressIncrement } from '$types/settings/categories/statusProgress';
 import type { SettingsState } from '$types/settings/state';
@@ -134,6 +135,10 @@ export const normalizePreferences = (
 
   if (!isProgressIncrement(state.progressIncrement)) {
     applyNormalized('progressIncrement', defaultState.progressIncrement);
+  }
+
+  if (!isNewTaskReveal(state.newTaskReveal)) {
+    applyNormalized('newTaskReveal', defaultState.newTaskReveal);
   }
 
   if (state.syncStatusProgress) {

@@ -25,9 +25,9 @@ import { useTaskHighlight } from '$context/taskHighlightContext';
 import { useCreateTask } from '$hooks/queries/useTasks';
 import { useUIState } from '$hooks/queries/useUIState';
 import { useVisibleTaskGroups, type VisibleTaskGroup } from '$hooks/queries/useVisibleTasks';
-import { useSelectedTaskScroll } from '$hooks/ui/useSelectedTaskScroll';
 import { truncateName, useSortableDrag } from '$hooks/ui/useSortableDrag';
 import { useTaskListSelection } from '$hooks/ui/useTaskListSelection';
+import { useTaskRowScroll } from '$hooks/ui/useTaskRowScroll';
 import { getEffectiveTaskGroupConfig } from '$lib/task/grouping';
 import type { LucideIcon } from '$types/lucide';
 import type { KeyboardShortcut } from '$types/shortcuts';
@@ -105,8 +105,8 @@ const getEmptyState = (
 
 export const TaskList = () => {
   const { data: uiState } = useUIState();
-  const { keyboardShortcuts } = useSettingsStore();
-  const { highlightedTaskId } = useTaskHighlight();
+  const { keyboardShortcuts, newTaskReveal } = useSettingsStore();
+  const { highlightedTaskId, highlightTask } = useTaskHighlight();
   const visibleTaskGroups = useVisibleTaskGroups();
   const taskListRef = useRef<HTMLDivElement>(null);
   const taskVirtualContentRef = useRef<HTMLDivElement>(null);
@@ -133,6 +133,7 @@ export const TaskList = () => {
   );
   const createTaskMutation = useCreateTask();
   const [newTaskTitle, setNewTaskTitle] = useState('');
+  const [revealTaskId, setRevealTaskId] = useState<string | null>(null);
   const newTaskInputRef = useRef<HTMLInputElement>(null);
 
   const sortConfig = uiState?.sortConfig ?? DEFAULT_SORT_CONFIG;
@@ -260,16 +261,29 @@ export const TaskList = () => {
   );
 
   const highlightedOrSelectedTaskId = highlightedTaskId ?? uiState?.selectedTaskId ?? null;
-  useSelectedTaskScroll({
+  const lastRowIndex = taskListRows.length - 1;
+  const rowScrollTarget = {
+    lastRowIndex,
+    virtualizer: taskListVirtualizer,
+    scrollElementRef: taskListRef,
+    contentRef: taskVirtualContentRef,
+  };
+  useTaskRowScroll({
     taskId: highlightedOrSelectedTaskId,
     rowIndex:
       highlightedOrSelectedTaskId === null
         ? undefined
         : taskRowIndexById.get(highlightedOrSelectedTaskId),
-    lastRowIndex: taskListRows.length - 1,
-    virtualizer: taskListVirtualizer,
-    scrollElementRef: taskListRef,
-    contentRef: taskVirtualContentRef,
+    // a highlight is a "look here", so it lands where the task card's own reveal expects it
+    align: highlightedTaskId ? 'center' : 'auto',
+    ...rowScrollTarget,
+  });
+  // a task added to the list from the quick-add field is revealed too, without taking
+  // the selection or the input's focus away from the next task
+  useTaskRowScroll({
+    taskId: revealTaskId,
+    rowIndex: revealTaskId === null ? undefined : taskRowIndexById.get(revealTaskId),
+    ...rowScrollTarget,
   });
 
   const restrictTaskDragToGroup = useCallback<Modifier>(
@@ -313,7 +327,17 @@ export const TaskList = () => {
     if (!title) return;
 
     clearSelection();
-    createTaskMutation.mutate({ title });
+    createTaskMutation.mutate(
+      { title },
+      {
+        onSuccess: (task) => {
+          // the highlight provider reveals the row itself, through the same target as a
+          // notification click
+          if (newTaskReveal === 'highlight') highlightTask(task.id);
+          else if (newTaskReveal === 'scroll') setRevealTaskId(task.id);
+        },
+      },
+    );
     setNewTaskTitle('');
   };
 
