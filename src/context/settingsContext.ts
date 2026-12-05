@@ -16,11 +16,7 @@ import type {
   TaskBadgeKey,
   TaskBadgeVisibility,
 } from '$types/settings/categories/editor';
-import type {
-  NewTaskReveal,
-  TaskListDensity,
-  TaskTitleLines,
-} from '$types/settings/categories/layout';
+import type { NewTaskReveal, TaskTitleLines } from '$types/settings/categories/layout';
 import type { DefaultLaunchView, SidebarSectionKey } from '$types/settings/categories/navigation';
 import type { NetworkProxyMode } from '$types/settings/categories/network';
 import type { DateFormat, StartOfWeek, TimeFormat } from '$types/settings/categories/region';
@@ -255,8 +251,8 @@ export const settingsStore = {
   setUseAccentColorForCheckboxes: (useAccentColorForCheckboxes: boolean) =>
     setState({ useAccentColorForCheckboxes }),
   setShowCursorPointers: (showCursorPointers: boolean) => setState({ showCursorPointers }),
-  setTaskListDensity: (taskListDensity: TaskListDensity) => setState({ taskListDensity }),
   setTaskTitleLines: (taskTitleLines: TaskTitleLines) => setState({ taskTitleLines }),
+  setShowTaskDescriptions: (showTaskDescriptions: boolean) => setState({ showTaskDescriptions }),
   setNewTaskReveal: (newTaskReveal: NewTaskReveal) => setState({ newTaskReveal }),
   setDefaultTagColor: (defaultTagColor: string) => setState({ defaultTagColor }),
   setDefaultCalendarColor: (defaultCalendarColor: string) => setState({ defaultCalendarColor }),

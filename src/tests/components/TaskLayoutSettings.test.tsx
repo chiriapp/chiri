@@ -11,6 +11,7 @@ const mockSetEditorFieldOrder = vi.fn();
 const mockSetTaskBadgeVisibility = vi.fn();
 const mockSetTaskBadgeOrder = vi.fn();
 const mockSetTaskTitleLines = vi.fn();
+const mockSetShowTaskDescriptions = vi.fn();
 const mockSetNewTaskReveal = vi.fn();
 
 const mockStore = {
@@ -22,10 +23,10 @@ const mockStore = {
   taskBadgeOrder: [...defaultState.taskBadgeOrder],
   setTaskBadgeVisibility: mockSetTaskBadgeVisibility,
   setTaskBadgeOrder: mockSetTaskBadgeOrder,
-  taskListDensity: defaultState.taskListDensity,
-  setTaskListDensity: vi.fn(),
   taskTitleLines: defaultState.taskTitleLines,
   setTaskTitleLines: mockSetTaskTitleLines,
+  showTaskDescriptions: defaultState.showTaskDescriptions,
+  setShowTaskDescriptions: mockSetShowTaskDescriptions,
   newTaskReveal: defaultState.newTaskReveal,
   setNewTaskReveal: mockSetNewTaskReveal,
 };
@@ -138,6 +139,18 @@ describe('task layout settings resets', () => {
 
     await act(async () => multipleLinesButton?.click());
     expect(mockSetTaskTitleLines).toHaveBeenCalledWith('multiple');
+  });
+
+  it('toggles task descriptions in the task list', async () => {
+    await act(async () => root.render(<TaskListLayoutSettings />));
+
+    const checkbox = container.querySelector<HTMLInputElement>('input[type="checkbox"]');
+    expect(checkbox?.checked).toBe(true);
+
+    if (!checkbox) throw new Error('description checkbox is missing');
+    await act(async () => checkbox.click());
+
+    expect(mockSetShowTaskDescriptions).toHaveBeenCalledWith(false);
   });
 
   it('updates what the list does with a new task', async () => {

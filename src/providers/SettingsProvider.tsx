@@ -10,11 +10,7 @@ import type {
   TaskBadgeKey,
   TaskBadgeVisibility,
 } from '$types/settings/categories/editor';
-import type {
-  NewTaskReveal,
-  TaskListDensity,
-  TaskTitleLines,
-} from '$types/settings/categories/layout';
+import type { NewTaskReveal, TaskTitleLines } from '$types/settings/categories/layout';
 import type { DefaultLaunchView, SidebarSectionKey } from '$types/settings/categories/navigation';
 import type { NetworkProxyMode } from '$types/settings/categories/network';
 import type { DateFormat, StartOfWeek, TimeFormat } from '$types/settings/categories/region';
@@ -297,12 +293,12 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
     (enabled: boolean) => settingsStore.setShowCursorPointers(enabled),
     [],
   );
-  const setTaskListDensity = useCallback(
-    (density: TaskListDensity) => settingsStore.setTaskListDensity(density),
-    [],
-  );
   const setTaskTitleLines = useCallback(
     (lines: TaskTitleLines) => settingsStore.setTaskTitleLines(lines),
+    [],
+  );
+  const setShowTaskDescriptions = useCallback(
+    (show: boolean) => settingsStore.setShowTaskDescriptions(show),
     [],
   );
   const setNewTaskReveal = useCallback(
@@ -482,8 +478,8 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
     setColorSchemeFlavor,
     setUseAccentColorForCheckboxes,
     setShowCursorPointers,
-    setTaskListDensity,
     setTaskTitleLines,
+    setShowTaskDescriptions,
     setNewTaskReveal,
     setDefaultTagColor,
     setDefaultCalendarColor,

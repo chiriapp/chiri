@@ -73,8 +73,7 @@ const PREVIEW_BADGE_RENDERERS: Record<TaskBadgeKey, () => ReactNode> = {
 };
 
 export const BadgesSettingsPreview = () => {
-  const { taskBadgeVisibility, taskBadgeOrder, taskListDensity } = useSettingsStore();
-  const isCompact = taskListDensity === 'compact';
+  const { taskBadgeVisibility, taskBadgeOrder } = useSettingsStore();
 
   const hasAnyVisible = (taskBadgeOrder as TaskBadgeKey[]).some((key) => taskBadgeVisibility[key]);
 
@@ -85,43 +84,26 @@ export const BadgesSettingsPreview = () => {
   );
 
   const badgeRow = hasAnyVisible ? (
-    <div className={`${isCompact ? 'mt-1 gap-1' : 'mt-2 gap-2'} flex flex-wrap items-center`}>
-      {visibleBadges}
-    </div>
+    <div className="mt-2 flex flex-wrap items-center gap-2">{visibleBadges}</div>
   ) : null;
 
   return (
     <div className="mt-4 rounded-lg bg-surface-50 p-3 dark:bg-surface-900/30" aria-hidden="true">
       <p className="mb-2 font-medium text-surface-500 text-xs dark:text-surface-400">Preview</p>
-      <div
-        className={`flex items-start gap-3 rounded-lg border border-surface-300 bg-white pr-3 pl-3 shadow-xs dark:border-surface-700 dark:bg-surface-800 ${
-          isCompact ? 'py-2' : 'py-3'
-        }`}
-      >
+      <div className="flex items-start gap-3 rounded-lg border border-surface-300 bg-white py-3 pr-3 pl-3 shadow-xs dark:border-surface-700 dark:bg-surface-800">
         {/* checkbox */}
         <div className="mt-0.5 shrink-0">
           <span className="flex h-5 w-5 rounded-sm border-2 border-surface-400 dark:border-surface-600" />
         </div>
 
         <div className="min-w-0 flex-1">
-          {isCompact ? (
-            <>
-              <div className="truncate font-medium text-sm text-surface-800 leading-5 dark:text-surface-200">
-                Plan weekend errands
-              </div>
-              {badgeRow}
-            </>
-          ) : (
-            <>
-              <div className="truncate font-medium text-sm text-surface-800 leading-5 dark:text-surface-200">
-                Plan weekend errands
-              </div>
-              <div className="mt-1 truncate text-surface-500 text-xs dark:text-surface-400">
-                Groceries, pharmacy, and library pickup
-              </div>
-              {badgeRow}
-            </>
-          )}
+          <div className="truncate font-medium text-sm text-surface-800 leading-5 dark:text-surface-200">
+            Plan weekend errands
+          </div>
+          <div className="mt-1 truncate text-surface-500 text-xs dark:text-surface-400">
+            Groceries, pharmacy, and library pickup
+          </div>
+          {badgeRow}
         </div>
 
         <ChevronRight className="h-5 w-5 shrink-0 text-surface-500 dark:text-surface-400" />

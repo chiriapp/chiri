@@ -141,8 +141,8 @@ export const TaskItem = ({
   const setActiveCalendarMutation = useSetActiveCalendar();
   const setActiveAccountMutation = useSetActiveAccount();
   const {
-    taskListDensity,
     taskTitleLines,
+    showTaskDescriptions,
     taskBadgeVisibility,
     taskBadgeOrder,
     useAccentColorForCheckboxes,
@@ -257,6 +257,7 @@ export const TaskItem = ({
   const flashTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const canEditTask = isTaskEditable(task, isOverlay);
   const titleClassName = getTaskTitleClass(taskTitleLines);
+  const description = showTaskDescriptions ? filterCalDavDescription(task.description) : undefined;
 
   const handleCheckboxClick = (e: MouseEvent) => {
     e.stopPropagation();
@@ -328,7 +329,7 @@ export const TaskItem = ({
     'group relative flex items-start gap-3 pr-3 rounded-lg border outline-hidden',
     isHighlighted ? 'task-item-transition' : '',
     'focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2 dark:focus-visible:ring-offset-surface-900',
-    taskListDensity === 'compact' ? 'py-2' : 'py-3',
+    'py-3',
     getBackgroundClass(isMultiSelected, isOverlay, contextMenu),
     isOverlay ? 'shadow-xl' : 'shadow-xs hover:shadow-md',
     getBorderClass(isVisuallySelected, task.priority),
@@ -404,39 +405,24 @@ export const TaskItem = ({
         </div>
 
         <div className="min-w-0 flex-1">
-          {taskListDensity === 'compact' ? (
-            <>
-              <TaskItemTitle
-                title={task.title}
-                status={task.status}
-                isUnstarted={isUnstarted}
-                isSubtask={!!task.parentUid}
-                className={`${titleClassName} font-medium text-sm leading-5`}
-              />
-              <TaskItemBadges {...badgesProps} compact={true} />
-            </>
-          ) : (
-            <>
-              <div className="flex items-start justify-between gap-2">
-                <TaskItemTitle
-                  title={task.title}
-                  status={task.status}
-                  isUnstarted={isUnstarted}
-                  isSubtask={!!task.parentUid}
-                  className={`min-w-0 flex-1 ${titleClassName} font-medium text-sm leading-5`}
-                />
-              </div>
+          <div className="flex items-start justify-between gap-2">
+            <TaskItemTitle
+              title={task.title}
+              status={task.status}
+              isUnstarted={isUnstarted}
+              isSubtask={!!task.parentUid}
+              className={`min-w-0 flex-1 ${titleClassName} font-medium text-sm leading-5`}
+            />
+          </div>
 
-              {filterCalDavDescription(task.description) && (
-                <div
-                  className={`mt-1 line-clamp-1 text-xs ${task.status === 'completed' || task.status === 'cancelled' ? 'text-surface-500 dark:text-surface-500' : 'text-surface-500 dark:text-surface-400'}`}
-                >
-                  {filterCalDavDescription(task.description)}
-                </div>
-              )}
-              <TaskItemBadges {...badgesProps} compact={false} />
-            </>
+          {description && (
+            <div
+              className={`mt-1 line-clamp-1 text-xs ${task.status === 'completed' || task.status === 'cancelled' ? 'text-surface-500 dark:text-surface-500' : 'text-surface-500 dark:text-surface-400'}`}
+            >
+              {description}
+            </div>
           )}
+          <TaskItemBadges {...badgesProps} />
         </div>
 
         <ChevronRight className="h-5 w-5 shrink-0 text-surface-500 transition-colors group-hover:text-surface-600 dark:text-surface-500 dark:group-hover:text-surface-400" />

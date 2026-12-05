@@ -99,7 +99,6 @@ describe('TaskItemBadges snooze badge', () => {
           onCalendarClick: vi.fn(),
           onRepeatClick: vi.fn(),
           onToggleCollapsed,
-          compact: false,
           badgeVisibility: visibility,
           badgeOrder: order,
           ...extraProps,

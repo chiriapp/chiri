@@ -115,6 +115,7 @@ export const normalizePreferences = (
     'confirmBeforeDeleteFilter',
     'confirmBeforeDeleteTag',
     'defaultAccountsExpanded',
+    'taskListDensity',
   ];
   const storedState = Object.fromEntries(
     Object.entries(stored).filter(([key]) => !deprecatedKeys.includes(key)),

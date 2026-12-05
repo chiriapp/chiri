@@ -8,11 +8,7 @@ import type {
   TaskBadgeKey,
   TaskBadgeVisibility,
 } from '$types/settings/categories/editor';
-import type {
-  NewTaskReveal,
-  TaskListDensity,
-  TaskTitleLines,
-} from '$types/settings/categories/layout';
+import type { NewTaskReveal, TaskTitleLines } from '$types/settings/categories/layout';
 import type { DefaultLaunchView, SidebarSectionKey } from '$types/settings/categories/navigation';
 import type { NetworkProxyMode } from '$types/settings/categories/network';
 import type { DateFormat, StartOfWeek, TimeFormat } from '$types/settings/categories/region';
@@ -93,8 +89,8 @@ export interface SettingsState {
   accentColorByScheme: Record<string, string>;
   useAccentColorForCheckboxes: boolean;
   showCursorPointers: boolean;
-  taskListDensity: TaskListDensity;
   taskTitleLines: TaskTitleLines;
+  showTaskDescriptions: boolean;
   newTaskReveal: NewTaskReveal;
   defaultTagColor: string;
   defaultCalendarColor: string;
@@ -197,8 +193,8 @@ interface SettingsActions {
   setColorSchemeFlavor: (flavorId: string | null) => void;
   setUseAccentColorForCheckboxes: (enabled: boolean) => void;
   setShowCursorPointers: (enabled: boolean) => void;
-  setTaskListDensity: (density: TaskListDensity) => void;
   setTaskTitleLines: (lines: TaskTitleLines) => void;
+  setShowTaskDescriptions: (show: boolean) => void;
   setNewTaskReveal: (reveal: NewTaskReveal) => void;
   setDefaultTagColor: (color: string) => void;
   setDefaultCalendarColor: (color: string) => void;

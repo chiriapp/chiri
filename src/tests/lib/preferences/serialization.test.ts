@@ -186,6 +186,18 @@ describe('task list scrolling', () => {
     expect(imported?.newTaskReveal).toBe('highlight');
   });
 
+  it('round-trips the description visibility preference', async () => {
+    const { exportSettings, importSettings } = await import('$lib/preferences/serialization');
+    const { defaultState } = await import('$context/settingsDefaults');
+
+    const imported = importSettings(
+      exportSettings({ ...defaultState, showTaskDescriptions: false }),
+      defaultState,
+    );
+
+    expect(imported?.showTaskDescriptions).toBe(false);
+  });
+
   it('scrolls to new tasks when importing older settings', async () => {
     const { importSettings } = await import('$lib/preferences/serialization');
     const { defaultState } = await import('$context/settingsDefaults');

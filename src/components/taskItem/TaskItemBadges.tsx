@@ -33,7 +33,6 @@ interface TaskItemBadgesProps {
   onProgressClick?: (event: MouseEvent<HTMLButtonElement>) => void;
   onRepeatClick?: (event: MouseEvent<HTMLButtonElement>) => void;
   onToggleCollapsed: (e: MouseEvent) => void;
-  compact: boolean;
   badgeVisibility: TaskBadgeVisibility;
   badgeOrder: TaskBadgeKey[];
   hideDueDateBadge?: boolean;
@@ -54,7 +53,6 @@ export const TaskItemBadges = ({
   onProgressClick,
   onRepeatClick,
   onToggleCollapsed,
-  compact,
   badgeVisibility,
   badgeOrder,
   hideDueDateBadge = false,
@@ -157,7 +155,7 @@ export const TaskItemBadges = ({
   };
 
   return (
-    <div className={`${compact ? 'mt-1 gap-1' : 'mt-2 gap-2'} flex flex-wrap items-center`}>
+    <div className="mt-2 flex flex-wrap items-center gap-2">
       {badgeOrder.map((badgeKey) => (
         <Fragment key={badgeKey}>{badgeRenderers[badgeKey]()}</Fragment>
       ))}
