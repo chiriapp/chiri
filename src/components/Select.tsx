@@ -5,11 +5,6 @@ interface AppSelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
   children: ReactNode;
 }
 
-// WebKitGTK (Linux) bug: clicking a <select> twice in quick succession closes
-// the native popup and immediately re-opens it. debouncing mousedown (which is
-// what actually triggers the popup) prevents the spurious re-open
-const WEBKIT_DOUBLE_OPEN_THRESHOLD_MS = 400;
-
 /**
  * styled select with custom chevron. avoids ugly native OS styling on Linux/Windows
  */
@@ -17,9 +12,7 @@ export const Select = ({ className = '', children, onMouseDown, ...props }: AppS
   const isFullWidth = className.includes('w-full');
   const lastMouseDownAt = useRef(0);
 
-  // native select popups on some platforms (notably Windows/Linux in dark mode)
-  // can inherit focus background colors from the <select> itself, causing the
-  // dropdown list to become accent-tinted and unreadable
+  // without this, dropdowns on windows/linux are just unreadable
   const sanitizedClassName = className
     .split(/\s+/)
     .filter(
@@ -29,7 +22,7 @@ export const Select = ({ className = '', children, onMouseDown, ...props }: AppS
 
   const handleMouseDown = (e: MouseEvent<HTMLSelectElement>) => {
     const now = Date.now();
-    if (now - lastMouseDownAt.current < WEBKIT_DOUBLE_OPEN_THRESHOLD_MS) {
+    if (now - lastMouseDownAt.current < 400) {
       e.preventDefault();
       return;
     }
