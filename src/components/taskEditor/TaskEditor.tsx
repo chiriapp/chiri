@@ -54,7 +54,7 @@ export const TaskEditor = ({ task, onOpenNotificationSettings }: TaskEditorProps
   } = useSettingsStore();
   const resolvedAccentColor = useResolvedAccentColor();
   const actions = useTaskEditorActions({ task, accounts, syncStatusProgress });
-  const modals = useTaskEditorModals();
+  const modals = useTaskEditorModals(task);
   const [focusEditorField, setFocusEditorField] = useState<'progress' | null>(null);
   const [progressFocusRequest, setProgressFocusRequest] = useState(0);
   const previousTaskIdRef = useRef(task.id);
@@ -117,6 +117,7 @@ export const TaskEditor = ({ task, onOpenNotificationSettings }: TaskEditorProps
     <>
       <div className="flex h-full flex-col bg-white dark:bg-surface-900" ref={editorContainerRef}>
         <TaskEditorHeader
+          onExport={modals.openExportModal}
           onDelete={actions.handleDelete}
           onClose={actions.handleClose}
           isDeleted={isReadOnly}

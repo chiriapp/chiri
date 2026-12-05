@@ -1,5 +1,6 @@
 import { BatchTaskTagsModal } from '$components/modals/BatchTaskTagsModal';
 import { DatePickerModal } from '$components/modals/DatePickerModal';
+import { ExportModal } from '$components/modals/ExportModal';
 import { MoveToCalendarModal } from '$components/modals/MoveToCalendar/MoveToCalendarModal';
 import { ReminderPickerModal } from '$components/modals/ReminderPickerModal';
 import { RepeatModal } from '$components/modals/RepeatModal/RepeatModal';
@@ -79,6 +80,15 @@ export const TaskEditorModals = ({
         accounts={accounts}
         onMove={actions.handleCalendarChange}
         onClose={modals.closeMoveCalendarModal}
+      />
+    )}
+
+    {modals.showExportModal && (
+      <ExportModal
+        tasks={modals.exportTasks}
+        fileName={task.title.replace(/[^a-z0-9]/gi, '-').toLowerCase() || 'task'}
+        type="tasks"
+        onClose={modals.closeExportModal}
       />
     )}
 
