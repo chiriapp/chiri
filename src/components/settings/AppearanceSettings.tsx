@@ -1,12 +1,7 @@
 import { ColorSchemeSelect } from '$components/ColorSchemeSelect';
 import { ColorSwatchPicker } from '$components/ColorSwatchPicker';
 import { useSettingsStore } from '$context/settingsContext';
-import {
-  getAppearanceColorState,
-  getColorSchemeSelection,
-  shouldResetAccentForFlavor,
-  THEME_OPTIONS,
-} from '$utils/color/scheme';
+import { getAppearanceColorState, THEME_OPTIONS } from '$utils/color/scheme';
 
 const SWITCHER_CLASS =
   'flex flex-1 items-center justify-center gap-2 px-4 py-2 rounded-lg border text-sm transition-colors outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset';
@@ -24,44 +19,20 @@ export const AppearanceSettings = () => {
     colorScheme,
     colorSchemeFlavor,
     setColorScheme,
-    setColorSchemeFlavor,
     useAccentColorForCheckboxes,
     setUseAccentColorForCheckboxes,
     showCursorPointers,
     setShowCursorPointers,
   } = useSettingsStore();
 
-  const {
-    effectiveMode,
-    activeScheme,
-    availableFlavors,
-    activeFlavor,
-    resolvedAccentColor,
-    schemeOptions,
-    flavorOptions,
-    accentOptions,
-  } = getAppearanceColorState({ theme, accentColor, colorScheme, colorSchemeFlavor });
+  const { colorSchemeOptions, selectedOptionId, resolvedAccentColor, accentOptions } =
+    getAppearanceColorState({ theme, accentColor, colorScheme, colorSchemeFlavor });
 
-  const handleSchemeChange = (schemeId: string) => {
-    const selection = getColorSchemeSelection(schemeId, effectiveMode);
-    if (!selection) return;
+  const handleColorSchemeChange = (optionId: string) => {
+    const option = colorSchemeOptions.find((candidate) => candidate.id === optionId);
+    if (!option) return;
 
-    if (selection.theme) {
-      setTheme(selection.theme);
-    }
-
-    setColorScheme(selection.colorScheme, selection.colorSchemeFlavor, selection.accentColor);
-  };
-
-  const handleFlavorChange = (flavorId: string) => {
-    const flavor = activeScheme.flavors.find((f) => f.id === flavorId);
-    if (!flavor) return;
-
-    setColorSchemeFlavor(flavorId);
-
-    if (shouldResetAccentForFlavor(accentColor, flavor)) {
-      setAccentColor(flavor.defaultAccent);
-    }
+    setColorScheme(option.colorScheme, option.flavorId, option.flavor.defaultAccent);
   };
 
   return (
@@ -94,24 +65,10 @@ export const AppearanceSettings = () => {
           </p>
           <ColorSchemeSelect
             label="Color scheme"
-            value={colorScheme}
-            options={schemeOptions}
-            onChange={handleSchemeChange}
+            value={selectedOptionId}
+            options={colorSchemeOptions}
+            onChange={handleColorSchemeChange}
           />
-
-          {availableFlavors.length > 1 && (
-            <div className="mt-4">
-              <p className="mb-2 font-medium text-surface-500 text-xs dark:text-surface-400">
-                Flavor
-              </p>
-              <ColorSchemeSelect
-                label="Flavor"
-                value={activeFlavor.id}
-                options={flavorOptions}
-                onChange={handleFlavorChange}
-              />
-            </div>
-          )}
         </div>
 
         <div className="border-surface-300 border-t dark:border-surface-700" />

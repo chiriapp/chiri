@@ -281,10 +281,6 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
       settingsStore.setColorScheme(schemeId, flavorId, fallbackAccent),
     [],
   );
-  const setColorSchemeFlavor = useCallback(
-    (flavorId: string | null) => settingsStore.setColorSchemeFlavor(flavorId),
-    [],
-  );
   const setUseAccentColorForCheckboxes = useCallback(
     (enabled: boolean) => settingsStore.setUseAccentColorForCheckboxes(enabled),
     [],
@@ -475,7 +471,6 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
     setDefaultAllDayReminderHour,
     setAllDayReminderNotificationsEnabled,
     setColorScheme,
-    setColorSchemeFlavor,
     setUseAccentColorForCheckboxes,
     setShowCursorPointers,
     setTaskTitleLines,

@@ -4,25 +4,18 @@ import { type CSSProperties, type KeyboardEvent, useEffect, useId, useRef, useSt
 import { FloatingDropdownFrame } from '$components/FloatingDropdownFrame';
 import type { ColorSchemeFlavor } from '$types/color';
 import { getColorSchemePreviewPalette } from '$utils/color/preview';
+import type { ColorSchemeOption } from '$utils/color/scheme';
 import { getColorSchemeFlavorDefaultAccentColor } from '$utils/color/scheme';
-
-export interface ColorSchemeSelectOption {
-  id: string;
-  name: string;
-  detail: string;
-  modeLabel: string;
-  flavor: ColorSchemeFlavor;
-}
 
 interface ColorSchemeSelectProps {
   label: string;
   value: string;
-  options: ColorSchemeSelectOption[];
+  options: ColorSchemeOption[];
   onChange: (id: string) => void;
 }
 
 const getRowStyle = (
-  option: ColorSchemeSelectOption,
+  option: ColorSchemeOption,
   isSelected: boolean,
   isActive = false,
 ): CSSProperties => {
@@ -42,7 +35,7 @@ const getRowStyle = (
   };
 };
 
-const getTriggerStyle = (option: ColorSchemeSelectOption): CSSProperties => {
+const getTriggerStyle = (option: ColorSchemeOption): CSSProperties => {
   const palette = getColorSchemePreviewPalette(option.flavor);
 
   return {
@@ -113,7 +106,7 @@ const OptionContent = ({
   option,
   isSelected,
 }: {
-  option: ColorSchemeSelectOption;
+  option: ColorSchemeOption;
   isSelected: boolean;
 }) => {
   const palette = getColorSchemePreviewPalette(option.flavor);
@@ -130,16 +123,6 @@ const OptionContent = ({
       </span>
       <span className="flex shrink-0 items-center gap-2">
         <AccentDots flavor={option.flavor} />
-        <span
-          className="rounded-md border px-1.5 py-0.5 font-medium text-[11px]"
-          style={{
-            backgroundColor: palette.badge,
-            borderColor: palette.border,
-            color: palette.muted,
-          }}
-        >
-          {option.modeLabel}
-        </span>
         {isSelected && (
           <span
             className="flex h-5 w-5 items-center justify-center rounded-full text-white"
@@ -202,7 +185,7 @@ export const ColorSchemeSelect = ({ label, value, options, onChange }: ColorSche
     if (restoreFocus) focusTrigger();
   };
 
-  const selectOption = (option: ColorSchemeSelectOption) => {
+  const selectOption = (option: ColorSchemeOption) => {
     onChange(option.id);
     closeDropdown(true);
   };

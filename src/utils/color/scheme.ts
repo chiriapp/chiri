@@ -9,7 +9,6 @@ import {
 } from '$constants/color-schemes';
 import type { AccentColor, ColorSchemeFlavor, ColorSchemeMode, Theme } from '$types/color';
 import { resolveAccentColor } from '$utils/color/accent';
-import { getPreviewFlavor } from '$utils/color/preview';
 import { resolveEffectiveTheme } from '$utils/color/theme';
 
 const SURFACE_SHADES = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900] as const;
@@ -69,13 +68,6 @@ export const THEME_OPTIONS: Array<{
   { value: 'system', icon: createElement(Monitor, { className: 'h-4 w-4' }), label: 'System' },
 ];
 
-export const CUSTOM_ACCENT_PATTERN = /^#[0-9a-f]{6}$/i;
-
-export const THEME_MODE_LABELS = {
-  light: 'Light',
-  dark: 'Dark',
-} as const satisfies Record<ColorSchemeMode, string>;
-
 interface AppearanceColorStateArgs {
   theme: Theme;
   accentColor: AccentColor;
@@ -83,25 +75,16 @@ interface AppearanceColorStateArgs {
   colorSchemeFlavor: ColorSchemeFlavor['id'] | null;
 }
 
-interface AppearanceColorOption {
+export interface ColorSchemeOption {
+  /** `<scheme id>:<flavor id>` */
   id: string;
   name: string;
   detail: string;
-  modeLabel: string;
+  colorScheme: string;
+  /** the flavor to persist; null for the default scheme's mode-following rows */
+  flavorId: ColorSchemeFlavor['id'] | null;
   flavor: ColorSchemeFlavor;
 }
-
-interface ColorSchemeSelection {
-  colorScheme: string;
-  colorSchemeFlavor: ColorSchemeFlavor['id'] | null;
-  accentColor: AccentColor;
-  theme?: ColorSchemeMode;
-}
-
-const getModeLabel = (flavor: ColorSchemeFlavor, matchesEffectiveMode: boolean) => {
-  const label = THEME_MODE_LABELS[flavor.mode];
-  return matchesEffectiveMode ? label : `${label} only`;
-};
 
 export const getAppearanceColorState = ({
   theme,
@@ -110,43 +93,33 @@ export const getAppearanceColorState = ({
   colorSchemeFlavor,
 }: AppearanceColorStateArgs) => {
   const effectiveMode = resolveEffectiveTheme(theme);
-  const activeScheme = getColorScheme(colorScheme) ?? COLOR_SCHEMES[0];
-  const availableFlavors = activeScheme.flavors.filter((flavor) => flavor.mode === effectiveMode);
   const activeFlavor = getColorSchemeFlavor(colorScheme, colorSchemeFlavor, effectiveMode);
   const accentColors = activeFlavor.accentColors;
 
-  const schemeOptions: AppearanceColorOption[] = COLOR_SCHEMES.filter((scheme) =>
-    scheme.flavors.some((flavor) => flavor.mode === effectiveMode),
-  ).map((scheme) => {
-    const previewFlavor = getPreviewFlavor(scheme, activeScheme, activeFlavor, effectiveMode);
-    const matchesEffectiveMode = scheme.flavors.some((flavor) => flavor.mode === effectiveMode);
+  const colorSchemeOptions: ColorSchemeOption[] = COLOR_SCHEMES.flatMap((scheme) =>
+    scheme.flavors
+      .filter((flavor) => flavor.mode === effectiveMode)
+      .map((flavor) => ({
+        id: `${scheme.id}:${flavor.id}`,
+        name: scheme.name,
+        detail: flavor.name,
+        colorScheme: scheme.id,
+        // the default scheme follows the theme rather than pinning a mode, so its
+        // light/dark rows persist no flavor at all
+        flavorId:
+          scheme.id === DEFAULT_COLOR_SCHEME_ID && flavor.id === flavor.mode ? null : flavor.id,
+        flavor,
+      })),
+  );
 
-    return {
-      id: scheme.id,
-      name: scheme.name,
-      detail: previewFlavor.name,
-      modeLabel: getModeLabel(previewFlavor, matchesEffectiveMode),
-      flavor: previewFlavor,
-    };
-  });
-
-  const flavorOptions: AppearanceColorOption[] = availableFlavors.map((flavor) => ({
-    id: flavor.id,
-    name: flavor.name,
-    detail: `${THEME_MODE_LABELS[flavor.mode]} flavor`,
-    modeLabel: THEME_MODE_LABELS[flavor.mode],
-    flavor,
-  }));
+  const selectedOption =
+    colorSchemeOptions.find((option) => option.id === `${colorScheme}:${activeFlavor.id}`) ??
+    colorSchemeOptions[0];
 
   return {
-    effectiveMode,
-    activeScheme,
-    availableFlavors,
-    activeFlavor,
-    accentColors,
+    colorSchemeOptions,
+    selectedOptionId: selectedOption?.id ?? '',
     resolvedAccentColor: resolveAccentColor(accentColor, accentColors),
-    schemeOptions,
-    flavorOptions,
     accentOptions: accentColors.map((color) => ({
       id: color.name,
       value: color.value,
@@ -154,38 +127,6 @@ export const getAppearanceColorState = ({
     })),
   };
 };
-
-export const getColorSchemeSelection = (
-  schemeId: string,
-  effectiveMode: ColorSchemeMode,
-): ColorSchemeSelection | null => {
-  const scheme = COLOR_SCHEMES.find((candidate) => candidate.id === schemeId);
-  if (!scheme) return null;
-
-  if (scheme.id === DEFAULT_COLOR_SCHEME_ID) {
-    const flavor = getColorSchemeFlavor(DEFAULT_COLOR_SCHEME_ID, null, effectiveMode);
-    return {
-      colorScheme: DEFAULT_COLOR_SCHEME_ID,
-      colorSchemeFlavor: null,
-      accentColor: flavor.defaultAccent,
-    };
-  }
-
-  const compatibleFlavor = scheme.flavors.find((flavor) => flavor.mode === effectiveMode);
-  const flavor = compatibleFlavor ?? scheme.flavors[0];
-  if (!flavor) return null;
-
-  return {
-    colorScheme: schemeId,
-    colorSchemeFlavor: flavor.id,
-    accentColor: flavor.defaultAccent,
-    theme: compatibleFlavor ? undefined : flavor.mode,
-  };
-};
-
-export const shouldResetAccentForFlavor = (accentColor: AccentColor, flavor: ColorSchemeFlavor) =>
-  !CUSTOM_ACCENT_PATTERN.test(accentColor) &&
-  !flavor.accentColors.some((color) => color.name === accentColor);
 
 /**
  * apply a color scheme's surface palette as CSS custom properties

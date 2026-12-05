@@ -247,7 +247,6 @@ export const settingsStore = {
       ...(restoredAccent !== undefined ? { accentColor: restoredAccent } : {}),
     });
   },
-  setColorSchemeFlavor: (colorSchemeFlavor: string | null) => setState({ colorSchemeFlavor }),
   setUseAccentColorForCheckboxes: (useAccentColorForCheckboxes: boolean) =>
     setState({ useAccentColorForCheckboxes }),
   setShowCursorPointers: (showCursorPointers: boolean) => setState({ showCursorPointers }),

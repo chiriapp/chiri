@@ -1,5 +1,4 @@
-import type { ColorSchemeDefinition, ColorSchemeFlavor, ColorSchemeMode } from '$types/color';
-import { getColorSchemeFlavor } from '$utils/color/scheme';
+import type { ColorSchemeFlavor } from '$types/color';
 
 interface ColorSchemePreviewPalette {
   background: string;
@@ -9,18 +8,7 @@ interface ColorSchemePreviewPalette {
   border: string;
   text: string;
   muted: string;
-  badge: string;
 }
-
-export const getPreviewFlavor = (
-  scheme: ColorSchemeDefinition,
-  activeScheme: ColorSchemeDefinition,
-  activeFlavor: ColorSchemeFlavor,
-  effectiveMode: ColorSchemeMode,
-) =>
-  scheme.id === activeScheme.id
-    ? activeFlavor
-    : getColorSchemeFlavor(scheme.id, null, effectiveMode);
 
 export const getColorSchemePreviewPalette = (
   flavor: ColorSchemeFlavor,
@@ -34,7 +22,6 @@ export const getColorSchemePreviewPalette = (
       border: flavor.surfaces[200],
       text: flavor.surfaces[800],
       muted: flavor.surfaces[500],
-      badge: flavor.surfaces[100],
     };
   }
 
@@ -46,6 +33,5 @@ export const getColorSchemePreviewPalette = (
     border: flavor.surfaces[700],
     text: flavor.surfaces[200],
     muted: flavor.surfaces[400],
-    badge: flavor.surfaces[700],
   };
 };

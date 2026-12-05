@@ -190,7 +190,6 @@ interface SettingsActions {
   setAllDayReminderNotificationsEnabled: (enabled: boolean) => void;
   /** switches scheme+flavor, saves the current accent, and restores the saved one (or fallbackAccent) */
   setColorScheme: (schemeId: string, flavorId: string | null, fallbackAccent?: string) => void;
-  setColorSchemeFlavor: (flavorId: string | null) => void;
   setUseAccentColorForCheckboxes: (enabled: boolean) => void;
   setShowCursorPointers: (enabled: boolean) => void;
   setTaskTitleLines: (lines: TaskTitleLines) => void;
