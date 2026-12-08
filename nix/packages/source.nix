@@ -48,7 +48,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   # cargo dependencies hash - update when Cargo.lock changes
-  cargoHash = "sha256-BeEpTFKWr81vNBUhHOnfrJ/yNgpZGDExnaxvIbwkBMs=";
+  cargoHash = "sha256-vtLLovlkDeK6XVL98ngsP46/iO+6shP6Ao/W3OaJoqY=";
 
   # pnpm dependencies for the frontend
   pnpmDeps = fetchPnpmDeps {
