@@ -92,7 +92,6 @@ export const SettingsModal = ({
           : DEFAULT_SUBTAB_BY_CATEGORY[category],
     };
   });
-  const [isChildModalOpen, setIsChildModalOpen] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
   const { data: accounts = [] } = useAccounts();
 
@@ -177,7 +176,7 @@ export const SettingsModal = ({
   return (
     <ModalWrapper
       isOpen={true}
-      onClose={isChildModalOpen ? () => {} : onClose}
+      onClose={onClose}
       title="Settings"
       zIndex="z-60"
       className="max-h-[75vh] max-w-208 [@media(max-height:900px)]:max-h-[calc(100vh-2rem)]"
@@ -245,9 +244,7 @@ export const SettingsModal = ({
             <>
               {currentSubtab === 'appearance' && <AppearanceSettings />}
               {currentSubtab === 'navigation' && <NavigationSettings />}
-              {currentSubtab === 'keyboard-shortcuts' && (
-                <ShortcutsSettings onEditingShortcutChange={setIsChildModalOpen} />
-              )}
+              {currentSubtab === 'keyboard-shortcuts' && <ShortcutsSettings />}
               {currentSubtab === 'notifications' && <NotificationSettings />}
               {currentSubtab === 'region-and-time' && <RegionAndTimeSettings />}
               {currentSubtab === 'startup-window' && <SystemSettings />}
