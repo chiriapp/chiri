@@ -36,8 +36,6 @@ export const MODAL_SIZE_CLASSES = {
   xl: 'max-w-xl',
 } as const;
 
-export const JUST_NOW_SYNC_TEXT_MS_THRESHOLD = 60000;
-
 export const STATUS_ORDER: Record<Status, number> = {
   'needs-action': 0,
   'in-process': 1,

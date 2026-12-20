@@ -16,11 +16,7 @@ import { getHeaderContextTitle, HeaderContextTitle } from '$components/header/He
 import { HeaderViewMenu } from '$components/header/HeaderViewMenu';
 import { TaskBatchActionsBar } from '$components/header/TaskBatchActionsBar/TaskBatchActionsBar';
 import { Tooltip } from '$components/Tooltip';
-import {
-  DEFAULT_SORT_CONFIG,
-  DEFAULT_TASK_GROUP_CONFIG,
-  JUST_NOW_SYNC_TEXT_MS_THRESHOLD,
-} from '$constants';
+import { DEFAULT_SORT_CONFIG, DEFAULT_TASK_GROUP_CONFIG } from '$constants';
 import { SYNC_SOURCE_LABELS } from '$constants/sync';
 import { useModalState } from '$context/modalStateContext';
 import { useTaskSelection } from '$context/taskSelectionContext';
@@ -180,7 +176,7 @@ export const Header = ({
       setShowJustNow(true);
       justSyncedRef.current = false;
 
-      const timer = setTimeout(() => setShowJustNow(false), JUST_NOW_SYNC_TEXT_MS_THRESHOLD);
+      const timer = setTimeout(() => setShowJustNow(false), 60000);
 
       return () => clearTimeout(timer);
     } else if (isSyncing) {
