@@ -1,9 +1,10 @@
 import type { AnimateLayoutChanges } from '@dnd-kit/sortable';
 import { defaultAnimateLayoutChanges, useSortable } from '@dnd-kit/sortable';
-import ChevronRight from 'lucide-react/icons/chevron-right';
+import Plus from 'lucide-react/icons/plus';
 import { type CSSProperties, type MouseEvent, useEffect, useRef, useState } from 'react';
 import { DatePickerModal } from '$components/modals/DatePickerModal';
 import { RepeatModal } from '$components/modals/RepeatModal/RepeatModal';
+import { Tooltip } from '$components/Tooltip';
 import { TaskItemBadges } from '$components/taskItem/TaskItemBadges';
 import { TaskItemCheckbox } from '$components/taskItem/TaskItemCheckbox';
 import { TaskItemContextMenu } from '$components/taskItem/TaskItemContextMenu';
@@ -12,7 +13,7 @@ import { getPriorityColor, getPriorityRingColor } from '$constants/priority';
 import { useSettingsStore } from '$context/settingsContext';
 import { useTaskHighlight } from '$context/taskHighlightContext';
 import { useAccounts } from '$hooks/queries/useAccounts';
-import { useToggleTaskComplete, useUpdateTask } from '$hooks/queries/useTasks';
+import { useCreateTask, useToggleTaskComplete, useUpdateTask } from '$hooks/queries/useTasks';
 import {
   consumeSelectedTaskListScroll,
   useSetActiveAccount,
@@ -136,6 +137,7 @@ export const TaskItem = ({
   const { highlightedTaskId } = useTaskHighlight();
   const toggleTaskCompleteMutation = useToggleTaskComplete();
   const updateTaskMutation = useUpdateTask();
+  const createTaskMutation = useCreateTask('created', { selectCreatedTask: true });
   const setSelectedTaskMutation = useSetSelectedTask();
   const setActiveTagMutation = useSetActiveTag();
   const setActiveCalendarMutation = useSetActiveCalendar();
@@ -288,6 +290,16 @@ export const TaskItem = ({
     toggleTaskCollapsed(task.id);
   };
 
+  const handleAddSubtask = (e: MouseEvent) => {
+    e.stopPropagation();
+    createTaskMutation.mutate({
+      title: '',
+      parentUid: task.uid,
+      accountId: task.accountId,
+      calendarId: task.calendarId,
+    });
+  };
+
   const handleStartDateClick = (event: MouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
     setShowStartDatePicker(true);
@@ -425,7 +437,18 @@ export const TaskItem = ({
           <TaskItemBadges {...badgesProps} />
         </div>
 
-        <ChevronRight className="h-5 w-5 shrink-0 text-surface-500 transition-colors group-hover:text-surface-600 dark:text-surface-500 dark:group-hover:text-surface-400" />
+        {canEditTask && (
+          <Tooltip content="Add subtask">
+            <button
+              type="button"
+              onClick={handleAddSubtask}
+              aria-label="Add subtask"
+              className="shrink-0 cursor-pointer rounded text-surface-500 opacity-0 outline-hidden transition-[color,opacity] hover:text-surface-700 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset group-hover:opacity-100 dark:text-surface-400 dark:hover:text-surface-200"
+            >
+              <Plus className="size-5" />
+            </button>
+          </Tooltip>
+        )}
       </div>
 
       {contextMenu && (
