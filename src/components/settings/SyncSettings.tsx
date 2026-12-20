@@ -96,7 +96,7 @@ export const SyncSettings = () => {
               type="button"
               onClick={requestSync}
               disabled={!hasCalDAVAccounts || isSyncInProgress}
-              className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-surface-100 px-3 py-1.5 text-sm text-surface-700 outline-hidden transition-colors hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink disabled:cursor-not-allowed disabled:opacity-60 dark:bg-surface-700 dark:text-surface-200 dark:hover:bg-surface-600"
+              className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-surface-100 px-3 py-1.5 text-sm text-surface-700 outline-hidden transition-colors hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60 dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600"
             >
               {isSyncInProgress ? (
                 <RefreshCw className="size-4 animate-spin" />
@@ -108,7 +108,7 @@ export const SyncSettings = () => {
             </button>
           </div>
 
-          <div className="mx-4 mb-4 rounded-lg border border-surface-300 bg-surface-50 px-3 py-2 text-xs dark:border-surface-700 dark:bg-surface-900/60">
+          <div className="border-surface-300 border-t px-4 py-3 text-xs dark:border-surface-700">
             {isSyncInProgress ? (
               <div className="flex gap-2">
                 <LoadingSpinner className="mt-px size-4 text-semantic-info" />
@@ -169,7 +169,7 @@ export const SyncSettings = () => {
               type="checkbox"
               checked={autoSync}
               onChange={(event) => setAutoSync(event.target.checked)}
-              className="shrink-0 rounded border-surface-300 outline-none focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2 dark:border-surface-600"
+              className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2"
             />
           </label>
 
@@ -213,7 +213,7 @@ export const SyncSettings = () => {
               type="checkbox"
               checked={syncOnStartup}
               onChange={(event) => setSyncOnStartup(event.target.checked)}
-              className="shrink-0 rounded border-surface-300 outline-none focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2 dark:border-surface-600"
+              className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2"
             />
           </label>
 
@@ -230,7 +230,7 @@ export const SyncSettings = () => {
               type="checkbox"
               checked={syncOnReconnect}
               onChange={(event) => setSyncOnReconnect(event.target.checked)}
-              className="shrink-0 rounded border-surface-300 outline-none focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2 dark:border-surface-600"
+              className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2"
             />
           </label>
         </div>

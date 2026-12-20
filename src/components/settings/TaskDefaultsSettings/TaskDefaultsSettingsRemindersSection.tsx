@@ -130,13 +130,13 @@ export const TaskDefaultsSettingsRemindersSection = () => {
           {availableReminderOptions.length > 0 && (
             <button
               type="button"
-              className={`inline-flex items-center gap-1 rounded-sm border border-surface-300 bg-surface-100 px-2.5 py-1.5 text-surface-700 text-xs leading-none outline-hidden transition-colors hover:border-surface-400 hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:border-surface-600 dark:bg-surface-800 dark:text-surface-300 dark:hover:border-surface-500 dark:hover:bg-surface-700 ${defaultReminders.length > 0 ? 'mt-3' : ''}`}
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-surface-300 bg-surface-100 px-2.5 py-1.5 text-surface-700 text-xs leading-none outline-hidden transition-colors hover:border-surface-400 hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60 dark:border-surface-600 dark:bg-surface-700 dark:text-surface-300 dark:hover:border-surface-500 dark:hover:bg-surface-600 ${defaultReminders.length > 0 ? 'mt-3' : ''}`}
               onClick={() => {
                 setEditingReminderOffset(null);
                 setShowReminderPicker(true);
               }}
             >
-              <Plus className="h-3 w-3" />
+              <Plus className="size-3.5" />
               Add reminder
             </button>
           )}

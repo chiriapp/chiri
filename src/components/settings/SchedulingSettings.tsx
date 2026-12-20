@@ -21,6 +21,13 @@ const TIME_CATEGORIES = [
 const presetsEqual = (a: QuickTimePresets, b: QuickTimePresets) =>
   TIME_CATEGORIES.every(({ id }) => a[id] === b[id]);
 
+const WORKING_DAY_BUTTON_CLASS =
+  'flex flex-1 items-center justify-center rounded-lg border px-3 py-1.5 font-medium text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset';
+const WORKING_DAY_ACTIVE_CLASS =
+  'border-surface-300 bg-surface-200 text-surface-900 dark:border-surface-500 dark:bg-surface-700 dark:text-surface-100';
+const WORKING_DAY_INACTIVE_CLASS =
+  'border-transparent bg-surface-100 text-surface-500 hover:bg-surface-100 hover:text-surface-700 dark:bg-surface-700/50 dark:text-surface-400 dark:hover:bg-surface-700 dark:hover:text-surface-300';
+
 export const SchedulingSettings = () => {
   const { quickTimePresets, setQuickTimePresets, workingDays, setWorkingDays, startOfWeek } =
     useSettingsStore();
@@ -70,33 +77,27 @@ export const SchedulingSettings = () => {
             </button>
           )}
         </div>
-        <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
-          <div className="p-4">
-            <div className="space-y-2">
-              {TIME_CATEGORIES.map(({ id, label, Icon }) => {
-                const presetMinutes = quickTimePresets[id];
+        <div className="divide-y divide-surface-300 overflow-hidden rounded-lg border border-surface-300 bg-white dark:divide-surface-700 dark:border-surface-700 dark:bg-surface-800">
+          {TIME_CATEGORIES.map(({ id, label, Icon }) => {
+            const presetMinutes = quickTimePresets[id];
 
-                return (
-                  <button
-                    type="button"
-                    key={id}
-                    onClick={() => setEditingCategory(id)}
-                    className="flex w-full cursor-pointer items-center justify-between gap-4 rounded-lg border border-surface-300 bg-surface-100 px-3 py-2.5 outline-hidden transition-colors hover:border-surface-400 hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:border-surface-600 dark:bg-surface-700/50 dark:hover:border-surface-500 dark:hover:bg-surface-700"
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <Icon className="h-4 w-4 shrink-0 text-surface-500 dark:text-surface-400" />
-                      <span className="font-medium text-sm text-surface-700 dark:text-surface-300">
-                        {label}
-                      </span>
-                    </div>
-                    <span className="font-semibold text-sm text-surface-700 tabular-nums dark:text-surface-300">
-                      {minutesToTimeLabel(presetMinutes)}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+            return (
+              <button
+                type="button"
+                key={id}
+                onClick={() => setEditingCategory(id)}
+                className="flex w-full cursor-pointer items-center justify-between gap-4 p-4 text-left outline-hidden transition-colors hover:bg-surface-100 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:hover:bg-surface-700/60"
+              >
+                <div className="flex items-center gap-2.5">
+                  <Icon className="h-4 w-4 shrink-0 text-surface-500 dark:text-surface-400" />
+                  <span className="text-sm text-surface-700 dark:text-surface-300">{label}</span>
+                </div>
+                <span className="font-semibold text-sm text-surface-700 tabular-nums dark:text-surface-300">
+                  {minutesToTimeLabel(presetMinutes)}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -131,11 +132,7 @@ export const SchedulingSettings = () => {
                   key={day}
                   onClick={() => toggleWorkingDay(day)}
                   aria-pressed={active}
-                  className={`h-9 flex-1 rounded-md font-medium text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-surface-800 ${
-                    active
-                      ? 'bg-primary-500 text-primary-contrast focus-visible:ring-primary-contrast dark:focus-visible:ring-white'
-                      : 'bg-surface-100 text-surface-600 hover:bg-surface-200 focus-visible:ring-primary-ink dark:bg-surface-700 dark:text-surface-400 dark:focus-visible:ring-white dark:hover:bg-surface-600'
-                  }`}
+                  className={`${WORKING_DAY_BUTTON_CLASS} ${active ? WORKING_DAY_ACTIVE_CLASS : WORKING_DAY_INACTIVE_CLASS}`}
                 >
                   {WORKING_DAY_META[day].shortLabel}
                 </button>

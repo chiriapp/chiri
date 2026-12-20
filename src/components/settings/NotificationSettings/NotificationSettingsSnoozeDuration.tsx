@@ -38,7 +38,7 @@ export const NotificationSettingsSnoozeDuration = ({
         <button
           type="button"
           disabled={disabled}
-          className={`shrink-0 rounded-sm text-surface-500 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink dark:text-surface-400 ${disabled ? 'cursor-not-allowed' : 'cursor-grab active:cursor-grabbing'}`}
+          className={`shrink-0 rounded-sm text-surface-500 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink dark:text-surface-500 ${disabled ? 'cursor-not-allowed' : 'cursor-grab active:cursor-grabbing'}`}
           aria-label={`Reorder snooze duration ${duration.value} ${duration.unit}`}
           {...attributes}
           {...listeners}
@@ -60,7 +60,7 @@ export const NotificationSettingsSnoozeDuration = ({
               );
             }}
             disabled={disabled}
-            className="w-20 shrink-0 rounded-lg border border-surface-300 bg-surface-50 px-3 py-1.5 text-sm text-surface-800 outline-none transition-colors focus:border-primary-ink focus:bg-white disabled:cursor-not-allowed dark:border-surface-600 dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800"
+            className="w-20 shrink-0 rounded-lg border border-transparent bg-surface-100 px-3 py-1.5 text-sm text-surface-800 outline-hidden transition-colors focus:border-primary-ink focus:bg-white disabled:cursor-not-allowed dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800"
           />
           <Select
             value={duration.unit}
@@ -68,7 +68,7 @@ export const NotificationSettingsSnoozeDuration = ({
               onChange(duration.id, duration.value, e.target.value as SnoozeDuration['unit'])
             }
             disabled={disabled}
-            className="shrink-0 rounded-lg border border-surface-300 bg-surface-50 px-2 py-1.5 text-sm text-surface-800 outline-none transition-colors focus:border-primary-ink focus:bg-white disabled:cursor-not-allowed dark:border-surface-600 dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800"
+            className="shrink-0 rounded-lg border border-transparent bg-surface-100 text-sm text-surface-800 outline-hidden transition-colors focus:border-primary-ink focus:bg-white disabled:cursor-not-allowed dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800"
           >
             {SNOOZE_DURATION_UNITS.map((option) => (
               <option key={option.value} value={option.value}>

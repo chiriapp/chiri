@@ -75,7 +75,7 @@ export const UpdateSettings = ({ onInstallUpdate }: { onInstallUpdate: () => voi
                 type="checkbox"
                 checked={checkForUpdatesAutomatically}
                 onChange={(e) => setCheckForUpdatesAutomatically(e.target.checked)}
-                className="rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2"
+                className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2"
               />
             </label>
 
@@ -92,7 +92,7 @@ export const UpdateSettings = ({ onInstallUpdate }: { onInstallUpdate: () => voi
                 type="button"
                 onClick={handleManualCheck}
                 disabled={isChecking}
-                className="flex shrink-0 items-center gap-2 rounded-lg bg-surface-100 px-3 py-1.5 text-sm text-surface-700 outline-hidden transition-colors hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-50 dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600"
+                className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-surface-100 px-3 py-1.5 text-sm text-surface-700 outline-hidden transition-colors hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60 dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600"
               >
                 {isChecking ? (
                   <>
@@ -176,7 +176,7 @@ export const UpdateSettings = ({ onInstallUpdate }: { onInstallUpdate: () => voi
                     date: updateAvailable.date,
                   })
                 }
-                className="flex items-center gap-1.5 rounded-lg border border-surface-300 bg-surface-100 px-2.5 py-1.5 text-surface-700 text-xs outline-hidden transition-colors hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:border-surface-600 dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-surface-300 bg-surface-100 px-2.5 py-1.5 text-surface-700 text-xs leading-none outline-hidden transition-colors hover:border-surface-400 hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60 dark:border-surface-600 dark:bg-surface-700 dark:text-surface-300 dark:hover:border-surface-500 dark:hover:bg-surface-600"
               >
                 <FileText className="size-3.5" />
                 What's new
@@ -185,7 +185,7 @@ export const UpdateSettings = ({ onInstallUpdate }: { onInstallUpdate: () => voi
               <button
                 type="button"
                 onClick={onInstallUpdate}
-                className="flex shrink-0 items-center gap-1.5 rounded-lg bg-primary-500 px-2.5 py-1.5 font-medium text-primary-contrast text-xs outline-hidden transition-colors hover:bg-primary-600 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-primary-500 px-2.5 py-1.5 font-medium text-primary-contrast text-xs outline-hidden transition-colors hover:bg-primary-600 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset"
               >
                 <Download className="size-3.5" />
                 Install

@@ -163,7 +163,7 @@ export const NavigationSettings = () => {
           <div className="min-w-0">
             <p className="text-sm text-surface-700 dark:text-surface-300">Task counts</p>
             <p className="text-surface-500 text-xs dark:text-surface-400">
-              Show counts next to task views, calendars, filters, and tags in the sidebar
+              Show counts next to items in the sidebar
             </p>
           </div>
           <input

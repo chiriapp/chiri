@@ -153,9 +153,9 @@ export const ConnectionsSettings = ({
           <button
             type="button"
             onClick={handleAddAccount}
-            className="flex items-center gap-1.5 rounded-sm bg-surface-100 px-2 py-1 text-surface-700 text-xs outline-hidden transition-colors hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-surface-300 bg-surface-100 px-2.5 py-1.5 text-surface-700 text-xs leading-none outline-hidden transition-colors hover:border-surface-400 hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60 dark:border-surface-600 dark:bg-surface-700 dark:text-surface-300 dark:hover:border-surface-500 dark:hover:bg-surface-600"
           >
-            <Plus className="h-3.5 w-3.5" />
+            <Plus className="size-3.5" />
             Add Account
           </button>
         </div>
@@ -163,7 +163,7 @@ export const ConnectionsSettings = ({
 
       <div>
         {accounts.length === 0 ? (
-          <div className="rounded-lg border border-surface-300 p-4 dark:border-surface-700">
+          <div className="rounded-lg border border-surface-300 bg-white p-4 dark:border-surface-700 dark:bg-surface-800">
             <p className="text-sm text-surface-500 dark:text-surface-400">
               No accounts connected yet.
             </p>
@@ -180,7 +180,7 @@ export const ConnectionsSettings = ({
               return (
                 <div
                   key={account.id}
-                  className="overflow-hidden rounded-lg border border-surface-300 bg-surface-50 dark:border-surface-700 dark:bg-surface-900/50"
+                  className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800"
                 >
                   <div className="flex justify-between gap-3 p-4">
                     <div className="flex flex-col">

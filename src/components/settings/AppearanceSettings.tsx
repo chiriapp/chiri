@@ -103,7 +103,7 @@ export const AppearanceSettings = () => {
             type="checkbox"
             checked={useAccentColorForCheckboxes}
             onChange={(e) => setUseAccentColorForCheckboxes(e.target.checked)}
-            className="shrink-0 rounded-sm border-surface-400 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2"
+            className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2"
           />
         </label>
 
@@ -122,7 +122,7 @@ export const AppearanceSettings = () => {
             type="checkbox"
             checked={showCursorPointers}
             onChange={(e) => setShowCursorPointers(e.target.checked)}
-            className="shrink-0 rounded-sm border-surface-400 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2"
+            className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2"
           />
         </label>
       </div>
