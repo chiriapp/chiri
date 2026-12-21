@@ -158,7 +158,7 @@ export const ImportModal = ({ isOpen, onClose, preloadedFile, onFileDrop }: Impo
     <ModalWrapper
       isOpen={isOpen}
       onClose={handleClose}
-      title="Import Tasks"
+      title="Import tasks"
       zIndex="z-60"
       className="max-w-lg"
       contentPadding={false}

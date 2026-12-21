@@ -33,7 +33,7 @@ export const ImportModalFooter = ({
       <div className="text-sm text-surface-500 dark:text-surface-400">
         {taskCount > 0 && step !== 'review' && (
           <span>
-            {taskCount} {pluralize(taskCount, 'task')} selected
+            {taskCount} {pluralize(taskCount, 'task')} found
           </span>
         )}
       </div>
@@ -67,7 +67,7 @@ export const ImportModalFooter = ({
           ) : (
             <>
               <Upload className="h-4 w-4" />
-              Import {taskCount} {pluralize(taskCount, 'Task')}
+              Import {taskCount} {pluralize(taskCount, 'task')}
             </>
           )}
         </ModalButton>

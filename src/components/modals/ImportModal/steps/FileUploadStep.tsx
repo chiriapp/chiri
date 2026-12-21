@@ -1,10 +1,12 @@
 import { open } from '@tauri-apps/plugin-dialog';
 import { readTextFile } from '@tauri-apps/plugin-fs';
-import AlertCircle from 'lucide-react/icons/alert-circle';
+import CircleAlert from 'lucide-react/icons/circle-alert';
 import FileText from 'lucide-react/icons/file-text';
+import TriangleAlert from 'lucide-react/icons/triangle-alert';
 import Upload from 'lucide-react/icons/upload';
 import X from 'lucide-react/icons/x';
 import { type DragEvent, type KeyboardEvent, type MouseEvent, useState } from 'react';
+import { LoadingSpinner } from '$components/LoadingSpinner';
 
 interface FileUploadStepProps {
   fileName: string;
@@ -98,22 +100,22 @@ export const FileUploadStep = ({
         }}
         onDragEnter={onDragEnter}
         onDragLeave={handleDragLeave}
-        className={`relative cursor-pointer rounded-xl border-2 border-dashed p-6 text-center outline-hidden transition-all focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2 dark:focus-visible:ring-offset-surface-800 ${
+        className={`relative cursor-pointer rounded-lg border border-dashed p-6 text-center outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2 dark:focus-visible:ring-offset-surface-800 ${
           isDraggingOver
-            ? 'scale-[1.02] border-primary-ink bg-primary-500/10'
+            ? 'border-primary-ink bg-primary-500/10'
             : fileName
               ? 'border-primary-ink bg-primary-500/5'
-              : 'border-surface-300 hover:border-primary-ink hover:bg-surface-50 dark:border-surface-600 dark:hover:border-primary-500 dark:hover:bg-surface-700/50'
+              : 'border-surface-300 bg-surface-50/60 hover:border-primary-ink hover:bg-surface-50 dark:border-surface-600 dark:bg-surface-700/30 dark:hover:border-primary-400 dark:hover:bg-surface-700/50'
         }`}
       >
         {isProcessing ? (
           <div className="pointer-events-none flex flex-col items-center gap-2">
-            <div className="h-8 w-8 rounded-full border-2 border-primary-ink border-t-transparent motion-safe:animate-spin" />
+            <LoadingSpinner className="h-8 w-8 text-primary-ink" />
             <p className="text-sm text-surface-600 dark:text-surface-400">Reading file...</p>
           </div>
         ) : fileName ? (
           <div className="pointer-events-none flex items-center justify-center gap-3">
-            <div className="flex items-center gap-2 rounded-lg border border-surface-200 bg-white px-3 py-2 shadow-xs dark:border-surface-600 dark:bg-surface-800">
+            <div className="flex items-center gap-2 rounded-lg border border-surface-300 bg-white px-3 py-2 shadow-xs dark:border-surface-700 dark:bg-surface-800">
               <span className="text-primary-ink">{getFileIcon()}</span>
               <span className="max-w-50 truncate font-medium text-sm text-surface-700 dark:text-surface-300">
                 {fileName}
@@ -121,7 +123,7 @@ export const FileUploadStep = ({
               <button
                 type="button"
                 onClick={handleRemoveFile}
-                className="pointer-events-auto rounded-sm p-1 text-surface-400 outline-hidden transition-colors hover:bg-surface-100 hover:text-surface-600 focus-visible:ring-2 focus-visible:ring-primary-ink dark:hover:bg-surface-700 dark:hover:text-surface-300"
+                className="pointer-events-auto rounded-sm p-1 text-surface-500 outline-hidden transition-colors hover:bg-surface-100 hover:text-surface-700 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:text-surface-400 dark:hover:bg-surface-700 dark:hover:text-surface-200"
                 aria-label="Remove file"
               >
                 <X className="h-4 w-4" />
@@ -131,10 +133,10 @@ export const FileUploadStep = ({
         ) : (
           <>
             <div
-              className={`pointer-events-none mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full transition-colors ${
+              className={`pointer-events-none mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-lg transition-colors ${
                 isDraggingOver
                   ? 'bg-primary-500/15 text-primary-ink'
-                  : 'bg-surface-100 text-surface-400 dark:bg-surface-700'
+                  : 'bg-surface-100 text-surface-500 dark:bg-surface-700 dark:text-surface-400'
               }`}
             >
               <Upload className="h-6 w-6" />
@@ -153,7 +155,7 @@ export const FileUploadStep = ({
 
       {error && (
         <div className="flex items-start gap-2 rounded-lg border border-semantic-error/30 bg-semantic-error/10 p-3 text-sm text-surface-700 dark:text-surface-300">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-semantic-error" />
+          <CircleAlert className="mt-0.5 size-4 shrink-0 text-semantic-error" />
           <span>{error}</span>
         </div>
       )}
@@ -161,7 +163,7 @@ export const FileUploadStep = ({
       {parseErrors.length > 0 && (
         <div className="rounded-lg border border-semantic-warning/30 bg-semantic-warning/10 p-3 text-sm text-surface-700 dark:text-surface-300">
           <div className="flex items-start gap-2">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-semantic-warning" />
+            <TriangleAlert className="mt-0.5 size-4 shrink-0 text-semantic-warning" />
             <div className="space-y-1">
               <p className="font-medium">Some items couldn't be parsed:</p>
               <ul className="space-y-0.5 text-xs opacity-80">

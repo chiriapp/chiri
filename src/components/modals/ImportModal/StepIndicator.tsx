@@ -1,9 +1,9 @@
 import Check from 'lucide-react/icons/check';
 
 const STEPS = [
-  { key: 'upload', label: 'Select File' },
-  { key: 'destination', label: 'Choose Destination' },
-  { key: 'review', label: 'Review & Import' },
+  { key: 'upload', label: 'Select file' },
+  { key: 'destination', label: 'Choose destination' },
+  { key: 'review', label: 'Review & import' },
 ] as const;
 
 export type ImportStep = (typeof STEPS)[number]['key'];
@@ -54,10 +54,10 @@ export const StepIndicator = ({ currentStep, hasFile, hasDestination }: StepIndi
               <div
                 className={`flex h-6 w-6 items-center justify-center rounded-full font-medium text-xs transition-all ${
                   status === 'completed'
-                    ? 'bg-primary-500 text-primary-contrast'
+                    ? 'bg-primary-500/15 text-primary-ink dark:text-primary-300'
                     : status === 'active'
-                      ? 'bg-surface-200 text-surface-900 ring-2 ring-primary-ink dark:bg-surface-700 dark:text-surface-100'
-                      : 'bg-surface-200 text-surface-500 dark:bg-surface-700 dark:text-surface-400'
+                      ? 'bg-primary-500 text-primary-contrast'
+                      : 'border border-surface-300 text-surface-500 dark:border-surface-600 dark:text-surface-400'
                 }`}
               >
                 {status === 'completed' ? <Check className="h-3.5 w-3.5" /> : index + 1}

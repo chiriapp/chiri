@@ -51,7 +51,7 @@ export const ImportModalBody = ({
   onDestinationSelect,
 }: ImportModalBodyProps) => (
   <div className="flex h-full min-h-0 flex-col">
-    <div className="shrink-0 border-surface-100 border-b px-4 py-3 dark:border-surface-700/50">
+    <div className="shrink-0 border-surface-300 border-b px-4 py-3 dark:border-surface-700">
       <StepIndicator
         currentStep={step}
         hasFile={parsedTasks.length > 0}
