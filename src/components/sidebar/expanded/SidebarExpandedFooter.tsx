@@ -22,14 +22,10 @@ export const SidebarExpandedFooter = ({
   isAnyModalOpen,
 }: SidebarFooterProps) => {
   return (
-    <div className="app-sidebar-footer relative flex flex-col justify-between gap-1 border-surface-300 border-t bg-surface-100 px-2.25 pt-2.25 pb-2 dark:border-surface-700 dark:bg-surface-900">
+    <div className="app-sidebar-footer relative flex flex-col border-surface-300 border-t bg-surface-100 px-2.25 pt-2 pb-2 dark:border-surface-700 dark:bg-surface-900">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -top-8 h-8 bg-linear-to-t from-surface-100 to-transparent dark:from-surface-900"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-surface-200 dark:bg-surface-700"
+        className="pointer-events-none absolute inset-x-0 -top-8 h-7.75 bg-linear-to-t from-surface-100 to-transparent dark:from-surface-900"
       />
       <div
         className={`grid motion-safe:transition-[grid-template-rows,opacity] motion-safe:duration-200 motion-safe:ease-in-out ${updateAvailable ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
@@ -39,14 +35,16 @@ export const SidebarExpandedFooter = ({
           aria-hidden={!updateAvailable}
           inert={!updateAvailable}
         >
-          <button
-            type="button"
-            onClick={() => onUpdateClick?.()}
-            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 font-medium text-sm text-surface-600 outline-hidden transition-colors hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:text-surface-400 dark:hover:bg-surface-700"
-          >
-            <Download className="h-4 w-4 shrink-0 text-primary-ink" />
-            <span className="min-w-0 truncate">Update available!</span>
-          </button>
+          <div className="pb-1">
+            <button
+              type="button"
+              onClick={() => onUpdateClick?.()}
+              className="flex w-full items-center gap-2 rounded-lg px-3 py-2 font-medium text-sm text-surface-600 outline-hidden transition-colors hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:text-surface-400 dark:hover:bg-surface-700"
+            >
+              <Download className="h-4 w-4 shrink-0 text-primary-ink" />
+              <span className="min-w-0 truncate">Update available!</span>
+            </button>
+          </div>
         </div>
       </div>
       <div className="flex flex-col gap-1">
