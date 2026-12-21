@@ -5,6 +5,7 @@ import {
   DEFAULT_SIDEBAR_WIDTH,
 } from '$constants';
 import { DEFAULT_COLOR_SCHEME_ID } from '$constants/color-schemes';
+import { defaultDonationReminder } from '$lib/donation';
 import { NTFY_DIRECT_PROVIDER_ID } from '$types/push/providers';
 import type { SettingsState } from '$types/settings/state';
 import { getDefaultAccentColor } from '$utils/color/scheme';
@@ -162,4 +163,5 @@ export const defaultState: SettingsState = {
     order: ['complete', 'snooze'],
   },
   hasSeenRecentlyDeletedToast: false,
+  donationReminder: defaultDonationReminder,
 };

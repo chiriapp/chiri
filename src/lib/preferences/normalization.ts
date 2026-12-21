@@ -1,4 +1,5 @@
 import { DEFAULT_SHORTCUTS, MAX_NOTIFICATION_ACTIONS } from '$constants';
+import { normalizeDonationReminder } from '$lib/donation';
 import { clampSnoozeDurationValue } from '$lib/notifications/duration';
 import {
   DEFAULT_MOZILLA_AUTOPUSH_ENDPOINT_URL,
@@ -194,6 +195,7 @@ export const normalizePreferences = (
     ...defaultState.taskBadgeVisibility,
     ...state.taskBadgeVisibility,
   });
+  applyNormalized('donationReminder', normalizeDonationReminder(state.donationReminder));
   applyNormalized(
     'editorFieldOrder',
     mergeEditorFieldOrder(state.editorFieldOrder, defaultState.editorFieldOrder),

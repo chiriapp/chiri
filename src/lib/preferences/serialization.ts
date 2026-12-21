@@ -122,6 +122,7 @@ export const importSettings = (json: string, defaultState: SettingsState): Setti
       'notificationActions',
       'taskBadgeVisibility',
       'quickTimePresets',
+      'donationReminder',
     ] as const) {
       if (data[key] !== undefined) newState[key] = data[key];
     }

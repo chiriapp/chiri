@@ -6,6 +6,7 @@ import {
   useEffect,
   useRef,
 } from 'react';
+import { DonationReminderBanner } from '$components/banners/DonationReminderBanner';
 import { OfflineBanner } from '$components/banners/OfflineBanner';
 import { DragOverlay } from '$components/DragOverlay';
 import { Header } from '$components/header/Header';
@@ -14,6 +15,7 @@ import { TaskList } from '$components/TaskList';
 import { TaskEditor } from '$components/taskEditor/TaskEditor';
 import { useSettingsStore } from '$context/settingsContext';
 import { useWindowFullscreen } from '$hooks/system/useWindowFullscreen';
+import { useDonationReminder } from '$hooks/useDonationReminder';
 import type { Task } from '$types/task/model';
 import { isMacPlatform } from '$utils/platform';
 
@@ -86,6 +88,7 @@ export const AppShell = ({
   const isMac = isMacPlatform();
   const isFullscreen = useWindowFullscreen();
   const { windowDecorationStyle } = useSettingsStore();
+  const donationReminder = useDonationReminder();
   const usesIntegratedTitlebar = isMac && windowDecorationStyle === 'integrated';
   const platform = usesIntegratedTitlebar ? 'macos' : undefined;
   const appliedWindowDecorationStyle = useRef(windowDecorationStyle);
@@ -167,16 +170,20 @@ export const AppShell = ({
           />
         )}
 
-        <OfflineBanner
-          isOffline={isOffline}
-          isReconnecting={isReconnecting}
-          syncOnReconnect={syncOnReconnect}
-        />
-
         <div className="flex min-h-0 flex-1 overflow-hidden">
           <div
             className={`flex min-h-0 min-w-0 flex-1 flex-col ${visibleTask ? 'hidden lg:flex' : ''}`}
           >
+            <OfflineBanner
+              isOffline={isOffline}
+              isReconnecting={isReconnecting}
+              syncOnReconnect={syncOnReconnect}
+            />
+
+            {donationReminder.isVisible && (
+              <DonationReminderBanner onDismiss={donationReminder.dismiss} />
+            )}
+
             <TaskList />
           </div>
 

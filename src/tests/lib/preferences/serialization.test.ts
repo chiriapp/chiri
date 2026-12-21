@@ -219,3 +219,23 @@ describe('task list scrolling', () => {
     expect(imported?.newTaskReveal).toBe('scroll');
   });
 });
+
+describe('donationReminder round-trip', () => {
+  it('preserves reminder progress through export and import', async () => {
+    const { exportSettings, importSettings } = await import('$lib/preferences/serialization');
+    const { defaultState } = await import('$context/settingsDefaults');
+
+    const donationReminder = {
+      firstUsedAt: 1000,
+      lastShownAt: 2000,
+      showCount: 1,
+      dismissed: false,
+    };
+    const imported = importSettings(
+      exportSettings({ ...defaultState, donationReminder }),
+      defaultState,
+    );
+
+    expect(imported?.donationReminder).toEqual(donationReminder);
+  });
+});

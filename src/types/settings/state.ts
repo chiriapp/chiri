@@ -2,6 +2,7 @@ import type { AccentColor, Theme } from '$types/color';
 import type { NotificationActionSettings } from '$types/notifications/settings';
 import type { PushProviderId } from '$types/push/providers';
 import type { DefaultDateOffset, DefaultReminderOffset } from '$types/settings/categories/defaults';
+import type { DonationReminderState } from '$types/settings/categories/donation';
 import type {
   EditorFieldKey,
   EditorFieldVisibility,
@@ -117,6 +118,7 @@ export interface SettingsState {
   mozillaAutopushWebsocketUrl: string;
   mozillaAutopushEndpointUrl: string;
   hasSeenRecentlyDeletedToast: boolean;
+  donationReminder: DonationReminderState;
 }
 
 interface SettingsActions {
@@ -220,6 +222,7 @@ interface SettingsActions {
   setMozillaAutopushWebsocketUrl: (url: string) => void;
   setMozillaAutopushEndpointUrl: (url: string) => void;
   setHasSeenRecentlyDeletedToast: (seen: boolean) => void;
+  setDonationReminder: (reminder: DonationReminderState) => void;
   exportSettings: () => string;
   importSettings: (json: string) => boolean;
   resetSettings: () => void;

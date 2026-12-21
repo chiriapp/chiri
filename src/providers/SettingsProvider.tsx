@@ -4,6 +4,7 @@ import type { AccentColor, Theme } from '$types/color';
 import type { NotificationActionSettings } from '$types/notifications/settings';
 import type { PushProviderId } from '$types/push/providers';
 import type { DefaultDateOffset, DefaultReminderOffset } from '$types/settings/categories/defaults';
+import type { DonationReminderState } from '$types/settings/categories/donation';
 import type {
   EditorFieldKey,
   EditorFieldVisibility,
@@ -392,6 +393,10 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
     (seen: boolean) => settingsStore.setHasSeenRecentlyDeletedToast(seen),
     [],
   );
+  const setDonationReminder = useCallback(
+    (reminder: DonationReminderState) => settingsStore.setDonationReminder(reminder),
+    [],
+  );
   const setNotificationActions = useCallback(
     (notificationActions: NotificationActionSettings) =>
       settingsStore.setNotificationActions(notificationActions),
@@ -501,6 +506,7 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
     setMozillaAutopushWebsocketUrl,
     setMozillaAutopushEndpointUrl,
     setHasSeenRecentlyDeletedToast,
+    setDonationReminder,
     setNotificationActions,
     exportSettings,
     importSettings,

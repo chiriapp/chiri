@@ -10,6 +10,7 @@ import type { AccentColor, Theme } from '$types/color';
 import type { NotificationActionSettings } from '$types/notifications/settings';
 import type { PushProviderId } from '$types/push/providers';
 import type { DefaultDateOffset, DefaultReminderOffset } from '$types/settings/categories/defaults';
+import type { DonationReminderState } from '$types/settings/categories/donation';
 import type {
   EditorFieldKey,
   EditorFieldVisibility,
@@ -286,6 +287,7 @@ export const settingsStore = {
     setState({ mozillaAutopushEndpointUrl }),
   setHasSeenRecentlyDeletedToast: (hasSeenRecentlyDeletedToast: boolean) =>
     setState({ hasSeenRecentlyDeletedToast }),
+  setDonationReminder: (donationReminder: DonationReminderState) => setState({ donationReminder }),
 
   exportSettings: () => exportSettings(state),
 
