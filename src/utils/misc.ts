@@ -48,6 +48,12 @@ const WHITESPACE_RE = /\s+/g;
 export const stripHtmlTags = (value: string): string =>
   value.replace(HTML_TAG_RE, ' ').replace(WHITESPACE_RE, ' ').trim();
 
+export const splitCategoryNames = (categoryId?: string) =>
+  categoryId
+    ?.split(',')
+    .map((name) => name.trim())
+    .filter(Boolean) ?? [];
+
 export const base64UrlEncode = (data: Uint8Array) => {
   const binary = Array.from(data, (byte) => String.fromCharCode(byte)).join('');
   return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');

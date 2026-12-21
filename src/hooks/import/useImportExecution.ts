@@ -2,8 +2,10 @@ import { useCallback, useState } from 'react';
 import { useCreateTask } from '$hooks/queries/useTasks';
 import { createImportedTask } from '$lib/ical/import';
 import { loggers } from '$lib/logger';
+import { ensureTagExists } from '$lib/store/sync';
 import type { Calendar } from '$types/calendar';
 import type { ParsedTaskWithStatus } from '$types/task/import';
+import { splitCategoryNames } from '$utils/misc';
 
 const log = loggers.import;
 
@@ -65,8 +67,15 @@ export const useImportExecution = ({
         onTasksChange([...updatedTasks]);
 
         try {
+          const categoryTagIds = splitCategoryNames(partialTask.categoryId).map((name) =>
+            ensureTagExists(name),
+          );
+          const importedTags = [...new Set([...(partialTask.tags ?? []), ...categoryTagIds])];
           const task = createImportedTask(
-            partialTask,
+            {
+              ...partialTask,
+              ...(importedTags.length > 0 ? { tags: importedTags } : {}),
+            },
             uidMap,
             selectedAccountId,
             selectedCalendarId,
