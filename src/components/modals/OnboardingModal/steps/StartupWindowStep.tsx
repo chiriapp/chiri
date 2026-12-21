@@ -30,7 +30,15 @@ export const StartupWindowStep = ({
   onEnableSystemTrayChange,
 }: StartupWindowStepProps) => (
   <div className="flex flex-col gap-5">
-    <section className="space-y-2 rounded-lg border border-surface-200 p-3 dark:border-surface-700">
+    <section className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+      <ToggleRow
+        icon={<PanelTop className="h-4 w-4" />}
+        label="Enable system tray"
+        description="Let Chiri stay open in the background when you close the window."
+        checked={enableSystemTray}
+        onChange={onEnableSystemTrayChange}
+      />
+      <div className="border-surface-300 border-t dark:border-surface-700" />
       <ToggleRow
         icon={
           autostartEnabled === null || autostartPending ? (
@@ -46,30 +54,26 @@ export const StartupWindowStep = ({
         onChange={onAutostartChange}
       />
       {autostartEnabled === true && (
-        <div className="border-surface-200 border-l-2 pl-4 dark:border-surface-600">
-          <ToggleRow
-            icon={<LogIn className="h-4 w-4" />}
-            label="Start quietly in tray at login"
-            description="Hide the main window when Chiri starts automatically. Requires system tray."
-            checked={!showWindowOnLoginLaunch}
-            disabled={startHiddenOptionsDisabled}
-            onChange={onShowWindowOnLoginLaunchChange}
-          />
+        <div className="px-4 pb-4">
+          <div className="border-surface-300 border-l-2 pl-4 dark:border-surface-600">
+            <ToggleRow
+              nested
+              icon={<LogIn className="h-4 w-4" />}
+              label="Start quietly in tray at login"
+              description="Hide the main window when Chiri starts automatically. Requires system tray."
+              checked={!showWindowOnLoginLaunch}
+              disabled={startHiddenOptionsDisabled}
+              onChange={onShowWindowOnLoginLaunchChange}
+            />
+          </div>
         </div>
       )}
-      <ToggleRow
-        icon={<PanelTop className="h-4 w-4" />}
-        label="Enable system tray"
-        description="Let Chiri stay open in the background when you close the window."
-        checked={enableSystemTray}
-        onChange={onEnableSystemTrayChange}
-      />
     </section>
 
     {autostartError && (
-      <div className="flex gap-2 rounded-lg border border-semantic-error/30 bg-semantic-error/10 p-3">
-        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-semantic-error" />
-        <p className="text-semantic-error text-xs">{autostartError}</p>
+      <div className="flex gap-2 rounded-lg border border-semantic-error/30 bg-semantic-error/10 px-3 py-2 text-xs">
+        <AlertTriangle className="mt-px size-3.5 shrink-0 text-semantic-error" />
+        <p className="text-semantic-error">{autostartError}</p>
       </div>
     )}
 

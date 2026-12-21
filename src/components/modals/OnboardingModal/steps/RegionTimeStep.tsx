@@ -17,6 +17,12 @@ const getSystemRegionPreferences = () => {
   return systemPreferencesRequest;
 };
 
+const SELECT_CLASS_NAME =
+  'shrink-0 rounded-lg border border-transparent bg-surface-100 text-sm text-surface-800 outline-hidden transition-colors focus:border-primary-ink focus:bg-white dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800';
+
+const TIME_FORMAT_BUTTON_CLASS =
+  'rounded-lg border px-3 py-1.5 text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset';
+
 export const RegionTimeStep = () => {
   const { dateFormat, setDateFormat, timeFormat, setTimeFormat, startOfWeek, setStartOfWeek } =
     useSettingsStore();
@@ -75,12 +81,12 @@ export const RegionTimeStep = () => {
   const systemLabel = systemPreferences ? 'Detected from system' : 'Detecting system defaults';
 
   return (
-    <section className="space-y-3 rounded-lg border border-surface-200 p-3 dark:border-surface-700">
-      <div className="flex items-center justify-between gap-3">
+    <section className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+      <div className="flex items-center justify-between gap-3 border-surface-300 border-b p-4 dark:border-surface-700">
         <div className="flex items-center gap-2">
           <Globe className="h-4 w-4 text-primary-ink" />
-          <h3 className="font-semibold text-sm text-surface-900 dark:text-surface-100">
-            Region & time
+          <h3 className="font-semibold text-sm text-surface-800 dark:text-surface-200">
+            Region &amp; time
           </h3>
         </div>
         <div className="max-w-64 truncate text-surface-500 text-xs dark:text-surface-400">
@@ -88,18 +94,17 @@ export const RegionTimeStep = () => {
         </div>
       </div>
 
-      <div className="grid gap-2">
-        <div className="flex items-center justify-between gap-3 rounded-lg border border-surface-200 p-2.5 dark:border-surface-700">
+      <div className="divide-y divide-surface-300 dark:divide-surface-700">
+        <div className="flex items-center justify-between gap-3 p-4">
           <div className="flex min-w-0 items-center gap-3">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-100 text-surface-700 dark:bg-surface-700 dark:text-surface-200">
               <CalendarDays className="h-4 w-4" />
             </span>
 
             <div className="flex flex-col">
-              <span className="min-w-0 font-medium text-sm text-surface-900 dark:text-surface-100">
+              <span className="min-w-0 text-sm text-surface-700 dark:text-surface-300">
                 Date format
               </span>
-
               <span className="min-w-0 text-surface-500 text-xs dark:text-surface-400">
                 How dates appear throughout the app
               </span>
@@ -108,7 +113,7 @@ export const RegionTimeStep = () => {
           <Select
             value={dateFormat}
             onChange={(event) => handleDateFormatChange(event.target.value as DateFormat)}
-            className="max-w-44 shrink-0 rounded-lg border border-surface-200 bg-surface-50 text-sm text-surface-800 outline-hidden transition-colors focus:border-primary-ink dark:border-surface-700 dark:bg-surface-800 dark:text-surface-200"
+            className={`max-w-44 ${SELECT_CLASS_NAME}`}
           >
             {DATE_FORMAT_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>
@@ -118,13 +123,13 @@ export const RegionTimeStep = () => {
           </Select>
         </div>
 
-        <div className="flex items-center justify-between gap-3 rounded-lg border border-surface-200 p-2.5 dark:border-surface-700">
+        <div className="flex items-center justify-between gap-3 p-4">
           <div className="flex min-w-0 items-center gap-3">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-100 text-surface-700 dark:bg-surface-700 dark:text-surface-200">
               <Clock className="h-4 w-4" />
             </span>
             <div className="flex flex-col">
-              <span className="min-w-0 font-medium text-sm text-surface-900 dark:text-surface-100">
+              <span className="min-w-0 text-sm text-surface-700 dark:text-surface-300">
                 Time format
               </span>
               <span className="min-w-0 text-surface-500 text-xs dark:text-surface-400">
@@ -143,10 +148,10 @@ export const RegionTimeStep = () => {
                 key={value}
                 type="button"
                 onClick={() => handleTimeFormatChange(value)}
-                className={`rounded-lg border px-3 py-1.5 text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset ${
+                className={`${TIME_FORMAT_BUTTON_CLASS} ${
                   timeFormat === value
-                    ? 'border-primary-ink/60 bg-primary-500/10 text-surface-950 dark:text-surface-50'
-                    : 'border-surface-200 bg-surface-50 text-surface-600 hover:bg-surface-100 dark:border-surface-700 dark:bg-surface-800 dark:text-surface-400 dark:hover:bg-surface-700'
+                    ? 'border-surface-300 bg-surface-200 text-surface-900 dark:border-surface-500 dark:bg-surface-700 dark:text-surface-100'
+                    : 'border-transparent bg-surface-100 text-surface-500 hover:bg-surface-100 hover:text-surface-700 dark:bg-surface-700/50 dark:text-surface-400 dark:hover:bg-surface-700 dark:hover:text-surface-300'
                 }`}
               >
                 {label}
@@ -155,14 +160,14 @@ export const RegionTimeStep = () => {
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-3 rounded-lg border border-surface-200 p-2.5 dark:border-surface-700">
+        <div className="flex items-center justify-between gap-3 p-4">
           <div className="flex min-w-0 items-center gap-3">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-100 text-surface-700 dark:bg-surface-700 dark:text-surface-200">
               <CalendarDays className="h-4 w-4" />
             </span>
 
             <div className="flex flex-col">
-              <span className="min-w-0 font-medium text-sm text-surface-900 dark:text-surface-100">
+              <span className="min-w-0 text-sm text-surface-700 dark:text-surface-300">
                 Week starts on
               </span>
               <span className="min-w-0 text-surface-500 text-xs dark:text-surface-400">
@@ -173,7 +178,7 @@ export const RegionTimeStep = () => {
           <Select
             value={startOfWeek}
             onChange={(event) => handleStartOfWeekChange(event.target.value as StartOfWeek)}
-            className="max-w-40 shrink-0 rounded-lg border border-surface-200 bg-surface-50 text-sm text-surface-800 outline-hidden transition-colors focus:border-primary-ink dark:border-surface-700 dark:bg-surface-800 dark:text-surface-200"
+            className={`max-w-40 ${SELECT_CLASS_NAME}`}
           >
             {WEEK_START_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>

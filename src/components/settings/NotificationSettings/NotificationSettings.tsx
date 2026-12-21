@@ -14,7 +14,7 @@ import CheckSquare from 'lucide-react/icons/check-square';
 import Info from 'lucide-react/icons/info';
 import TriangleAlert from 'lucide-react/icons/triangle-alert';
 import { useState } from 'react';
-import { MacNotificationCard } from '$components/MacNotificationCard';
+import { MacNotificationCard } from '$components/macNotification/MacNotificationCard';
 import { TimePickerModal } from '$components/modals/TimePickerModal';
 import {
   type NotificationActionConfig,
@@ -185,7 +185,7 @@ export const NotificationSettings = () => {
             <div className="mt-3 flex gap-2 rounded-lg border border-semantic-warning/30 bg-semantic-warning/10 px-3 py-2 text-surface-700 text-xs dark:text-surface-300">
               <TriangleAlert className="mt-px size-3.5 shrink-0 text-semantic-warning" />
               <span>
-                Notification permissions are required. Use the controls above to grant them.
+                macOS notification permissions are required. Use the controls above to grant them.
               </span>
             </div>
           )}

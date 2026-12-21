@@ -7,6 +7,10 @@ import { ModalButton } from '$components/ModalButton';
 import { ModalWrapper } from '$components/ModalWrapper';
 import { OnboardingModalFooter } from '$components/modals/OnboardingModal/OnboardingModalFooter';
 import { OnboardingStepHeader } from '$components/modals/OnboardingModal/OnboardingStepHeader';
+import {
+  type OnboardingStep,
+  OnboardingStepNav,
+} from '$components/modals/OnboardingModal/OnboardingStepNav';
 import { NotificationsStep } from '$components/modals/OnboardingModal/steps/NotificationsStep';
 import { ReadyStep } from '$components/modals/OnboardingModal/steps/ReadyStep';
 import { RegionTimeStep } from '$components/modals/OnboardingModal/steps/RegionTimeStep';
@@ -21,6 +25,7 @@ import { useNotificationContext } from '$context/notificationContext';
 import { useSettingsStore } from '$context/settingsContext';
 import { useAutostart } from '$hooks/system/useAutostart';
 import { useTrayHostAvailability } from '$hooks/system/useTrayHostAvailability';
+import { useWindowFullscreen } from '$hooks/system/useWindowFullscreen';
 import { toastManager } from '$lib/toast-manager';
 import { isMacPlatform } from '$utils/platform';
 
@@ -31,16 +36,16 @@ interface OnboardingModalProps {
   onAddAccount: () => void;
 }
 
-const STEP_COUNT = 7;
-const STEP_IDS = [
-  'welcome',
-  'home',
-  'theme',
-  'region-time',
-  'notifications',
-  'startup-window',
-  'ready',
-] as const;
+const STEPS: readonly OnboardingStep[] = [
+  { id: 'welcome', label: 'Welcome' },
+  { id: 'home', label: 'Task home' },
+  { id: 'theme', label: 'Theme' },
+  { id: 'region-time', label: 'Region & time' },
+  { id: 'notifications', label: 'Notifications' },
+  { id: 'startup-window', label: 'Startup & window' },
+  { id: 'ready', label: 'Ready' },
+];
+const STEP_COUNT = STEPS.length;
 const FINISH_ANIMATION_MS = 200;
 
 const renderOnboardingStepHeader = (
@@ -56,7 +61,7 @@ const renderOnboardingStepHeader = (
           title="Welcome to Chiri"
           description="A cross-platform CalDAV task management app for desktop"
           titleClassName="font-semibold text-3xl text-surface-950 dark:text-surface-50"
-          descriptionClassName="mt-3 max-w-xl text-sm text-surface-600 leading-6 dark:text-surface-400"
+          descriptionClassName="mt-3 max-w-xl text-sm text-surface-500 leading-6 dark:text-surface-400"
           iconWrapperClassName="mb-5 flex h-14 w-14 items-center justify-center rounded-lg bg-primary-500 text-primary-contrast shadow-sm"
         />
       );
@@ -143,6 +148,7 @@ export const OnboardingModal = ({
     setEnableSystemTray,
     showWindowOnLoginLaunch,
     setShowWindowOnLoginLaunch,
+    windowDecorationStyle,
   } = useSettingsStore();
   const { permissionStatus, isCheckingPermission, requestPermission } = useNotificationContext();
   const autostart = useAutostart();
@@ -150,6 +156,8 @@ export const OnboardingModal = ({
   const startHiddenOptionsDisabled = !enableSystemTray || isTrayHostAvailable === false;
 
   const isMac = isMacPlatform();
+  const isWindowFullscreen = useWindowFullscreen();
+  const reservesTitlebar = isMac && windowDecorationStyle === 'integrated' && !isWindowFullscreen;
   const macPermissionPending =
     isMac &&
     permissionStatus !== null &&
@@ -251,104 +259,111 @@ export const OnboardingModal = ({
     <ModalWrapper
       onClose={() => {}}
       preventClose
+      fullscreen
       zIndex="z-60"
-      className={`max-w-2xl transition-[opacity,transform] duration-200 ease-out ${isFinishing ? 'pointer-events-none scale-[0.98] opacity-0' : ''}`}
+      className={`transition-opacity duration-200 ease-out motion-safe:animate-fade-in ${isFinishing ? 'pointer-events-none opacity-0' : ''}`}
       contentPadding={false}
       contentOverflow="hidden"
       backdropClassName={`bg-surface-50 transition-opacity duration-200 ease-out dark:bg-surface-900 ${isFinishing ? 'opacity-0' : 'opacity-100'}`}
       animateBackdrop={false}
       dialogAnimationDelayMs={0}
-      footerLeft={footerLeft}
-      footer={
-        <OnboardingModalFooter
-          needsCalDAVConnection={needsCalDAVConnection}
-          hasConnectedCalDAVHome={hasConnectedCalDAVHome}
-          isHomeStep={currentStep === 1}
-          primaryLabel={primaryLabel}
-          footerButtonClassName={footerButtonClassName}
-          onAddAccount={onAddAccount}
-          onNext={handleNext}
-          onSkip={handleSkip}
-        />
-      }
     >
-      <div className="mx-auto flex h-120 w-full max-w-2xl flex-col gap-5 px-4 pt-4">
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            {STEP_IDS.map((stepId, index) => (
+      <div className="relative flex min-h-0 w-full flex-1 bg-surface-50 dark:bg-surface-900">
+        {reservesTitlebar && (
+          <div
+            data-tauri-drag-region
+            aria-hidden="true"
+            className="absolute top-0 right-0 left-0 z-10 h-13"
+          />
+        )}
+
+        <OnboardingStepNav
+          currentStep={currentStep}
+          steps={STEPS}
+          reservesTitlebar={reservesTitlebar}
+          onStepSelect={setCurrentStep}
+        />
+
+        <div className={`flex min-w-0 flex-1 flex-col ${reservesTitlebar ? 'pt-13' : ''}`}>
+          <div className="min-h-0 flex-1 overflow-hidden px-8 pt-8 lg:px-12 lg:pt-10">
+            <div className="mx-auto flex h-full min-h-0 max-w-4xl flex-col gap-6">
+              {renderOnboardingStepHeader(currentStep, hasConnectedCalDAVHome, calDAVAccountCount)}
+
               <div
-                key={stepId}
-                className={`h-2 rounded-full transition-all ${
-                  index === currentStep
-                    ? 'w-8 bg-primary-500'
-                    : index < currentStep
-                      ? 'w-2 bg-primary-400'
-                      : 'w-2 bg-surface-300 dark:bg-surface-600'
-                }`}
-              />
-            ))}
+                key={currentStep}
+                ref={stepContentRef}
+                className="min-h-0 flex-1 overflow-y-auto overscroll-contain pr-1"
+              >
+                <div className="flex min-h-full flex-col pb-6">
+                  {currentStep === 0 && <WelcomeStep />}
+
+                  {currentStep === 1 && (
+                    <SyncSetupStep
+                      taskHome={taskHome}
+                      hasConnectedCalDAVHome={hasConnectedCalDAVHome}
+                      calDAVAccountCount={calDAVAccountCount}
+                      onTaskHomeChange={setTaskHome}
+                    />
+                  )}
+
+                  {currentStep === 2 && <ThemeStep />}
+
+                  {currentStep === 3 && <RegionTimeStep />}
+
+                  {currentStep === 4 && (
+                    <NotificationsStep
+                      isMac={isMac}
+                      permissionStatus={permissionStatus}
+                      isCheckingPermission={isCheckingPermission}
+                      requestPermission={requestPermission}
+                      macPermissionPending={macPermissionPending}
+                      notifications={notifications}
+                      onNotificationsChange={handleNotificationsChange}
+                      notifyReminders={notifyReminders}
+                      onNotifyRemindersChange={setNotifyReminders}
+                      notifyOverdue={notifyOverdue}
+                      onNotifyOverdueChange={setNotifyOverdue}
+                      showAppIconBadge={showAppIconBadge}
+                      onShowAppIconBadgeChange={setShowAppIconBadge}
+                    />
+                  )}
+
+                  {currentStep === 5 && (
+                    <StartupWindowStep
+                      autostartEnabled={autostart.enabled}
+                      autostartPending={autostart.pending}
+                      autostartError={autostart.error}
+                      onAutostartChange={(checked) => autostart.setEnabled(checked)}
+                      startHiddenOptionsDisabled={startHiddenOptionsDisabled}
+                      showWindowOnLoginLaunch={showWindowOnLoginLaunch}
+                      onShowWindowOnLoginLaunchChange={(checked) =>
+                        setShowWindowOnLoginLaunch(!checked)
+                      }
+                      enableSystemTray={enableSystemTray}
+                      onEnableSystemTrayChange={setEnableSystemTray}
+                    />
+                  )}
+
+                  {currentStep === 6 && <ReadyStep />}
+                </div>
+              </div>
+            </div>
           </div>
-          <div className="rounded-lg border border-surface-200 bg-surface-50 px-3 py-1.5 font-medium text-surface-600 text-xs dark:border-surface-700 dark:bg-surface-900 dark:text-surface-400">
-            Step {currentStep + 1} of {STEP_COUNT}
-          </div>
-        </div>
 
-        {renderOnboardingStepHeader(currentStep, hasConnectedCalDAVHome, calDAVAccountCount)}
-
-        <div
-          key={currentStep}
-          ref={stepContentRef}
-          className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
-        >
-          <div className="flex min-h-full flex-col justify-end pb-4">
-            {currentStep === 0 && <WelcomeStep />}
-
-            {currentStep === 1 && (
-              <SyncSetupStep
-                taskHome={taskHome}
+          <div className="shrink-0 border-surface-300 border-t px-8 py-4 lg:px-12 dark:border-surface-700">
+            <div className="mx-auto flex w-full max-w-4xl items-center justify-between gap-3">
+              {footerLeft}
+              <OnboardingModalFooter
+                needsCalDAVConnection={needsCalDAVConnection}
                 hasConnectedCalDAVHome={hasConnectedCalDAVHome}
-                calDAVAccountCount={calDAVAccountCount}
-                onTaskHomeChange={setTaskHome}
+                isHomeStep={currentStep === 1}
+                primaryLabel={primaryLabel}
+                footerButtonClassName={footerButtonClassName}
+                onAddAccount={onAddAccount}
+                onNext={handleNext}
+                onSkip={handleSkip}
               />
-            )}
-
-            {currentStep === 2 && <ThemeStep />}
-
-            {currentStep === 3 && <RegionTimeStep />}
-
-            {currentStep === 4 && (
-              <NotificationsStep
-                isMac={isMac}
-                permissionStatus={permissionStatus}
-                isCheckingPermission={isCheckingPermission}
-                requestPermission={requestPermission}
-                macPermissionPending={macPermissionPending}
-                notifications={notifications}
-                onNotificationsChange={handleNotificationsChange}
-                notifyReminders={notifyReminders}
-                onNotifyRemindersChange={setNotifyReminders}
-                notifyOverdue={notifyOverdue}
-                onNotifyOverdueChange={setNotifyOverdue}
-                showAppIconBadge={showAppIconBadge}
-                onShowAppIconBadgeChange={setShowAppIconBadge}
-              />
-            )}
-
-            {currentStep === 5 && (
-              <StartupWindowStep
-                autostartEnabled={autostart.enabled}
-                autostartPending={autostart.pending}
-                autostartError={autostart.error}
-                onAutostartChange={(checked) => autostart.setEnabled(checked)}
-                startHiddenOptionsDisabled={startHiddenOptionsDisabled}
-                showWindowOnLoginLaunch={showWindowOnLoginLaunch}
-                onShowWindowOnLoginLaunchChange={(checked) => setShowWindowOnLoginLaunch(!checked)}
-                enableSystemTray={enableSystemTray}
-                onEnableSystemTrayChange={setEnableSystemTray}
-              />
-            )}
-
-            {currentStep === 6 && <ReadyStep />}
+            </div>
           </div>
         </div>
       </div>

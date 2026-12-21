@@ -26,10 +26,10 @@ export const ActionCard = ({
       type="button"
       onClick={onClick}
       aria-pressed={selected}
-      className={`group flex min-h-36 flex-col rounded-lg border p-3 text-left outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset ${
+      className={`group flex min-h-48 flex-col rounded-lg border p-4 text-left outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset ${
         isPrimary
-          ? 'border-primary-ink/60 bg-primary-500/10 hover:bg-primary-500/15'
-          : 'border-surface-200 bg-white hover:bg-surface-50 dark:border-surface-700 dark:bg-surface-800 dark:hover:bg-surface-700'
+          ? 'border-primary-ink bg-primary-500/10 hover:bg-primary-500/15 dark:bg-primary-500/15'
+          : 'border-surface-300 bg-white hover:bg-surface-50 dark:border-surface-700 dark:bg-surface-800 dark:hover:bg-surface-700/60'
       }`}
     >
       <div
@@ -45,7 +45,7 @@ export const ActionCard = ({
       <span className="font-semibold text-base text-surface-900 dark:text-surface-100">
         {title}
       </span>
-      <span className="mt-2 text-sm text-surface-600 leading-5 dark:text-surface-400">
+      <span className="mt-2 text-sm text-surface-500 leading-5 dark:text-surface-400">
         {description}
       </span>
       {actionLabel && (

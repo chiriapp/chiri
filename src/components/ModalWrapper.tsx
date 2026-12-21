@@ -34,6 +34,8 @@ interface ModalWrapperProps {
   /** left side of footer for split layouts (e.g., Clear button). when provided, footer is right-aligned */
   footerLeft?: ReactNode;
   size?: 'sm' | 'md' | 'lg' | 'xl';
+  /** fills the entire window instead of rendering a centered dialog */
+  fullscreen?: boolean;
   preventClose?: boolean;
   zIndex?: 'z-50' | 'z-60' | 'z-70';
   contentPadding?: boolean;
@@ -57,6 +59,15 @@ const MODAL_LAYER_PRIORITIES: Record<NonNullable<ModalWrapperProps['zIndex']>, n
   'z-70': 70,
 };
 
+const getDialogClassName = (
+  fullscreen: boolean,
+  className: string | undefined,
+  size: NonNullable<ModalWrapperProps['size']>,
+) =>
+  fullscreen
+    ? `relative flex h-full w-full flex-col overflow-hidden bg-white outline-hidden dark:bg-surface-800 ${className || ''}`
+    : `relative flex max-h-[90vh] w-full flex-col overflow-hidden rounded-xl bg-white shadow-xl outline-hidden motion-safe:animate-scale-in dark:bg-surface-800 ${className || MODAL_SIZE_CLASSES[size]}`;
+
 export const ModalWrapper = ({
   isOpen = true,
   onClose,
@@ -68,6 +79,7 @@ export const ModalWrapper = ({
   footer,
   footerLeft,
   size = 'md',
+  fullscreen = false,
   preventClose = false,
   zIndex = 'z-60',
   contentPadding = true,
@@ -178,7 +190,7 @@ export const ModalWrapper = ({
 
   return createPortal(
     <ModalBackdrop
-      className="cursor-default p-4"
+      className={`cursor-default ${fullscreen ? '' : 'p-4'}`}
       backdropClassName={backdropClassName}
       dimRef={backdropDimRef}
       zIndex={zIndex}
@@ -191,7 +203,7 @@ export const ModalWrapper = ({
         role="dialog"
         aria-modal="true"
         tabIndex={initialFocus === 'dialog' ? -1 : undefined}
-        className={`relative flex max-h-[90vh] w-full flex-col overflow-hidden rounded-xl bg-white shadow-xl outline-hidden motion-safe:animate-scale-in dark:bg-surface-800 ${className || MODAL_SIZE_CLASSES[size]}`}
+        className={getDialogClassName(fullscreen, className, size)}
         style={dialogAnimationStyle}
       >
         {title && (
@@ -207,14 +219,14 @@ export const ModalWrapper = ({
 
         <div
           ref={contentRef}
-          className={`${contentPadding ? 'space-y-4 p-4' : ''} ${contentOverflow === 'auto' ? 'overflow-y-auto overflow-x-hidden overscroll-contain' : 'overflow-hidden'} min-h-0 flex-auto ${!title ? 'rounded-t-xl' : ''}`}
+          className={`${contentPadding ? 'space-y-4 p-4' : ''} ${contentOverflow === 'auto' ? 'overflow-y-auto overflow-x-hidden overscroll-contain' : 'overflow-hidden'} min-h-0 flex-auto ${fullscreen ? 'flex flex-col' : ''} ${!title && !fullscreen ? 'rounded-t-xl' : ''}`}
         >
           {children}
         </div>
 
         {(footer || footerLeft) && (
           <div
-            className={`flex items-center border-surface-300 border-t p-4 dark:border-surface-700 ${footerLeft ? 'justify-between' : 'justify-end'} shrink-0 gap-3 rounded-b-xl bg-white dark:bg-surface-800`}
+            className={`flex items-center border-surface-300 border-t p-4 dark:border-surface-700 ${footerLeft ? 'justify-between' : 'justify-end'} shrink-0 gap-3 bg-white dark:bg-surface-800 ${fullscreen ? '' : 'rounded-b-xl'}`}
           >
             {footerLeft && <div className="flex items-center gap-3">{footerLeft}</div>}
             {footer && <div className="flex items-center gap-3">{footer}</div>}

@@ -28,51 +28,49 @@ export const ThemeStep = () => {
   };
 
   return (
-    <div className="space-y-3">
-      <section className="rounded-lg border border-surface-200 p-3 dark:border-surface-700">
-        <div className="mb-3 flex items-center gap-2">
+    <div className="space-y-4">
+      <section className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+        <div className="flex items-center gap-2 border-surface-300 border-b p-4 dark:border-surface-700">
           <SunMoon className="h-4 w-4 text-primary-ink" />
-          <h3 className="font-semibold text-sm text-surface-900 dark:text-surface-100">Theme</h3>
+          <h3 className="font-semibold text-sm text-surface-800 dark:text-surface-200">Theme</h3>
         </div>
-        <div className="flex gap-2">
-          {THEME_OPTIONS.map((option) => (
-            <ThemeOption
-              key={option.value}
-              icon={option.icon}
-              label={option.label}
-              selected={theme === option.value}
-              value={option.value}
-              onSelect={setTheme}
-            />
-          ))}
+        <div className="p-4">
+          <div className="flex gap-2">
+            {THEME_OPTIONS.map((option) => (
+              <ThemeOption
+                key={option.value}
+                icon={option.icon}
+                label={option.label}
+                selected={theme === option.value}
+                value={option.value}
+                onSelect={setTheme}
+              />
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-lg border border-surface-200 dark:border-surface-700">
-        <div className="p-3">
-          <div className="mb-3 flex items-center gap-2">
-            <Palette className="h-4 w-4 text-primary-ink" />
-            <h3 className="font-semibold text-sm text-surface-900 dark:text-surface-100">Colors</h3>
-          </div>
-
-          <div className="grid gap-3">
-            <div>
-              <p className="mb-2 font-medium text-surface-500 text-xs dark:text-surface-400">
-                Color scheme
-              </p>
-              <ColorSchemeSelect
-                label="Color scheme"
-                value={selectedOptionId}
-                options={colorSchemeOptions}
-                onChange={handleColorSchemeChange}
-              />
-            </div>
-          </div>
+      <section className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+        <div className="flex items-center gap-2 border-surface-300 border-b p-4 dark:border-surface-700">
+          <Palette className="h-4 w-4 text-primary-ink" />
+          <h3 className="font-semibold text-sm text-surface-800 dark:text-surface-200">Colors</h3>
         </div>
 
-        <div className="border-surface-200 border-t dark:border-surface-700" />
+        <div className="p-4">
+          <p className="mb-2 font-medium text-surface-500 text-xs dark:text-surface-400">
+            Color scheme
+          </p>
+          <ColorSchemeSelect
+            label="Color scheme"
+            value={selectedOptionId}
+            options={colorSchemeOptions}
+            onChange={handleColorSchemeChange}
+          />
+        </div>
 
-        <div className="p-3">
+        <div className="border-surface-300 border-t dark:border-surface-700" />
+
+        <div className="p-4">
           <p className="mb-2 font-medium text-surface-500 text-xs dark:text-surface-400">
             Accent color
           </p>

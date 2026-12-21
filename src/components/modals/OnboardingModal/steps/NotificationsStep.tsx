@@ -2,7 +2,7 @@ import Bell from 'lucide-react/icons/bell';
 import BellOff from 'lucide-react/icons/bell-off';
 import Clock from 'lucide-react/icons/clock';
 import Hash from 'lucide-react/icons/hash';
-import { MacNotificationCard } from '$components/MacNotificationCard';
+import { OnboardingMacNotificationCard } from '$components/modals/OnboardingModal/OnboardingMacNotificationCard';
 import { ToggleRow } from '$components/modals/OnboardingModal/ToggleRow';
 
 import type {
@@ -41,20 +41,19 @@ export const NotificationsStep = ({
   showAppIconBadge,
   onShowAppIconBadgeChange,
 }: NotificationsStepProps) => (
-  <div className="flex flex-1 flex-col justify-between gap-5">
+  <div className="flex flex-1 flex-col gap-5">
     {isMac && permissionStatus !== null && (
-      <MacNotificationCard
+      <OnboardingMacNotificationCard
         permissionStatus={permissionStatus}
         isCheckingPermission={isCheckingPermission}
         requestPermission={requestPermission}
-        density="compact"
       />
     )}
 
-    <section className="space-y-2 rounded-lg border border-surface-200 p-3 dark:border-surface-700">
-      <div className="flex items-center gap-2">
+    <section className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+      <div className="flex items-center gap-2 border-surface-300 border-b p-4 dark:border-surface-700">
         <Bell className="h-4 w-4 text-primary-ink" />
-        <h3 className="font-semibold text-sm text-surface-900 dark:text-surface-100">Alerts</h3>
+        <h3 className="font-semibold text-sm text-surface-800 dark:text-surface-200">Alerts</h3>
       </div>
       <ToggleRow
         icon={<Bell className="h-4 w-4" />}
@@ -65,31 +64,35 @@ export const NotificationsStep = ({
         onChange={onNotificationsChange}
       />
       {notifications && (
-        <div className="space-y-2 border-surface-200 border-l-2 pl-4 dark:border-surface-600">
-          <ToggleRow
-            icon={<BellOff className="h-4 w-4" />}
-            label="Reminder alerts"
-            description="Use reminder times saved on tasks."
-            checked={notifyReminders}
-            disabled={macPermissionPending}
-            onChange={onNotifyRemindersChange}
-          />
-          <ToggleRow
-            icon={<Clock className="h-4 w-4" />}
-            label="Overdue tasks"
-            description="Notify when a task's due date has passed."
-            checked={notifyOverdue}
-            disabled={macPermissionPending}
-            onChange={onNotifyOverdueChange}
-          />
+        <div className="px-4 pb-4">
+          <div className="space-y-3 border-surface-300 border-l-2 pl-4 dark:border-surface-600">
+            <ToggleRow
+              nested
+              icon={<BellOff className="h-4 w-4" />}
+              label="Reminder alerts"
+              description="Use reminder times saved on tasks."
+              checked={notifyReminders}
+              disabled={macPermissionPending}
+              onChange={onNotifyRemindersChange}
+            />
+            <ToggleRow
+              nested
+              icon={<Clock className="h-4 w-4" />}
+              label="Overdue tasks"
+              description="Notify when a task's due date has passed."
+              checked={notifyOverdue}
+              disabled={macPermissionPending}
+              onChange={onNotifyOverdueChange}
+            />
+          </div>
         </div>
       )}
     </section>
 
-    <section className="space-y-2 rounded-lg border border-surface-200 p-3 dark:border-surface-700">
-      <div className="flex items-center gap-2">
+    <section className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+      <div className="flex items-center gap-2 border-surface-300 border-b p-4 dark:border-surface-700">
         <Hash className="h-4 w-4 text-primary-ink" />
-        <h3 className="font-semibold text-sm text-surface-900 dark:text-surface-100">Badge</h3>
+        <h3 className="font-semibold text-sm text-surface-800 dark:text-surface-200">Badge</h3>
       </div>
       <ToggleRow
         icon={<Hash className="h-4 w-4" />}
