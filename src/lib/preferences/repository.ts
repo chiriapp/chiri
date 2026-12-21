@@ -1,7 +1,8 @@
 import DatabasePlugin from '@tauri-apps/plugin-sql';
+import { PREFERENCES_DATABASE_FILE, PREFERENCES_DATABASE_URL } from '$lib/database/files';
 import { loggers } from '$lib/logger';
 
-export const PREFERENCES_DATABASE_URL = 'sqlite:preferences.db';
+export { PREFERENCES_DATABASE_URL };
 
 interface PreferencesRow {
   schema_version: number;
@@ -29,9 +30,9 @@ export class PreferencesRepository {
 
     try {
       this.connection = await DatabasePlugin.load(PREFERENCES_DATABASE_URL);
-      this.log.debug('Opened preferences.db');
+      this.log.debug(`Opened ${PREFERENCES_DATABASE_FILE}`);
     } catch (error) {
-      this.log.error('Failed to open preferences.db:', error);
+      this.log.error(`Failed to open ${PREFERENCES_DATABASE_FILE}:`, error);
       throw error;
     }
   }

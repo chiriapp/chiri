@@ -21,6 +21,10 @@ type AppRuntime = tauri::Wry;
 pub fn run() {
     setup::configure_process_environment();
 
+    let db_suffix = if cfg!(debug_assertions) { "-dev" } else { "" };
+    let main_database_url = format!("sqlite:chiri{db_suffix}.db");
+    let preferences_database_url = format!("sqlite:preferences{db_suffix}.db");
+
     let builder = tauri::Builder::default()
         .plugin(tauri_plugin_deep_link::init())
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
@@ -45,8 +49,8 @@ pub fn run() {
         .plugin(tauri_plugin_fs::init())
         .plugin(
             SqlBuilder::default()
-                .add_migrations("sqlite:chiri.db", schema::get_migrations())
-                .add_migrations("sqlite:preferences.db", preferences::get_migrations())
+                .add_migrations(&main_database_url, schema::get_migrations())
+                .add_migrations(&preferences_database_url, preferences::get_migrations())
                 .build(),
         )
         .manage(tray::TrayState::default())

@@ -4,6 +4,7 @@ import type { CalDAVTaskObject } from '$lib/caldav/types';
 import * as accountOps from '$lib/database/accounts';
 import * as caldavTaskObjectOps from '$lib/database/caldav';
 import * as calendarOps from '$lib/database/calendars';
+import { MAIN_DATABASE_FILE, MAIN_DATABASE_URL } from '$lib/database/files';
 import * as filterOps from '$lib/database/filters';
 import * as historyOps from '$lib/database/history';
 import * as pendingOps from '$lib/database/pending';
@@ -32,8 +33,6 @@ import type { Tag } from '$types/tag';
 import type { TaskCreationOptions } from '$types/task/creation';
 import type { Task } from '$types/task/model';
 
-const DB_NAME = 'sqlite:chiri.db';
-
 class Database {
   private connection: DatabasePlugin | null = null;
   private listeners: Set<DataChangeListener> = new Set();
@@ -43,10 +42,10 @@ class Database {
   async init() {
     if (this.connection) return;
     try {
-      this.connection = await DatabasePlugin.load(DB_NAME);
-      this.log.debug('Opened chiri.db');
+      this.connection = await DatabasePlugin.load(MAIN_DATABASE_URL);
+      this.log.debug(`Opened ${MAIN_DATABASE_FILE}`);
     } catch (error) {
-      this.log.error('Failed to open chiri.db:', error);
+      this.log.error(`Failed to open ${MAIN_DATABASE_FILE}:`, error);
       throw error;
     }
   }

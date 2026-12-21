@@ -5,6 +5,7 @@ import { BaseDirectory, exists, remove } from '@tauri-apps/plugin-fs';
 import { relaunch } from '@tauri-apps/plugin-process';
 import { settingsStore } from '$context/settingsContext';
 import { preloadAutostartState } from '$hooks/system/useAutostart';
+import { MAIN_DATABASE_FILE, PREFERENCES_DATABASE_FILE } from '$lib/database/files';
 import { loggers } from '$lib/logger';
 import { initAppMenu } from '$lib/menu';
 import { flushTaskSnoozes, initializeTaskSnoozes } from '$lib/notifications/snoozes';
@@ -285,7 +286,13 @@ export const deleteDatabase = async () => {
     log.warn('Deleting database file...');
     await flushTaskSnoozes();
     const baseDir = isMacPlatform() ? BaseDirectory.AppLocalData : BaseDirectory.AppConfig;
-    await remove('chiri.db', { baseDir });
+    for (const file of [
+      MAIN_DATABASE_FILE,
+      `${MAIN_DATABASE_FILE}-wal`,
+      `${MAIN_DATABASE_FILE}-shm`,
+    ]) {
+      if (await exists(file, { baseDir })) await remove(file, { baseDir });
+    }
     log.info('Database file deleted successfully');
 
     // relaunch the app so migrations run on the fresh database
@@ -310,7 +317,11 @@ export const resetPreferences = async () => {
       await preferencesRepository.close().catch(() => undefined);
 
       const baseDir = isMacPlatform() ? BaseDirectory.AppLocalData : BaseDirectory.AppConfig;
-      for (const file of ['preferences.db', 'preferences.db-wal', 'preferences.db-shm']) {
+      for (const file of [
+        PREFERENCES_DATABASE_FILE,
+        `${PREFERENCES_DATABASE_FILE}-wal`,
+        `${PREFERENCES_DATABASE_FILE}-shm`,
+      ]) {
         if (await exists(file, { baseDir })) await remove(file, { baseDir });
       }
     }
