@@ -163,6 +163,39 @@ describe('parseJsonTasksFile', () => {
     expect(result[0].title).toBe('A');
   });
 
+  it('restores Date fields from an exported JSON task', () => {
+    const json = JSON.stringify([
+      {
+        id: 'original-id',
+        uid: 'work-1',
+        title: 'Work for 1 hour',
+        status: 'needs-action',
+        completed: false,
+        priority: 'low',
+        sortOrder: 764369015,
+        synced: true,
+        createdAt: '2026-12-01T18:17:21.901Z',
+        modifiedAt: '2026-12-01T18:17:21.901Z',
+        completedAt: '2026-12-01T19:00:00.000Z',
+        startDate: '2026-11-23T05:00:00.000Z',
+        startDateAllDay: true,
+        dueDate: '2026-11-29T05:00:00.000Z',
+        dueDateAllDay: true,
+        reminders: [{ id: 'reminder-1', trigger: '2026-11-29T04:00:00.000Z' }],
+      },
+    ]);
+
+    const [task] = parseJsonTasksFile(json);
+
+    expect(task.createdAt).toBeInstanceOf(Date);
+    expect(task.modifiedAt).toBeInstanceOf(Date);
+    expect(task.completedAt).toBeInstanceOf(Date);
+    expect(task.startDate).toBeInstanceOf(Date);
+    expect(task.dueDate).toBeInstanceOf(Date);
+    expect(task.dueDate?.getTime()).toBe(new Date('2026-11-29T05:00:00.000Z').getTime());
+    expect(task.reminders?.[0].trigger).toBeInstanceOf(Date);
+  });
+
   it('returns [] for an unrecognized JSON shape', () => {
     expect(parseJsonTasksFile(JSON.stringify({ random: 'object' }))).toEqual([]);
   });
