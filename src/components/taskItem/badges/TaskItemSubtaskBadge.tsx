@@ -14,13 +14,15 @@ export const TaskItemSubtaskBadge = ({
   completed: number;
   total: number;
   isCollapsed: boolean;
-  onToggleCollapsed: (e: MouseEvent) => void;
+  onToggleCollapsed?: (e: MouseEvent) => void;
 }) => (
   <TaskItemBadge
     className="gap-0.5"
     onClick={onToggleCollapsed}
-    ariaLabel={isCollapsed ? 'Expand subtasks' : 'Collapse subtasks'}
-    tooltip={`${completed} of ${total} ${pluralize(total, 'subtask')} complete, click to ${isCollapsed ? 'expand' : 'collapse'}`}
+    ariaLabel={
+      onToggleCollapsed ? (isCollapsed ? 'Expand subtasks' : 'Collapse subtasks') : undefined
+    }
+    tooltip={`${completed} of ${total} ${pluralize(total, 'subtask')} complete${onToggleCollapsed ? `, click to ${isCollapsed ? 'expand' : 'collapse'}` : ''}`}
   >
     <CheckCheck className="h-3 w-3" />
     <span>

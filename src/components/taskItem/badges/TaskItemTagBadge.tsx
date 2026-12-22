@@ -9,7 +9,7 @@ export const TaskItemTagBadge = ({
   onTagClick,
 }: {
   tag: Tag;
-  onTagClick: (tagId: string, event: MouseEvent) => void;
+  onTagClick?: (tagId: string, event: MouseEvent) => void;
 }) => {
   const resolveAccent = useAccentColorResolver();
   const resolvedAccentColor = useResolvedAccentColor();
@@ -18,11 +18,15 @@ export const TaskItemTagBadge = ({
   return (
     <TaskItemBadge
       color={tagColor}
-      tooltip={`Open tag: ${tag.name}`}
-      onClick={(e) => {
-        e.stopPropagation();
-        onTagClick(tag.id, e);
-      }}
+      tooltip={onTagClick ? `Open tag: ${tag.name}` : `Tag: ${tag.name}`}
+      onClick={
+        onTagClick
+          ? (e) => {
+              e.stopPropagation();
+              onTagClick(tag.id, e);
+            }
+          : undefined
+      }
     >
       {tag.emoji ? (
         <span className="text-xs leading-none">{tag.emoji}</span>
