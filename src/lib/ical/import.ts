@@ -1,9 +1,44 @@
 import { extractVTodos, parsedVTodoToTask, parseVTodo } from '$lib/ical/vtodo';
 import { loggers } from '$lib/logger';
 import type { ParsedTaskWithStatus } from '$types/task/import';
-import type { Task } from '$types/task/model';
+import type { Reminder, Task } from '$types/task/model';
 
 const log = loggers.iCal;
+
+type SerializedReminder = Omit<Reminder, 'trigger'> & { trigger: unknown };
+type SerializedTask = Omit<Partial<Task>, 'reminders'> & { reminders?: SerializedReminder[] };
+
+const toDate = (value: unknown): Date | undefined => {
+  if (value === null || value === undefined || value === '') return undefined;
+  if (!(value instanceof Date) && typeof value !== 'string' && typeof value !== 'number') {
+    return undefined;
+  }
+  const date = value instanceof Date ? value : new Date(value);
+  return Number.isNaN(date.getTime()) ? undefined : date;
+};
+
+const normalizeJsonTask = (task: SerializedTask): Partial<Task> => {
+  const { reminders: rawReminders, ...rest } = task;
+  const reminders = rawReminders
+    ?.map((reminder) => {
+      const trigger = toDate(reminder.trigger);
+      return trigger ? { ...reminder, trigger } : null;
+    })
+    .filter((reminder): reminder is Reminder => reminder !== null);
+
+  return {
+    ...rest,
+    id: crypto.randomUUID(), // Always generate new IDs
+    synced: false,
+    completedAt: toDate(rest.completedAt),
+    startDate: toDate(rest.startDate),
+    dueDate: toDate(rest.dueDate),
+    createdAt: toDate(rest.createdAt),
+    modifiedAt: toDate(rest.modifiedAt),
+    deletedAt: toDate(rest.deletedAt),
+    ...(reminders ? { reminders } : {}),
+  };
+};
 
 /** materialize a parsed import task without dropping fields that are not shown in the review UI */
 export const createImportedTask = (
@@ -121,11 +156,7 @@ export const parseJsonTasksFile = (jsonContent: string): Partial<Task>[] => {
 
     // handle array of tasks directly
     if (Array.isArray(data)) {
-      return data.map((task) => ({
-        ...task,
-        id: crypto.randomUUID(), // Always generate new IDs
-        synced: false,
-      }));
+      return data.map((task) => normalizeJsonTask(task as SerializedTask));
     }
 
     return [];
