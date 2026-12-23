@@ -37,25 +37,27 @@ export const MoveToCalendarModal = ({
       title={title}
       description={description}
       zIndex={zIndex}
-      className="max-w-sm"
+      className="h-112 max-w-sm"
       contentPadding={false}
     >
-      {task?.parentUid && (
-        <div className="mx-4 mt-4 flex items-start gap-2 rounded-lg border border-semantic-warning/30 bg-semantic-warning/10 px-3 py-2 text-sm text-surface-700 dark:text-surface-300">
-          <AlertTriangle className="mt-0.5 size-4 shrink-0 text-semantic-warning" />
-          <span>Changing the calendar will convert this subtask to a regular task.</span>
-        </div>
-      )}
+      <div className="flex h-full min-h-0 flex-col">
+        {task?.parentUid && (
+          <div className="mx-4 mt-4 flex shrink-0 items-start gap-2 rounded-lg border border-semantic-warning/30 bg-semantic-warning/10 px-3 py-2 text-sm text-surface-700 dark:text-surface-300">
+            <AlertTriangle className="mt-0.5 size-4 shrink-0 text-semantic-warning" />
+            <span>Changing the calendar will convert this subtask to a regular task.</span>
+          </div>
+        )}
 
-      <CalendarPicker
-        accounts={accounts}
-        excludedCalendarIds={[...excludedCalendarIds]}
-        onSelect={(_, calendarId) => {
-          onMove(calendarId);
-          onClose();
-        }}
-        emptyMessage="No other calendars available."
-      />
+        <CalendarPicker
+          accounts={accounts}
+          excludedCalendarIds={[...excludedCalendarIds]}
+          onSelect={(_, calendarId) => {
+            onMove(calendarId);
+            onClose();
+          }}
+          emptyMessage="No other calendars available."
+        />
+      </div>
     </ModalWrapper>
   );
 };

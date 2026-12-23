@@ -49,6 +49,20 @@ export type AccountModalStep =
   | 'stalwart-oauth'
   | 'disrootCloud-browser';
 
+const getModalDescription = (
+  step: AccountModalStep,
+  serverTypeLabel: string,
+  browserLoginDescription: string,
+  credentialsDescription: string,
+) => {
+  if (step === 'pick-type') return 'Choose your server type to get started.';
+  if (step === 'connect-method') {
+    return `Choose how to connect to your ${serverTypeLabel} account.`;
+  }
+  if (step === 'credentials') return credentialsDescription;
+  return browserLoginDescription;
+};
+
 interface AccountModalProps {
   account: Account | null;
   reauthorize?: boolean;
@@ -284,8 +298,22 @@ export const AccountModal = ({
           : draft.serverType === 'generic'
             ? 'Add a CalDAV Account'
             : `Add ${serverTypeLabel} Account`;
-  const modalDescription =
-    step === 'pick-type' ? 'Choose your server type to get started.' : undefined;
+  const browserLoginDescription =
+    draft.serverType === 'stalwart' || QUICK_CONNECT_SERVER_TYPES[draft.serverType]
+      ? `Enter your ${serverTypeLabel} server URL to get started`
+      : `Sign in to your ${serverTypeLabel} account`;
+  const credentialsDescription =
+    draft.serverType === 'stalwart' ||
+    OAUTH_SERVER_TYPES[draft.serverType] ||
+    BROWSER_LOGIN_SERVER_TYPES[draft.serverType]
+      ? 'Enter your username and app password'
+      : 'Enter your username and password';
+  const modalDescription = getModalDescription(
+    step,
+    serverTypeLabel,
+    browserLoginDescription,
+    credentialsDescription,
+  );
   const isProcessing =
     (step === 'quick-connect' && quickConnectLoginStep === 'processing') ||
     fastmailOAuthSetupInProgress ||
@@ -298,17 +326,6 @@ export const AccountModal = ({
         ? 'motion-safe:animate-step-back'
         : '';
   const isAccountTestInProgress = account ? account.id in testingAccountIds : false;
-
-  const browserLoginDescription =
-    draft.serverType === 'stalwart' || QUICK_CONNECT_SERVER_TYPES[draft.serverType]
-      ? `Enter your ${serverTypeLabel} server URL to get started`
-      : `Sign in to your ${serverTypeLabel} account`;
-  const credentialsDescription =
-    draft.serverType === 'stalwart' ||
-    OAUTH_SERVER_TYPES[draft.serverType] ||
-    BROWSER_LOGIN_SERVER_TYPES[draft.serverType]
-      ? 'Enter your username and app password'
-      : 'Enter your username and password';
 
   const footerProps = {
     account,
@@ -348,7 +365,7 @@ export const AccountModal = ({
       onClose={handleClose}
       title={modalTitle}
       description={modalDescription}
-      size={step === 'pick-type' ? 'xl' : 'md'}
+      className="h-154 max-w-xl"
       zIndex={zIndex}
       contentPadding={false}
       contentOverflow="auto"

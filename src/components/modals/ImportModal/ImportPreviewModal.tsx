@@ -118,7 +118,7 @@ export const ImportPreviewModal = ({
       title="Preview tasks"
       description={description}
       zIndex="z-70"
-      className="max-h-[75vh] max-w-2xl"
+      className="h-128 max-h-[75vh] max-w-2xl"
     >
       <div className="space-y-2">
         {visibleTasks.map((task, index) => (

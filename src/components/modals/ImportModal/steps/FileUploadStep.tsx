@@ -82,7 +82,7 @@ export const FileUploadStep = ({
   };
 
   return (
-    <div className="space-y-3">
+    <div className="flex min-h-full flex-col gap-3">
       {/* biome-ignore lint/a11y/useSemanticElements: drop zone requires div for drag-drop functionality */}
       <div
         role="button"
@@ -100,7 +100,7 @@ export const FileUploadStep = ({
         }}
         onDragEnter={onDragEnter}
         onDragLeave={handleDragLeave}
-        className={`relative cursor-pointer rounded-lg border border-dashed p-6 text-center outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2 dark:focus-visible:ring-offset-surface-800 ${
+        className={`relative flex flex-1 cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed p-6 text-center outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2 dark:focus-visible:ring-offset-surface-800 ${
           isDraggingOver
             ? 'border-primary-ink bg-primary-500/10'
             : fileName

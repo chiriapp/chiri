@@ -52,8 +52,8 @@ export const CalendarPicker = ({
   }, [accountGroups, searchQuery]);
 
   return (
-    <div>
-      <div className="p-4 pb-3">
+    <div className="flex h-full min-h-0 flex-col">
+      <div className="shrink-0 p-4 pb-3">
         <div className="relative">
           <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-surface-500 dark:text-surface-400" />
           <input
@@ -67,7 +67,7 @@ export const CalendarPicker = ({
         </div>
       </div>
 
-      <div className="max-h-96 overflow-y-auto px-2 pt-1 pb-4">
+      <div className="min-h-0 flex-1 overflow-y-auto px-2 pt-1 pb-4">
         {filteredGroups.length === 0 ? (
           <div className="p-4 text-center text-sm text-surface-500 dark:text-surface-400">
             {searchQuery.trim() ? 'No calendars match your search.' : emptyMessage}

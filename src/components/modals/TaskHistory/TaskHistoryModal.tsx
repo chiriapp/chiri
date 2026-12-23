@@ -55,7 +55,7 @@ export const TaskHistoryModal = ({
       title="History"
       description={taskTitle}
       zIndex="z-60"
-      className="max-h-[80vh] max-w-md"
+      className="h-120 max-h-[80vh] max-w-md"
     >
       {isLoading ? (
         <p className="text-sm text-surface-500 dark:text-surface-400">Loading...</p>
