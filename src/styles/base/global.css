@@ -1,4 +1,7 @@
 :root {
+  /* shared titlebar/header row height; keep in sync with the caption button
+     height in the Windows/macOS native window controls */
+  --app-header-height: 2.75rem;
   --semantic-info: #2563eb; /* blue-600 */
   --semantic-due-today: #ea580c; /* orange-600 */
   --semantic-warning: #d97706; /* amber-600 */

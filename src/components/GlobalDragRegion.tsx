@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { settingsStore } from '$context/settingsContext';
-import { isMacPlatform } from '$utils/platform';
+import { supportsIntegratedTitlebar } from '$utils/platform';
 
 /**
  * global drag region for macOS integrated window decorations
@@ -13,10 +13,9 @@ import { isMacPlatform } from '$utils/platform';
  * drag regions on the sidebar and main headers
  */
 export const GlobalDragRegion = () => {
-  const isMac = isMacPlatform();
   const settings = useSyncExternalStore(settingsStore.subscribe, settingsStore.getSnapshot);
 
-  if (!isMac || settings.windowDecorationStyle !== 'integrated') {
+  if (!supportsIntegratedTitlebar() || settings.windowDecorationStyle !== 'integrated') {
     return null;
   }
 
@@ -24,7 +23,7 @@ export const GlobalDragRegion = () => {
     <div
       data-tauri-drag-region
       aria-hidden="true"
-      className="app-global-drag-region pointer-events-auto fixed top-0 right-0 left-0 z-50 h-13"
+      className="app-global-drag-region pointer-events-auto fixed top-0 right-0 left-0 z-50 h-(--app-header-height)"
     />
   );
 };

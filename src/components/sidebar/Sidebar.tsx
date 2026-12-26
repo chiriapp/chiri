@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { SidebarCollapsedView } from '$components/sidebar/collapsed/SidebarCollapsedView';
 import { SidebarExpandedView } from '$components/sidebar/expanded/SidebarExpandedView';
-import { SidebarHeader } from '$components/sidebar/SidebarHeader';
 import { SidebarOverlays } from '$components/sidebar/SidebarOverlays';
 import { getFilterPresetId } from '$constants/filters';
 import { useConnectionStore } from '$context/connectionContext';
@@ -34,7 +33,6 @@ interface SidebarProps {
   onOpenImport?: () => void;
   isCollapsed: boolean;
   width: number;
-  onToggleCollapse: () => void;
   onWidthChange: (width: number) => void;
   updateAvailable?: boolean;
   onUpdateClick?: () => void;
@@ -52,7 +50,6 @@ export const Sidebar = ({
   onOpenImport,
   isCollapsed,
   width,
-  onToggleCollapse,
   onWidthChange,
   updateAvailable,
   onUpdateClick,
@@ -256,7 +253,7 @@ export const Sidebar = ({
       {/* biome-ignore lint/a11y/noStaticElementInteractions: container onClick for closing context menu on outside click */}
       {/* biome-ignore lint/a11y/useKeyWithClickEvents: container onClick for closing context menu on outside click */}
       <div
-        className={`app-sidebar relative flex h-full flex-col overflow-hidden bg-surface-100 dark:bg-surface-900 ${!isResizing ? 'motion-safe:transition-[width] motion-safe:duration-200 motion-safe:ease-in-out' : ''}`}
+        className={`app-sidebar bg-surface-100 dark:bg-surface-900 relative flex h-full flex-col overflow-hidden ${!isResizing ? 'motion-safe:transition-[width] motion-safe:duration-200 motion-safe:ease-in-out' : ''}`}
         style={{ width: isCollapsed ? 52 : width }}
         onClick={handleCloseContextMenu}
       >
@@ -268,12 +265,6 @@ export const Sidebar = ({
             className={`app-sidebar-resize-handle absolute top-0 right-0 z-10 h-full w-1 cursor-col-resize transition-colors ${isResizing ? 'bg-primary-400 dark:bg-primary-600' : 'hover:bg-primary-400 dark:hover:bg-primary-600'}`}
           />
         )}
-
-        <SidebarHeader
-          showExpandedContent={showExpandedContent}
-          showCollapsedContent={showCollapsedContent}
-          onToggleCollapse={onToggleCollapse}
-        />
 
         {!isCollapsed && (
           <SidebarExpandedView

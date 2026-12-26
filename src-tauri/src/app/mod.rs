@@ -107,8 +107,6 @@ pub fn run() {
             macos::menu::apply_macos_menu_fixes,
             #[cfg(target_os = "macos")]
             macos::dock_menu::update_macos_dock_menu,
-            #[cfg(target_os = "macos")]
-            macos::window_controls::set_macos_window_decoration_style,
             notifications::commands::set_notification_action_config,
             notifications::commands::send_notification_with_actions,
             notifications::commands::send_simple_notification,
@@ -139,6 +137,11 @@ pub fn run() {
             utils::mobileconfig::decode_mobile_config,
             #[cfg(target_os = "macos")]
             window::set_hide_dock_icon_when_window_closed,
+            window::set_window_decoration_style,
+            #[cfg(windows)]
+            crate::windows::window_controls::set_caption_button_pointer_cursor,
+            #[cfg(windows)]
+            crate::windows::system_menu::show_window_system_menu,
         ])
         .setup(setup::setup_app)
         .on_menu_event(|app, event| {

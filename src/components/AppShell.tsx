@@ -11,13 +11,15 @@ import { OfflineBanner } from '$components/banners/OfflineBanner';
 import { DragOverlay } from '$components/DragOverlay';
 import { Header } from '$components/header/Header';
 import { Sidebar } from '$components/sidebar/Sidebar';
+import { SidebarToggle } from '$components/sidebar/SidebarToggle';
 import { TaskList } from '$components/TaskList';
 import { TaskEditor } from '$components/taskEditor/TaskEditor';
 import { useSettingsStore } from '$context/settingsContext';
+import { useIntegratedTitlebarPlatform } from '$hooks/system/useIntegratedTitlebarPlatform';
 import { useWindowFullscreen } from '$hooks/system/useWindowFullscreen';
 import { useDonationReminder } from '$hooks/useDonationReminder';
 import type { Task } from '$types/task/model';
-import { isMacPlatform } from '$utils/platform';
+import { supportsIntegratedTitlebar } from '$utils/platform';
 
 interface AppShellProps {
   children: ReactNode;
@@ -85,24 +87,37 @@ export const AppShell = ({
   onEditorResizeStart,
   onOpenNotificationSettings,
 }: AppShellProps) => {
-  const isMac = isMacPlatform();
   const isFullscreen = useWindowFullscreen();
   const { windowDecorationStyle } = useSettingsStore();
   const donationReminder = useDonationReminder();
-  const usesIntegratedTitlebar = isMac && windowDecorationStyle === 'integrated';
-  const platform = usesIntegratedTitlebar ? 'macos' : undefined;
+  const integratedTitlebarPlatform = useIntegratedTitlebarPlatform();
+  const usesIntegratedTitlebar = integratedTitlebarPlatform !== null;
+  const canIntegrateTitlebar = supportsIntegratedTitlebar();
   const appliedWindowDecorationStyle = useRef(windowDecorationStyle);
 
   useEffect(() => {
-    if (!isMac || appliedWindowDecorationStyle.current === windowDecorationStyle) return;
+    if (!canIntegrateTitlebar || appliedWindowDecorationStyle.current === windowDecorationStyle)
+      return;
 
     appliedWindowDecorationStyle.current = windowDecorationStyle;
-    void invoke('set_macos_window_decoration_style', {
+    void invoke('set_window_decoration_style', {
       style: windowDecorationStyle,
     }).catch((error) => {
-      console.error('Failed to apply macOS window decoration style:', error);
+      console.error('Failed to apply window decoration style:', error);
     });
-  }, [isMac, windowDecorationStyle]);
+  }, [canIntegrateTitlebar, windowDecorationStyle]);
+
+  const headerProps = {
+    isSyncing: isSyncInProgress,
+    syncingCalendarId,
+    syncProgress,
+    onSync,
+    disableSync,
+    isConnectionTesting,
+    isOffline,
+    lastSyncTime,
+    lastSyncSource,
+  };
 
   const handleContextMenu: MouseEventHandler<HTMLDivElement> = (event) => {
     const target = event.target as HTMLElement;
@@ -118,10 +133,10 @@ export const AppShell = ({
   return (
     <div
       role="application"
-      data-platform={platform}
+      data-platform={integratedTitlebarPlatform ?? undefined}
       data-sidebar-collapsed={sidebarCollapsed ? 'true' : undefined}
       data-window-fullscreen={usesIntegratedTitlebar && isFullscreen ? 'true' : undefined}
-      className="app-shell flex h-screen overflow-hidden bg-surface-50 dark:bg-surface-900"
+      className="app-shell bg-surface-50 dark:bg-surface-900 flex h-screen flex-col overflow-hidden"
       onContextMenu={handleContextMenu}
       {...rootFileDropProps}
     >
@@ -129,82 +144,62 @@ export const AppShell = ({
         <DragOverlay isUnsupportedFile={isUnsupportedFile} />
       )}
 
-      <Sidebar
-        onOpenSettings={onOpenSettings}
-        onOpenImport={onOpenImport}
-        isCollapsed={sidebarCollapsed}
-        width={sidebarWidth}
-        onToggleCollapse={onToggleSidebarCollapsed}
-        onWidthChange={onSidebarWidthChange}
-        updateAvailable={updateAvailable}
-        onUpdateClick={onUpdateClick}
-      />
+      <div
+        data-tauri-drag-region={integratedTitlebarPlatform === 'windows' ? 'deep' : 'true'}
+        className="app-topbar bg-surface-50 dark:bg-surface-900 flex h-(--app-header-height) shrink-0 items-center"
+      >
+        <SidebarToggle isCollapsed={sidebarCollapsed} onToggleCollapse={onToggleSidebarCollapsed} />
+        <Header {...headerProps} />
+      </div>
 
-      <main className="flex min-w-0 flex-1 flex-col">
-        {usesIntegratedTitlebar ? (
-          <div data-tauri-drag-region className="pointer-events-auto flex h-13 shrink-0 flex-col">
-            <Header
-              className="pointer-events-none"
-              isSyncing={isSyncInProgress}
-              syncingCalendarId={syncingCalendarId}
-              syncProgress={syncProgress}
-              onSync={onSync}
-              disableSync={disableSync}
-              isConnectionTesting={isConnectionTesting}
-              isOffline={isOffline}
-              lastSyncTime={lastSyncTime}
-              lastSyncSource={lastSyncSource}
-            />
-          </div>
-        ) : (
-          <Header
-            isSyncing={isSyncInProgress}
-            syncingCalendarId={syncingCalendarId}
-            syncProgress={syncProgress}
-            onSync={onSync}
-            disableSync={disableSync}
-            isConnectionTesting={isConnectionTesting}
-            isOffline={isOffline}
-            lastSyncTime={lastSyncTime}
-            lastSyncSource={lastSyncSource}
-          />
-        )}
+      <div className="flex min-h-0 flex-1 overflow-hidden">
+        <Sidebar
+          onOpenSettings={onOpenSettings}
+          onOpenImport={onOpenImport}
+          isCollapsed={sidebarCollapsed}
+          width={sidebarWidth}
+          onWidthChange={onSidebarWidthChange}
+          updateAvailable={updateAvailable}
+          onUpdateClick={onUpdateClick}
+        />
 
-        <div className="flex min-h-0 flex-1 overflow-hidden">
-          <div
-            className={`flex min-h-0 min-w-0 flex-1 flex-col ${visibleTask ? 'hidden lg:flex' : ''}`}
-          >
-            <OfflineBanner
-              isOffline={isOffline}
-              isReconnecting={isReconnecting}
-              syncOnReconnect={syncOnReconnect}
-            />
-
-            {donationReminder.isVisible && (
-              <DonationReminderBanner onDismiss={donationReminder.dismiss} />
-            )}
-
-            <TaskList />
-          </div>
-
-          {visibleTask && (
+        <main className="app-main flex min-w-0 flex-1 flex-col">
+          <div className="flex min-h-0 flex-1 overflow-hidden">
             <div
-              className="relative flex-1 overflow-hidden border-surface-300 bg-white lg:flex-none lg:border-l dark:border-surface-700 dark:bg-surface-800"
-              style={{ width: taskEditorWidth }}
+              className={`flex min-h-0 min-w-0 flex-1 flex-col ${visibleTask ? 'hidden lg:flex' : ''}`}
             >
-              {/* biome-ignore lint/a11y/noStaticElementInteractions: resize handle requires mouse events for drag functionality */}
-              <div
-                onMouseDown={onEditorResizeStart}
-                className="absolute top-0 left-0 z-10 h-full w-1 cursor-col-resize transition-colors hover:bg-primary-400 dark:hover:bg-primary-600"
+              <OfflineBanner
+                isOffline={isOffline}
+                isReconnecting={isReconnecting}
+                syncOnReconnect={syncOnReconnect}
               />
-              <TaskEditor
-                task={visibleTask}
-                onOpenNotificationSettings={onOpenNotificationSettings}
-              />
+
+              {donationReminder.isVisible && (
+                <DonationReminderBanner onDismiss={donationReminder.dismiss} />
+              )}
+
+              <TaskList />
             </div>
-          )}
-        </div>
-      </main>
+
+            {visibleTask && (
+              <div
+                className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 relative flex-1 overflow-hidden bg-white lg:flex-none lg:border-l"
+                style={{ width: taskEditorWidth }}
+              >
+                {/* biome-ignore lint/a11y/noStaticElementInteractions: resize handle requires mouse events for drag functionality */}
+                <div
+                  onMouseDown={onEditorResizeStart}
+                  className="hover:bg-primary-400 dark:hover:bg-primary-600 absolute top-0 left-0 z-10 h-full w-1 cursor-col-resize transition-colors"
+                />
+                <TaskEditor
+                  task={visibleTask}
+                  onOpenNotificationSettings={onOpenNotificationSettings}
+                />
+              </div>
+            )}
+          </div>
+        </main>
+      </div>
 
       {children}
     </div>

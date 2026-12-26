@@ -11,6 +11,34 @@ pub fn set_hide_dock_icon_when_window_closed(enabled: bool) {
     HIDE_DOCK_ICON_WHEN_WINDOW_CLOSED.store(enabled, Ordering::Relaxed);
 }
 
+#[tauri::command]
+pub fn set_window_decoration_style(
+    window: tauri::WebviewWindow,
+    style: &str,
+) -> Result<(), String> {
+    let integrated = match style {
+        "integrated" => true,
+        "native" => false,
+        _ => return Err(format!("Unknown window decoration style: {style}")),
+    };
+
+    #[cfg(target_os = "macos")]
+    {
+        crate::macos::window_controls::set_integrated_titlebar(&window, integrated)
+    }
+
+    #[cfg(windows)]
+    {
+        crate::windows::window_controls::set_integrated_titlebar(&window, integrated)
+    }
+
+    #[cfg(target_os = "linux")]
+    {
+        let _ = (window, integrated);
+        Ok(())
+    }
+}
+
 /// show the dock icon on macOS when the window is shown
 #[cfg(target_os = "macos")]
 pub fn show_dock_icon<R: tauri::Runtime>(app_handle: &tauri::AppHandle<R>) {
@@ -120,12 +148,21 @@ pub fn handle_window_event<R: tauri::Runtime>(window: &tauri::Window<R>, event: 
             }
         }
         #[cfg(windows)]
+        WindowEvent::Resized(_) if window.label() == "main" => {
+            crate::windows::window_controls::sync_caption_overlay(window);
+        }
+        #[cfg(windows)]
         WindowEvent::ScaleFactorChanged { scale_factor, .. } if window.label() == "main" => {
+            crate::windows::window_controls::sync_caption_overlay(window);
             if let Err(error) =
                 crate::tray::update_windows_tray_icon(window.app_handle(), *scale_factor)
             {
                 log::warn!("[Window] Failed to update tray icon for display scale: {error}");
             }
+        }
+        #[cfg(windows)]
+        WindowEvent::Focused(false) if window.label() == "main" => {
+            crate::windows::window_controls::clear_caption_hover(window);
         }
         WindowEvent::Focused(true) => {
             handle_focus_event(window);

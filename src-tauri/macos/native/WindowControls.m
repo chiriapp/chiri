@@ -4,7 +4,8 @@
 
 static const CGFloat ChiriTrafficLightGap = 8.0;
 static const CGFloat ChiriTrafficLightInsetX = 16.0;
-static const CGFloat ChiriTitlebarHeight = 52.0;
+// keep in sync with --app-header-height
+static const CGFloat ChiriTitlebarHeight = 44.0;
 static const void *ChiriWindowControlsPendingKey = &ChiriWindowControlsPendingKey;
 static const void *ChiriWindowControlsPendingCaptureKey =
     &ChiriWindowControlsPendingCaptureKey;

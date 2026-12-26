@@ -21,6 +21,9 @@ mod window;
 #[cfg(target_os = "macos")]
 mod macos;
 
+#[cfg(target_os = "windows")]
+mod windows;
+
 fn main() {
     app::run();
 }

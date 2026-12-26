@@ -24,6 +24,7 @@ import { WelcomeStep } from '$components/modals/OnboardingModal/steps/WelcomeSte
 import { useNotificationContext } from '$context/notificationContext';
 import { useSettingsStore } from '$context/settingsContext';
 import { useAutostart } from '$hooks/system/useAutostart';
+import { useIntegratedTitlebarPlatform } from '$hooks/system/useIntegratedTitlebarPlatform';
 import { useTrayHostAvailability } from '$hooks/system/useTrayHostAvailability';
 import { useWindowFullscreen } from '$hooks/system/useWindowFullscreen';
 import { toastManager } from '$lib/toast-manager';
@@ -148,7 +149,6 @@ export const OnboardingModal = ({
     setEnableSystemTray,
     showWindowOnLoginLaunch,
     setShowWindowOnLoginLaunch,
-    windowDecorationStyle,
   } = useSettingsStore();
   const { permissionStatus, isCheckingPermission, requestPermission } = useNotificationContext();
   const autostart = useAutostart();
@@ -157,7 +157,8 @@ export const OnboardingModal = ({
 
   const isMac = isMacPlatform();
   const isWindowFullscreen = useWindowFullscreen();
-  const reservesTitlebar = isMac && windowDecorationStyle === 'integrated' && !isWindowFullscreen;
+  const integratedTitlebarPlatform = useIntegratedTitlebarPlatform();
+  const reservesTitlebar = integratedTitlebarPlatform !== null && !isWindowFullscreen;
   const macPermissionPending =
     isMac &&
     permissionStatus !== null &&
@@ -261,19 +262,19 @@ export const OnboardingModal = ({
       preventClose
       fullscreen
       zIndex="z-60"
-      className={`transition-opacity duration-200 ease-out motion-safe:animate-fade-in ${isFinishing ? 'pointer-events-none opacity-0' : ''}`}
+      className={`motion-safe:animate-fade-in transition-opacity duration-200 ease-out ${isFinishing ? 'pointer-events-none opacity-0' : ''}`}
       contentPadding={false}
       contentOverflow="hidden"
       backdropClassName={`bg-surface-50 transition-opacity duration-200 ease-out dark:bg-surface-900 ${isFinishing ? 'opacity-0' : 'opacity-100'}`}
       animateBackdrop={false}
       dialogAnimationDelayMs={0}
     >
-      <div className="relative flex min-h-0 w-full flex-1 bg-surface-50 dark:bg-surface-900">
+      <div className="bg-surface-50 dark:bg-surface-900 relative flex min-h-0 w-full flex-1">
         {reservesTitlebar && (
           <div
             data-tauri-drag-region
             aria-hidden="true"
-            className="absolute top-0 right-0 left-0 z-10 h-13"
+            className="absolute top-0 right-0 left-0 z-10 h-(--app-header-height)"
           />
         )}
 
@@ -284,7 +285,9 @@ export const OnboardingModal = ({
           onStepSelect={setCurrentStep}
         />
 
-        <div className={`flex min-w-0 flex-1 flex-col ${reservesTitlebar ? 'pt-13' : ''}`}>
+        <div
+          className={`flex min-w-0 flex-1 flex-col ${reservesTitlebar ? 'pt-(--app-header-height)' : ''}`}
+        >
           <div className="min-h-0 flex-1 overflow-hidden px-8 pt-8 lg:px-12 lg:pt-10">
             <div className="mx-auto flex h-full min-h-0 max-w-4xl flex-col gap-6">
               {renderOnboardingStepHeader(currentStep, hasConnectedCalDAVHome, calDAVAccountCount)}
@@ -350,7 +353,7 @@ export const OnboardingModal = ({
             </div>
           </div>
 
-          <div className="shrink-0 border-surface-300 border-t px-8 py-4 lg:px-12 dark:border-surface-700">
+          <div className="border-surface-300 dark:border-surface-700 shrink-0 border-t px-8 py-4 lg:px-12">
             <div className="mx-auto flex w-full max-w-4xl items-center justify-between gap-3">
               {footerLeft}
               <OnboardingModalFooter

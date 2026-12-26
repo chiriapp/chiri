@@ -1,4 +1,23 @@
 {
+  "app": {
+    "windows": [
+      {
+        "fullscreen": false,
+        "resizable": true,
+        "title": "Chiri",
+        "width": 1200,
+        "height": 800,
+        "minWidth": 800,
+        "minHeight": 600,
+        "decorations": false,
+        "shadow": true,
+        "dragDropEnabled": false,
+        "backgroundColor": "#18181B",
+        "visible": false,
+        "focus": true
+      }
+    ]
+  },
   "bundle": {
     "targets": ["nsis", "msi"],
     "icon": ["icons/icon.ico"],

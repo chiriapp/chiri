@@ -48,6 +48,7 @@ dependencies = [
  "tokio-tungstenite",
  "user-notify",
  "uuid",
+ "windows",
  "winrt-toast-reborn",
  "zbus",
 ]

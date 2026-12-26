@@ -52,6 +52,13 @@ export const isWindowsPlatform = () => {
   return platform() === 'windows';
 };
 
+/**
+ * detect if the platform supports an integrated titlebar
+ */
+export const supportsIntegratedTitlebar = () => {
+  return isMacPlatform() || isWindowsPlatform();
+};
+
 export const getInstallType = async () => {
   try {
     return await invoke<InstallType>('get_install_type');

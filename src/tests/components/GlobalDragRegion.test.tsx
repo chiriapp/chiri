@@ -35,7 +35,7 @@ describe('GlobalDragRegion', () => {
   });
 
   afterEach(() => {
-    root.unmount();
+    act(() => root.unmount());
     container.remove();
   });
 
@@ -49,8 +49,20 @@ describe('GlobalDragRegion', () => {
     expect(dragRegion?.classList.contains('app-global-drag-region')).toBe(true);
   });
 
-  it('renders nothing on non-macOS platforms', async () => {
+  it('renders a top drag region on Windows with integrated decorations', async () => {
     mockPlatform = 'windows';
+
+    await act(async () => {
+      root.render(<GlobalDragRegion />);
+    });
+
+    const dragRegion = container.querySelector('[data-tauri-drag-region]');
+    expect(dragRegion).not.toBeNull();
+    expect(dragRegion?.classList.contains('app-global-drag-region')).toBe(true);
+  });
+
+  it('renders nothing on unsupported platforms', async () => {
+    mockPlatform = 'linux';
 
     await act(async () => {
       root.render(<GlobalDragRegion />);

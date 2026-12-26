@@ -57,7 +57,10 @@ pub(super) fn setup_app(
     if let Some(window) = app.get_webview_window("main") {
         crate::linux::decorations::configure_titlebar_for_de(&window);
     }
-
+    #[cfg(windows)]
+    if let Some(window) = app.get_webview_window("main") {
+        crate::windows::window_controls::install_caption_hit_test(&window);
+    }
     #[cfg(target_os = "linux")]
     {
         let state = app.state::<crate::push::kunifiedpush::UnifiedPushState>();

@@ -61,7 +61,7 @@ export const ModalBackdrop = ({
     <div
       data-tauri-drag-region
       aria-hidden="true"
-      className="modal-titlebar-drag-region pointer-events-auto absolute top-0 right-0 left-0 hidden h-13"
+      className="modal-titlebar-drag-region pointer-events-auto absolute top-0 right-0 left-0 hidden h-(--app-header-height)"
     />
     {/* modal content container */}
     <div className="pointer-events-auto contents">{children}</div>

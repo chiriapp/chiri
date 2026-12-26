@@ -14,7 +14,12 @@ import { preferencesRepository } from '$lib/preferences/repository';
 import { dataStore } from '$lib/store';
 import { setActiveFilter, setAllTasksView, setRecentlyDeletedView } from '$lib/store/ui';
 import { getActiveListKey, getCurrentListIndex, getOrderedListItems } from '$utils/navigation';
-import { getTrayHostAvailable, isLinuxPlatform, isMacPlatform } from '$utils/platform';
+import {
+  getTrayHostAvailable,
+  isLinuxPlatform,
+  isMacPlatform,
+  supportsIntegratedTitlebar,
+} from '$utils/platform';
 
 const log = loggers.bootstrap;
 
@@ -31,16 +36,16 @@ const applyMacDockIconPreference = async () => {
   }
 };
 
-const applyMacWindowDecorationPreference = async () => {
-  if (!isMacPlatform()) return;
+const applyWindowDecorationPreference = async () => {
+  if (!supportsIntegratedTitlebar()) return;
 
   const { windowDecorationStyle } = settingsStore.getState();
   try {
-    await invoke('set_macos_window_decoration_style', {
+    await invoke('set_window_decoration_style', {
       style: windowDecorationStyle,
     });
   } catch (error) {
-    log.error('Failed to apply macOS window decoration preference:', error);
+    log.error('Failed to apply window decoration preference:', error);
   }
 };
 
@@ -125,7 +130,7 @@ export const initializeApp = async () => {
   log.info('Starting application initialization...');
 
   await settingsStore.initialize();
-  await applyMacWindowDecorationPreference();
+  await applyWindowDecorationPreference();
 
   await dataStore.initialize();
   await initializeTaskSnoozes();

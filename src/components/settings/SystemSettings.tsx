@@ -16,6 +16,7 @@ import {
   isAppImageInstall,
   isLinuxPlatform,
   isMacPlatform,
+  isWindowsPlatform,
   removeAppImageDesktopIntegration,
 } from '$utils/platform';
 
@@ -30,6 +31,7 @@ export const SystemSettings = () => {
   const autostart = useAutostart();
   const isLinux = isLinuxPlatform();
   const isMac = isMacPlatform();
+  const isWindows = isWindowsPlatform();
   const [isAppImage, setIsAppImage] = useState<boolean | null>(null);
   const [isDesktopFileInstalled, setIsDesktopFileInstalled] = useState<boolean | null>(null);
   const [isTogglingIntegration, setIsTogglingIntegration] = useState(false);
@@ -136,16 +138,16 @@ export const SystemSettings = () => {
 
   return (
     <div className="space-y-4">
-      <h3 className="font-semibold text-base text-surface-800 dark:text-surface-200">
+      <h3 className="text-surface-800 dark:text-surface-200 text-base font-semibold">
         Startup & window
       </h3>
-      <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+      <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
         <label
           className={`flex items-center justify-between p-4 ${launchAtLoginBusy ? 'cursor-wait' : ''}`}
         >
           <div>
-            <p className="text-sm text-surface-700 dark:text-surface-300">Launch at login</p>
-            <p className="flex items-center gap-1.5 text-surface-500 text-xs dark:text-surface-400">
+            <p className="text-surface-700 dark:text-surface-300 text-sm">Launch at login</p>
+            <p className="text-surface-500 dark:text-surface-400 flex items-center gap-1.5 text-xs">
               {launchAtLoginBusy && (
                 <LoadingSpinner className={`size-3 ${launchAtLoginSpinnerClass}`} />
               )}
@@ -157,20 +159,20 @@ export const SystemSettings = () => {
             checked={autostart.enabled ?? false}
             disabled={launchAtLoginBusy}
             onChange={(e) => autostart.setEnabled(e.target.checked)}
-            className={`shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${launchAtLoginBusy ? 'checkbox-busy' : ''}`}
+            className={`border-surface-300 focus-visible:ring-primary-ink shrink-0 rounded-sm outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${launchAtLoginBusy ? 'checkbox-busy' : ''}`}
           />
         </label>
 
         <div className="px-4 pb-4">
-          <div className="space-y-3 border-surface-300 border-l-2 pl-4 dark:border-surface-600">
+          <div className="border-surface-300 dark:border-surface-600 space-y-3 border-l-2 pl-4">
             <label
               className={`flex items-center justify-between ${startQuietlyAtLoginDisabled ? 'cursor-not-allowed opacity-70' : ''}`}
             >
               <div>
-                <p className="text-sm text-surface-700 dark:text-surface-300">
+                <p className="text-surface-700 dark:text-surface-300 text-sm">
                   Start quietly in tray at login
                 </p>
-                <p className="text-surface-500 text-xs dark:text-surface-400">
+                <p className="text-surface-500 dark:text-surface-400 text-xs">
                   Hide the main window when Chiri starts automatically. Requires system tray.
                 </p>
               </div>
@@ -179,7 +181,7 @@ export const SystemSettings = () => {
                 checked={!showWindowOnLoginLaunch}
                 disabled={startQuietlyAtLoginDisabled}
                 onChange={(e) => setShowWindowOnLoginLaunch(!e.target.checked)}
-                className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
+                className="border-surface-300 focus-visible:ring-primary-ink shrink-0 rounded-sm outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
               />
             </label>
           </div>
@@ -187,13 +189,13 @@ export const SystemSettings = () => {
 
         {isMac && (
           <>
-            <div className="border-surface-300 border-t dark:border-surface-700" />
+            <div className="border-surface-300 dark:border-surface-700 border-t" />
 
             <div className="px-4 py-3">
               <button
                 type="button"
                 onClick={handleOpenLoginItemsSettings}
-                className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-surface-100 px-3 py-1.5 text-sm text-surface-700 outline-hidden transition-colors hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60 dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600"
+                className="bg-surface-100 text-surface-700 hover:bg-surface-200 focus-visible:ring-primary-ink dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600 inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-1.5 text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60"
               >
                 Open macOS Settings
               </button>
@@ -203,19 +205,19 @@ export const SystemSettings = () => {
 
         {autostart.error && (
           <div className="px-4 pb-4">
-            <div className="flex gap-2 rounded-lg border border-semantic-error/30 bg-semantic-error/10 p-3">
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-semantic-error" />
+            <div className="border-semantic-error/30 bg-semantic-error/10 flex gap-2 rounded-lg border p-3">
+              <AlertTriangle className="text-semantic-error mt-0.5 h-4 w-4 shrink-0" />
               <p className="text-semantic-error text-xs">{autostart.error}</p>
             </div>
           </div>
         )}
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+      <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
         <label className="flex items-center justify-between p-4">
           <div>
-            <p className="text-sm text-surface-700 dark:text-surface-300">Enable system tray</p>
-            <p className="text-surface-500 text-xs dark:text-surface-400">
+            <p className="text-surface-700 dark:text-surface-300 text-sm">Enable system tray</p>
+            <p className="text-surface-500 dark:text-surface-400 text-xs">
               Lets Chiri run in the background with a tray icon
             </p>
           </div>
@@ -223,19 +225,19 @@ export const SystemSettings = () => {
             type="checkbox"
             checked={enableSystemTray}
             onChange={(e) => handleSystemTrayChange(e.target.checked)}
-            className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2"
+            className="border-surface-300 focus-visible:ring-primary-ink shrink-0 rounded-sm outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2"
           />
         </label>
 
         {isMac && (
           <div className="px-4 pb-4">
-            <div className="space-y-3 border-surface-300 border-l-2 pl-4 dark:border-surface-600">
+            <div className="border-surface-300 dark:border-surface-600 space-y-3 border-l-2 pl-4">
               <label
                 className={`flex items-center justify-between ${!enableSystemTray ? 'cursor-not-allowed opacity-50' : ''}`}
               >
                 <div>
-                  <p className="text-sm text-surface-700 dark:text-surface-300">Hide Dock icon</p>
-                  <p className="text-surface-500 text-xs dark:text-surface-400">
+                  <p className="text-surface-700 dark:text-surface-300 text-sm">Hide Dock icon</p>
+                  <p className="text-surface-500 dark:text-surface-400 text-xs">
                     Hide the Dock icon when all windows are closed
                   </p>
                 </div>
@@ -244,7 +246,7 @@ export const SystemSettings = () => {
                   checked={hideDockIconWhenWindowClosed}
                   disabled={!enableSystemTray}
                   onChange={(e) => handleHideDockIconWhenWindowClosedChange(e.target.checked)}
-                  className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2 disabled:opacity-50"
+                  className="border-surface-300 focus-visible:ring-primary-ink shrink-0 rounded-sm outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50"
                 />
               </label>
             </div>
@@ -258,15 +260,15 @@ export const SystemSettings = () => {
         )}
       </div>
 
-      {isMac && (
-        <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+      {(isMac || isWindows) && (
+        <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
           <label
             htmlFor="window-decoration-style"
             className="flex items-center justify-between gap-4 p-4"
           >
             <div>
-              <p className="text-sm text-surface-700 dark:text-surface-300">Window decorations</p>
-              <p className="text-surface-500 text-xs dark:text-surface-400">
+              <p className="text-surface-700 dark:text-surface-300 text-sm">Window decorations</p>
+              <p className="text-surface-500 dark:text-surface-400 text-xs">
                 Choose between integrated or standard decorations
               </p>
             </div>
@@ -276,7 +278,7 @@ export const SystemSettings = () => {
               onChange={(event) =>
                 setWindowDecorationStyle(event.target.value as 'integrated' | 'native')
               }
-              className="shrink-0 rounded-lg border border-transparent bg-surface-100 text-sm text-surface-800 outline-hidden transition-colors focus:border-primary-ink focus:bg-white dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800"
+              className="bg-surface-100 text-surface-800 focus:border-primary-ink dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 shrink-0 rounded-lg border border-transparent text-sm outline-hidden transition-colors focus:bg-white"
             >
               <option value="integrated">Integrated</option>
               <option value="native">Standard</option>
@@ -286,13 +288,13 @@ export const SystemSettings = () => {
       )}
 
       {isMac && (
-        <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+        <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
           <label className="flex items-center justify-between p-4">
             <div>
-              <p className="text-sm text-surface-700 dark:text-surface-300">
+              <p className="text-surface-700 dark:text-surface-300 text-sm">
                 Show warning before quitting with ⌘Q
               </p>
-              <p className="text-surface-500 text-xs dark:text-surface-400">
+              <p className="text-surface-500 dark:text-surface-400 text-xs">
                 Hold or double press ⌘Q to quit. Requires restart.
               </p>
             </div>
@@ -300,22 +302,22 @@ export const SystemSettings = () => {
               type="checkbox"
               checked={confirmBeforeQuit}
               onChange={(e) => setConfirmBeforeQuit(e.target.checked)}
-              className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2"
+              className="border-surface-300 focus-visible:ring-primary-ink shrink-0 rounded-sm outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2"
             />
           </label>
         </div>
       )}
 
       {restartRequired && (
-        <div className="overflow-hidden rounded-lg border border-surface-300 dark:border-surface-700">
-          <div className="flex items-center justify-between gap-4 bg-surface-100 px-4 py-3 dark:bg-surface-700/50">
-            <p className="text-sm text-surface-700 dark:text-surface-300">
+        <div className="border-surface-300 dark:border-surface-700 overflow-hidden rounded-lg border">
+          <div className="bg-surface-100 dark:bg-surface-700/50 flex items-center justify-between gap-4 px-4 py-3">
+            <p className="text-surface-700 dark:text-surface-300 text-sm">
               {restartRequiredMessage}
             </p>
             <button
               type="button"
               onClick={handleRestart}
-              className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-primary-500 px-3 py-1.5 font-medium text-primary-contrast text-sm outline-hidden transition-colors hover:bg-primary-600 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-50"
+              className="bg-primary-500 text-primary-contrast hover:bg-primary-600 focus-visible:ring-primary-ink inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-50"
             >
               Restart now
             </button>
@@ -323,13 +325,13 @@ export const SystemSettings = () => {
         </div>
       )}
       {isAppImage === true && (
-        <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+        <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
           <label
             className={`flex items-center justify-between gap-4 p-4 ${isDesktopFileInstalled === null || isTogglingIntegration ? 'cursor-wait' : ''}`}
           >
             <div className="min-w-0">
-              <p className="text-sm text-surface-700 dark:text-surface-300">Desktop integration</p>
-              <p className="text-surface-500 text-xs dark:text-surface-400">
+              <p className="text-surface-700 dark:text-surface-300 text-sm">Desktop integration</p>
+              <p className="text-surface-500 dark:text-surface-400 text-xs">
                 Show Chiri in the app menu
               </p>
             </div>
@@ -338,7 +340,7 @@ export const SystemSettings = () => {
               checked={isDesktopFileInstalled === true}
               disabled={isDesktopFileInstalled === null || isTogglingIntegration}
               onChange={() => void handleToggleDesktopIntegration()}
-              className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+              className="border-surface-300 focus-visible:ring-primary-ink shrink-0 rounded-sm outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
             />
           </label>
         </div>

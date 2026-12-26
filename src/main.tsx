@@ -4,6 +4,7 @@ import ReactDOM, { type Root } from 'react-dom/client';
 import { BootstrapErrorScreen } from '$components/BootstrapErrorScreen';
 import { ErrorBoundary } from '$components/ErrorBoundary';
 import { GlobalDragRegion } from '$components/GlobalDragRegion';
+import { WindowControls } from '$components/WindowControls';
 import {
   applyHiddenWindowDockIconState,
   deleteDatabase,
@@ -45,6 +46,7 @@ const renderRoot = (children: ReactNode) => {
   root.render(
     <StrictMode>
       <GlobalDragRegion />
+      <WindowControls />
       {children}
     </StrictMode>,
   );

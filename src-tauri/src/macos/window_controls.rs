@@ -32,17 +32,10 @@ pub fn scale_traffic_lights(app: &tauri::AppHandle<impl tauri::Runtime>) {
     });
 }
 
-#[tauri::command]
-pub fn set_macos_window_decoration_style(
-    window: tauri::WebviewWindow,
-    style: &str,
+pub fn set_integrated_titlebar(
+    window: &tauri::WebviewWindow,
+    integrated: bool,
 ) -> Result<(), String> {
-    let integrated = match style {
-        "integrated" => true,
-        "native" => false,
-        _ => return Err(format!("Unknown window decoration style: {style}")),
-    };
-
     let was_integrated = USE_INTEGRATED_TITLEBAR.swap(integrated, Ordering::Relaxed);
     if was_integrated == integrated {
         return Ok(());
@@ -56,6 +49,7 @@ pub fn set_macos_window_decoration_style(
         })
         .map_err(|error| error.to_string())?;
 
+    let window = window.clone();
     let app_handle = window.app_handle().clone();
     app_handle
         .run_on_main_thread(move || {
