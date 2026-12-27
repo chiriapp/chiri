@@ -10,7 +10,7 @@ fi
 exit_code=0
 
 echo "🔍 Running formatting checks (lint-staged)…"
-if ! pnpm exec lint-staged; then
+if ! pnpm exec lint-staged --quiet; then
   echo ""
   echo "❌ Formatting failed. See errors above."
   exit_code=1
