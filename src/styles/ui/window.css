@@ -35,7 +35,7 @@ body:has(.app-window-controls) *[data-tauri-drag-region] {
   --app-header-divider: var(--color-surface-700);
 }
 
-.app-main {
+.app-main-pane {
   border-top: 1px solid var(--app-header-divider);
 }
 

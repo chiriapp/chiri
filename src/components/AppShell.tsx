@@ -166,7 +166,7 @@ export const AppShell = ({
         <main className="app-main flex min-w-0 flex-1 flex-col">
           <div className="flex min-h-0 flex-1 overflow-hidden">
             <div
-              className={`flex min-h-0 min-w-0 flex-1 flex-col ${visibleTask ? 'hidden lg:flex' : ''}`}
+              className={`app-main-pane flex min-h-0 min-w-0 flex-1 flex-col ${visibleTask ? 'hidden lg:flex' : ''}`}
             >
               <OfflineBanner
                 isOffline={isOffline}
@@ -183,7 +183,7 @@ export const AppShell = ({
 
             {visibleTask && (
               <div
-                className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 relative flex-1 overflow-hidden bg-white lg:flex-none lg:border-l"
+                className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 relative flex-1 overflow-hidden bg-white max-lg:border-t lg:flex-none lg:border-l"
                 style={{ width: taskEditorWidth }}
               >
                 {/* biome-ignore lint/a11y/noStaticElementInteractions: resize handle requires mouse events for drag functionality */}
