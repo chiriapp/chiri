@@ -29,8 +29,8 @@ export const ConnectionNoticeBanner = ({
   if (success) {
     return (
       <div className="space-y-2">
-        <div className="flex items-start gap-2 rounded-lg border border-semantic-success/30 bg-semantic-success/10 p-3 text-sm text-surface-700 dark:text-surface-300">
-          <CheckCircle className="mt-0.5 size-4 shrink-0 text-semantic-success" />
+        <div className="border-semantic-success/30 bg-semantic-success/10 text-surface-700 dark:text-surface-300 flex items-start gap-2 rounded-lg border p-3 text-sm">
+          <CheckCircle className="text-semantic-success mt-0.5 size-4 shrink-0" />
           <span className="min-w-0 flex-1">
             Connected successfully. Found {calendarCount}{' '}
             {pluralize(calendarCount, 'calendar', 'calendars')}.
@@ -40,7 +40,7 @@ export const ConnectionNoticeBanner = ({
               type="button"
               onClick={onDismiss}
               aria-label="Dismiss connection test message"
-              className="-m-1 self-center rounded-sm p-1 text-semantic-success outline-hidden transition-colors hover:bg-semantic-success/10 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset"
+              className="text-semantic-success hover:bg-semantic-success/10 focus-visible:ring-primary-ink -m-1 self-center rounded-sm p-1 outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset"
             >
               <X className="h-4 w-4" />
             </button>
@@ -48,8 +48,8 @@ export const ConnectionNoticeBanner = ({
         </div>
 
         {enablePush && pushSupported !== undefined && (
-          <div className="flex items-start gap-2 rounded-lg border border-semantic-info/30 bg-semantic-info/10 p-3 text-sm text-surface-700 dark:text-surface-300">
-            <Zap className="mt-0.5 size-4 shrink-0 text-semantic-info" />
+          <div className="border-semantic-info/30 bg-semantic-info/10 text-surface-700 dark:text-surface-300 flex items-start gap-2 rounded-lg border p-3 text-sm">
+            <Zap className="text-semantic-info mt-0.5 size-4 shrink-0" />
             <span>
               {pushSupported
                 ? 'WebDAV Push supported, real-time sync available.'
@@ -59,10 +59,10 @@ export const ConnectionNoticeBanner = ({
         )}
 
         {notice && (
-          <div className="flex gap-2 rounded-lg border border-semantic-warning/30 bg-semantic-warning/10 p-3 text-sm text-surface-700 dark:text-surface-300">
-            <AlertTriangle className="mt-0.5 size-4 shrink-0 text-semantic-warning" />
+          <div className="border-semantic-warning/30 bg-semantic-warning/10 text-surface-700 dark:text-surface-300 flex gap-2 rounded-lg border p-3 text-sm">
+            <AlertTriangle className="text-semantic-warning mt-0.5 size-4 shrink-0" />
             <div className="min-w-0 space-y-1">
-              <p className="font-medium text-semantic-warning">{notice.title}</p>
+              <p className="text-semantic-warning font-medium">{notice.title}</p>
               <p className="text-xs">{notice.message}</p>
             </div>
           </div>
@@ -73,24 +73,24 @@ export const ConnectionNoticeBanner = ({
 
   if (error) {
     return (
-      <div className="flex items-start gap-2 rounded-lg border border-semantic-error/30 bg-semantic-error/10 p-3 text-sm text-surface-700 dark:text-surface-300">
+      <div className="border-semantic-error/30 bg-semantic-error/10 text-surface-700 dark:text-surface-300 flex items-start gap-2 rounded-lg border p-3 text-sm">
         <div className="grid min-w-0 flex-1 grid-cols-[1rem_minmax(0,1fr)] gap-x-2 gap-y-2">
-          <CircleX className="mt-0.5 size-4 shrink-0 text-semantic-error" />
+          <CircleX className="text-semantic-error mt-0.5 size-4 shrink-0" />
           <div className="min-w-0">
-            <p className="wrap-break-word font-medium text-semantic-error">{error.title}</p>
+            <p className="text-semantic-error font-medium wrap-break-word">{error.title}</p>
           </div>
-          <p className="wrap-break-word col-span-2 min-w-0">{error.message}</p>
+          <p className="col-span-2 min-w-0 wrap-break-word">{error.message}</p>
 
           {error.hint && (
-            <p className="wrap-break-word col-span-2 min-w-0 text-surface-600 text-xs dark:text-surface-400">
+            <p className="text-surface-600 dark:text-surface-400 col-span-2 min-w-0 text-xs wrap-break-word">
               {error.hint}
             </p>
           )}
 
           {error.detail && error.detail !== error.message && (
-            <details className="col-span-2 min-w-0 text-surface-500 text-xs dark:text-surface-400">
-              <summary className="cursor-pointer select-none font-medium">Technical detail</summary>
-              <p className="wrap-break-word mt-1 whitespace-pre-wrap font-mono">{error.detail}</p>
+            <details className="text-surface-500 dark:text-surface-400 col-span-2 min-w-0 text-xs">
+              <summary className="cursor-pointer font-medium select-none">Technical detail</summary>
+              <p className="mt-1 font-mono wrap-break-word whitespace-pre-wrap">{error.detail}</p>
             </details>
           )}
         </div>
@@ -99,7 +99,7 @@ export const ConnectionNoticeBanner = ({
             type="button"
             onClick={onDismiss}
             aria-label="Dismiss connection test message"
-            className="-m-1 self-start rounded-sm p-1 text-semantic-error outline-hidden transition-colors hover:bg-semantic-error/10 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset"
+            className="text-semantic-error hover:bg-semantic-error/10 focus-visible:ring-primary-ink -m-1 self-start rounded-sm p-1 outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset"
           >
             <X className="h-4 w-4" />
           </button>

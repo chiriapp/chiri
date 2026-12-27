@@ -20,7 +20,7 @@ export const OfflineBanner = ({
     <div
       role="status"
       aria-live="polite"
-      className={`mx-4 mt-4 flex items-center gap-2.5 rounded-lg border px-3 py-2 text-sm text-surface-700 dark:text-surface-300 ${
+      className={`text-surface-700 dark:text-surface-300 mx-4 mt-4 flex items-center gap-2.5 rounded-lg border px-3 py-2 text-sm ${
         isReconnecting
           ? 'border-semantic-info/30 bg-semantic-info/10'
           : 'border-semantic-warning/30 bg-semantic-warning/10'
@@ -28,12 +28,12 @@ export const OfflineBanner = ({
     >
       {isReconnecting ? (
         <>
-          <LoadingSpinner className="size-4 text-semantic-info" />
+          <LoadingSpinner className="text-semantic-info size-4" />
           <p className="min-w-0">Reconnecting...</p>
         </>
       ) : (
         <>
-          <WifiOff className="size-4 shrink-0 text-semantic-warning" />
+          <WifiOff className="text-semantic-warning size-4 shrink-0" />
           <p className="min-w-0">
             You're offline.
             {syncOnReconnect

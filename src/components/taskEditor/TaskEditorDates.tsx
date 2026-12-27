@@ -27,7 +27,7 @@ export const TaskEditorDates = ({
       <div>
         <div
           id="start-date-label"
-          className="mb-2 flex items-center gap-2 font-medium text-sm text-surface-600 dark:text-surface-400"
+          className="text-surface-600 dark:text-surface-400 mb-2 flex items-center gap-2 text-sm font-medium"
         >
           <CalendarClock className="h-4 w-4" />
           Start Date
@@ -37,18 +37,18 @@ export const TaskEditorDates = ({
           onClick={onOpenStartDate}
           disabled={readOnly}
           aria-labelledby="start-date-label"
-          className={`flex w-full items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm transition-colors focus:border-primary-ink focus:bg-white focus:outline-hidden dark:focus:bg-surface-800 ${
+          className={`focus:border-primary-ink dark:focus:bg-surface-800 flex w-full items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm transition-colors focus:bg-white focus:outline-hidden ${
             readOnly && !task.startDate
-              ? 'cursor-not-allowed border-surface-400 border-dashed text-surface-500 dark:border-surface-700 dark:text-surface-500'
-              : 'border-transparent bg-surface-100 focus:bg-white dark:bg-surface-800'
+              ? 'border-surface-400 text-surface-500 dark:border-surface-700 dark:text-surface-500 cursor-not-allowed border-dashed'
+              : 'bg-surface-100 dark:bg-surface-800 border-transparent focus:bg-white'
           } ${!readOnly ? 'hover:border-surface-300 dark:hover:border-surface-500' : ''}`}
         >
           {task.startDate ? (
-            <Calendar className="h-4 w-4 shrink-0 text-surface-500 dark:text-surface-400" />
+            <Calendar className="text-surface-500 dark:text-surface-400 h-4 w-4 shrink-0" />
           ) : readOnly ? (
             <CalendarX className="h-4 w-4 shrink-0" />
           ) : (
-            <CalendarPlus className="h-4 w-4 shrink-0 text-surface-500 dark:text-surface-400" />
+            <CalendarPlus className="text-surface-500 dark:text-surface-400 h-4 w-4 shrink-0" />
           )}
           <span
             className={
@@ -70,7 +70,7 @@ export const TaskEditorDates = ({
       <div>
         <div
           id="due-date-label"
-          className="mb-2 flex items-center gap-2 font-medium text-sm text-surface-600 dark:text-surface-400"
+          className="text-surface-600 dark:text-surface-400 mb-2 flex items-center gap-2 text-sm font-medium"
         >
           <CalendarFold className="h-4 w-4" />
           Due Date
@@ -80,18 +80,18 @@ export const TaskEditorDates = ({
           onClick={onOpenDueDate}
           disabled={readOnly}
           aria-labelledby="due-date-label"
-          className={`flex w-full items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm transition-colors focus:border-primary-ink focus:bg-white focus:outline-hidden dark:focus:bg-surface-800 ${
+          className={`focus:border-primary-ink dark:focus:bg-surface-800 flex w-full items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm transition-colors focus:bg-white focus:outline-hidden ${
             readOnly && !task.dueDate
-              ? 'cursor-not-allowed border-surface-400 border-dashed text-surface-500 dark:border-surface-700 dark:text-surface-500'
-              : 'border-transparent bg-surface-100 focus:bg-white dark:bg-surface-800'
+              ? 'border-surface-400 text-surface-500 dark:border-surface-700 dark:text-surface-500 cursor-not-allowed border-dashed'
+              : 'bg-surface-100 dark:bg-surface-800 border-transparent focus:bg-white'
           } ${!readOnly ? 'hover:border-surface-300 dark:hover:border-surface-500' : ''}`}
         >
           {task.dueDate ? (
-            <Calendar className="h-4 w-4 shrink-0 text-surface-500 dark:text-surface-400" />
+            <Calendar className="text-surface-500 dark:text-surface-400 h-4 w-4 shrink-0" />
           ) : readOnly ? (
             <CalendarX className="h-4 w-4 shrink-0" />
           ) : (
-            <CalendarPlus className="h-4 w-4 shrink-0 text-surface-500 dark:text-surface-400" />
+            <CalendarPlus className="text-surface-500 dark:text-surface-400 h-4 w-4 shrink-0" />
           )}
           <span
             className={

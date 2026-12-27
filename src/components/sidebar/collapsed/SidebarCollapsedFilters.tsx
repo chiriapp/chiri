@@ -123,9 +123,9 @@ export const SidebarCollapsedFilters = ({
                       <Tooltip
                         key={filter.id}
                         content={
-                          <span className="flex flex-col whitespace-nowrap leading-tight">
+                          <span className="flex flex-col leading-tight whitespace-nowrap">
                             <span>{filter.name}</span>
-                            <span className="font-normal text-[10px] text-white/65">Filter</span>
+                            <span className="text-[10px] font-normal text-white/65">Filter</span>
                           </span>
                         }
                         position="right"
@@ -143,7 +143,7 @@ export const SidebarCollapsedFilters = ({
                               aria-label={`${filter.name} filter`}
                               onClick={() => onSelectFilter(filter.id)}
                               onContextMenu={(event) => onContextMenu(event, 'filter', filter.id)}
-                              className={`flex size-9 shrink-0 items-center justify-center rounded-xl outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset ${
+                              className={`focus-visible:ring-primary-ink flex size-9 shrink-0 items-center justify-center rounded-xl outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset ${
                                 isActive
                                   ? 'bg-surface-200 dark:bg-surface-700'
                                   : contextMenu?.type === 'filter' && contextMenu.id === filter.id

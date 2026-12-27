@@ -54,15 +54,15 @@ export const SchedulingSettings = () => {
 
   return (
     <div className="space-y-4">
-      <h3 className="font-semibold text-base text-surface-800 dark:text-surface-200">Scheduling</h3>
+      <h3 className="text-surface-800 dark:text-surface-200 text-base font-semibold">Scheduling</h3>
 
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h4 className="mb-1 font-semibold text-sm text-surface-700 dark:text-surface-300">
+            <h4 className="text-surface-700 dark:text-surface-300 mb-1 text-sm font-semibold">
               Quick time presets
             </h4>
-            <p className="text-surface-500 text-xs dark:text-surface-400">
+            <p className="text-surface-500 dark:text-surface-400 text-xs">
               Shortcuts shown when picking a time in date and reminder pickers
             </p>
           </div>
@@ -70,14 +70,14 @@ export const SchedulingSettings = () => {
             <button
               type="button"
               onClick={handleResetPresets}
-              className="inline-flex items-center gap-1 text-surface-500 text-xs outline-hidden transition-colors hover:text-surface-700 dark:text-surface-400 dark:hover:text-surface-200"
+              className="text-surface-500 hover:text-surface-700 dark:text-surface-400 dark:hover:text-surface-200 inline-flex items-center gap-1 text-xs outline-hidden transition-colors"
             >
               <RotateCcw className="h-3 w-3" />
               Reset
             </button>
           )}
         </div>
-        <div className="divide-y divide-surface-300 overflow-hidden rounded-lg border border-surface-300 bg-white dark:divide-surface-700 dark:border-surface-700 dark:bg-surface-800">
+        <div className="divide-surface-300 border-surface-300 dark:divide-surface-700 dark:border-surface-700 dark:bg-surface-800 divide-y overflow-hidden rounded-lg border bg-white">
           {TIME_CATEGORIES.map(({ id, label, Icon }) => {
             const presetMinutes = quickTimePresets[id];
 
@@ -86,13 +86,13 @@ export const SchedulingSettings = () => {
                 type="button"
                 key={id}
                 onClick={() => setEditingCategory(id)}
-                className="flex w-full cursor-pointer items-center justify-between gap-4 p-4 text-left outline-hidden transition-colors hover:bg-surface-100 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:hover:bg-surface-700/60"
+                className="hover:bg-surface-100 focus-visible:ring-primary-ink dark:hover:bg-surface-700/60 flex w-full cursor-pointer items-center justify-between gap-4 p-4 text-left outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset"
               >
                 <div className="flex items-center gap-2.5">
-                  <Icon className="h-4 w-4 shrink-0 text-surface-500 dark:text-surface-400" />
-                  <span className="text-sm text-surface-700 dark:text-surface-300">{label}</span>
+                  <Icon className="text-surface-500 dark:text-surface-400 h-4 w-4 shrink-0" />
+                  <span className="text-surface-700 dark:text-surface-300 text-sm">{label}</span>
                 </div>
-                <span className="font-semibold text-sm text-surface-700 tabular-nums dark:text-surface-300">
+                <span className="text-surface-700 dark:text-surface-300 text-sm font-semibold tabular-nums">
                   {minutesToTimeLabel(presetMinutes)}
                 </span>
               </button>
@@ -104,10 +104,10 @@ export const SchedulingSettings = () => {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h4 className="mb-1 font-semibold text-sm text-surface-700 dark:text-surface-300">
+            <h4 className="text-surface-700 dark:text-surface-300 mb-1 text-sm font-semibold">
               Working days
             </h4>
-            <p className="text-surface-500 text-xs dark:text-surface-400">
+            <p className="text-surface-500 dark:text-surface-400 text-xs">
               Days used for "next working day" shortcuts and weekday recurrence
             </p>
           </div>
@@ -115,14 +115,14 @@ export const SchedulingSettings = () => {
             <button
               type="button"
               onClick={handleResetWorkingDays}
-              className="inline-flex items-center gap-1 text-surface-500 text-xs outline-hidden transition-colors hover:text-surface-700 dark:text-surface-400 dark:hover:text-surface-200"
+              className="text-surface-500 hover:text-surface-700 dark:text-surface-400 dark:hover:text-surface-200 inline-flex items-center gap-1 text-xs outline-hidden transition-colors"
             >
               <RotateCcw className="h-3 w-3" />
               Reset
             </button>
           )}
         </div>
-        <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+        <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
           <div className="flex items-center gap-2 p-4">
             {orderedDays.map((day) => {
               const active = workingDays.includes(day);

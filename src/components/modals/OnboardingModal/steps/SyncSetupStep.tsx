@@ -20,15 +20,15 @@ export const SyncSetupStep = ({
   <div className="flex flex-1 flex-col gap-5">
     {hasConnectedCalDAVHome ? (
       <div className="space-y-2">
-        <p className="text-surface-500 text-xs dark:text-surface-400">Summary</p>
-        <div className="rounded-lg border border-surface-300 bg-white p-4 dark:border-surface-700 dark:bg-surface-800">
+        <p className="text-surface-500 dark:text-surface-400 text-xs">Summary</p>
+        <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 rounded-lg border bg-white p-4">
           <div className="flex items-center gap-3">
-            <Cloud className="h-5 w-5 text-primary-ink" />
+            <Cloud className="text-primary-ink h-5 w-5" />
             <div>
-              <div className="font-semibold text-sm text-surface-800 dark:text-surface-200">
+              <div className="text-surface-800 dark:text-surface-200 text-sm font-semibold">
                 CalDAV sync
               </div>
-              <div className="mt-1 text-surface-500 text-xs dark:text-surface-400">
+              <div className="text-surface-500 dark:text-surface-400 mt-1 text-xs">
                 {calDAVAccountCount} {calDAVAccountCount === 1 ? 'account' : 'accounts'} connected
               </div>
             </div>

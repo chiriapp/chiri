@@ -49,6 +49,30 @@ vi.mock('$lib/logger', () => ({
   globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT?: boolean }
 ).IS_REACT_ACT_ENVIRONMENT = true;
 
+interface HarnessCallbacks {
+  onFileDrop?: (file: { name: string; content: string }) => void;
+  onConfigProfileDrop?: (profile: { ok: true; candidates: unknown[] }) => void;
+  onConfigProfileError?: (message: string) => void;
+  onUnsupportedFile?: (fileName: string) => void;
+}
+
+const Harness = ({ callbacks }: { callbacks: HarnessCallbacks }) => {
+  const { handleFileDrop, handleDragOver, handleDragEnter, handleDragLeave } = useFileDrop({
+    onFileDrop: callbacks.onFileDrop,
+    onConfigProfileDrop: callbacks.onConfigProfileDrop,
+    onConfigProfileError: callbacks.onConfigProfileError,
+    onUnsupportedFile: callbacks.onUnsupportedFile,
+  });
+
+  return createElement('div', {
+    onDrop: handleFileDrop,
+    onDragOver: handleDragOver,
+    onDragEnter: handleDragEnter,
+    onDragLeave: handleDragLeave,
+    'data-testid': 'drop-zone',
+  });
+};
+
 describe('useFileDrop', () => {
   let container: HTMLDivElement;
   let root: Root;
@@ -69,33 +93,9 @@ describe('useFileDrop', () => {
     container.remove();
   });
 
-  const renderHarness = async (
-    callbacks: {
-      onFileDrop?: (file: { name: string; content: string }) => void;
-      onConfigProfileDrop?: (profile: { ok: true; candidates: unknown[] }) => void;
-      onConfigProfileError?: (message: string) => void;
-      onUnsupportedFile?: (fileName: string) => void;
-    } = {},
-  ) => {
-    const Harness = () => {
-      const { handleFileDrop, handleDragOver, handleDragEnter, handleDragLeave } = useFileDrop({
-        onFileDrop: callbacks.onFileDrop,
-        onConfigProfileDrop: callbacks.onConfigProfileDrop,
-        onConfigProfileError: callbacks.onConfigProfileError,
-        onUnsupportedFile: callbacks.onUnsupportedFile,
-      });
-
-      return createElement('div', {
-        onDrop: handleFileDrop,
-        onDragOver: handleDragOver,
-        onDragEnter: handleDragEnter,
-        onDragLeave: handleDragLeave,
-        'data-testid': 'drop-zone',
-      });
-    };
-
+  const renderHarness = async (callbacks: HarnessCallbacks = {}) => {
     await act(async () => {
-      root.render(createElement(Harness));
+      root.render(createElement(Harness, { callbacks }));
     });
   };
 

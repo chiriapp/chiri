@@ -100,7 +100,7 @@ export const FileUploadStep = ({
         }}
         onDragEnter={onDragEnter}
         onDragLeave={handleDragLeave}
-        className={`relative flex flex-1 cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed p-6 text-center outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2 dark:focus-visible:ring-offset-surface-800 ${
+        className={`focus-visible:ring-primary-ink dark:focus-visible:ring-offset-surface-800 relative flex flex-1 cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed p-6 text-center outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 ${
           isDraggingOver
             ? 'border-primary-ink bg-primary-500/10'
             : fileName
@@ -110,20 +110,20 @@ export const FileUploadStep = ({
       >
         {isProcessing ? (
           <div className="pointer-events-none flex flex-col items-center gap-2">
-            <LoadingSpinner className="h-8 w-8 text-primary-ink" />
-            <p className="text-sm text-surface-600 dark:text-surface-400">Reading file...</p>
+            <LoadingSpinner className="text-primary-ink h-8 w-8" />
+            <p className="text-surface-600 dark:text-surface-400 text-sm">Reading file...</p>
           </div>
         ) : fileName ? (
           <div className="pointer-events-none flex items-center justify-center gap-3">
-            <div className="flex items-center gap-2 rounded-lg border border-surface-300 bg-white px-3 py-2 shadow-xs dark:border-surface-700 dark:bg-surface-800">
+            <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 flex items-center gap-2 rounded-lg border bg-white px-3 py-2 shadow-xs">
               <span className="text-primary-ink">{getFileIcon()}</span>
-              <span className="max-w-50 truncate font-medium text-sm text-surface-700 dark:text-surface-300">
+              <span className="text-surface-700 dark:text-surface-300 max-w-50 truncate text-sm font-medium">
                 {fileName}
               </span>
               <button
                 type="button"
                 onClick={handleRemoveFile}
-                className="pointer-events-auto rounded-sm p-1 text-surface-500 outline-hidden transition-colors hover:bg-surface-100 hover:text-surface-700 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:text-surface-400 dark:hover:bg-surface-700 dark:hover:text-surface-200"
+                className="text-surface-500 hover:bg-surface-100 hover:text-surface-700 focus-visible:ring-primary-ink dark:text-surface-400 dark:hover:bg-surface-700 dark:hover:text-surface-200 pointer-events-auto rounded-sm p-1 outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset"
                 aria-label="Remove file"
               >
                 <X className="h-4 w-4" />
@@ -142,10 +142,10 @@ export const FileUploadStep = ({
               <Upload className="h-6 w-6" />
             </div>
             <div className="pointer-events-none space-y-1">
-              <p className="font-medium text-sm text-surface-700 dark:text-surface-300">
+              <p className="text-surface-700 dark:text-surface-300 text-sm font-medium">
                 {isDraggingOver ? 'Drop file here' : 'Drop a file here, or click to browse'}
               </p>
-              <p className="text-surface-500 text-xs dark:text-surface-400">
+              <p className="text-surface-500 dark:text-surface-400 text-xs">
                 Supports .ics, .ical, .json, and Tasks.org backup files
               </p>
             </div>
@@ -154,16 +154,16 @@ export const FileUploadStep = ({
       </div>
 
       {error && (
-        <div className="flex items-start gap-2 rounded-lg border border-semantic-error/30 bg-semantic-error/10 p-3 text-sm text-surface-700 dark:text-surface-300">
-          <CircleAlert className="mt-0.5 size-4 shrink-0 text-semantic-error" />
+        <div className="border-semantic-error/30 bg-semantic-error/10 text-surface-700 dark:text-surface-300 flex items-start gap-2 rounded-lg border p-3 text-sm">
+          <CircleAlert className="text-semantic-error mt-0.5 size-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       {parseErrors.length > 0 && (
-        <div className="rounded-lg border border-semantic-warning/30 bg-semantic-warning/10 p-3 text-sm text-surface-700 dark:text-surface-300">
+        <div className="border-semantic-warning/30 bg-semantic-warning/10 text-surface-700 dark:text-surface-300 rounded-lg border p-3 text-sm">
           <div className="flex items-start gap-2">
-            <TriangleAlert className="mt-0.5 size-4 shrink-0 text-semantic-warning" />
+            <TriangleAlert className="text-semantic-warning mt-0.5 size-4 shrink-0" />
             <div className="space-y-1">
               <p className="font-medium">Some items couldn't be parsed:</p>
               <ul className="space-y-0.5 text-xs opacity-80">

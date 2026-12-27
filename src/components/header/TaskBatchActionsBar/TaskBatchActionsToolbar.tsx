@@ -85,11 +85,11 @@ export const TaskBatchActionsToolbar = ({
     className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden"
   >
     <div className="flex shrink-0 items-center gap-2">
-      <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-sm bg-primary-500 px-2 font-semibold text-primary-contrast text-xs">
+      <span className="bg-primary-500 text-primary-contrast inline-flex h-6 min-w-6 items-center justify-center rounded-sm px-2 text-xs font-semibold">
         {selectedCount}
       </span>
       <span
-        className={`font-medium text-sm text-surface-800 dark:text-surface-100 ${
+        className={`text-surface-800 dark:text-surface-100 text-sm font-medium ${
           isTight ? 'sr-only' : ''
         }`}
       >
@@ -205,7 +205,7 @@ export const TaskBatchActionsToolbar = ({
           type="button"
           onClick={onClearSelection}
           aria-label="Clear"
-          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-surface-500 outline-hidden transition-colors hover:bg-surface-100 hover:text-surface-800 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:hover:bg-surface-700 dark:hover:text-surface-200"
+          className="text-surface-500 hover:bg-surface-100 hover:text-surface-800 focus-visible:ring-primary-ink dark:hover:bg-surface-700 dark:hover:text-surface-200 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset"
         >
           <X className="h-4 w-4" />
         </button>

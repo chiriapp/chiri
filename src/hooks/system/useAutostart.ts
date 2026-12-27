@@ -8,11 +8,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { isMacPlatform } from '$utils/platform';
 
 type MacLaunchAtLoginStatus =
-  | 'enabled'
-  | 'disabled'
-  | 'requires_approval'
-  | 'not_found'
-  | 'unsupported';
+  'enabled' | 'disabled' | 'requires_approval' | 'not_found' | 'unsupported';
 
 type AutostartState = {
   enabled: boolean;

@@ -10,6 +10,7 @@ Instead, report it through one of the following channels:
 - **Email**: contact@sapphic.moe
 
 Please include:
+
 - a description of the issue and the impact you believe it has,
 - the steps required to reproduce it,
 - the version of Chiri and the operating system you're using,

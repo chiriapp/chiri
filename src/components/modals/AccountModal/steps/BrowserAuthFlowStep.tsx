@@ -192,7 +192,7 @@ export const BrowserAuthFlowStep = forwardRef<BrowserAuthFlowStepHandle, Browser
             <div>
               <label
                 htmlFor="browser-auth-server-url"
-                className="mb-1 block font-medium text-sm text-surface-700 dark:text-surface-300"
+                className="text-surface-700 dark:text-surface-300 mb-1 block text-sm font-medium"
               >
                 {urlLabel}
               </label>
@@ -205,7 +205,7 @@ export const BrowserAuthFlowStep = forwardRef<BrowserAuthFlowStepHandle, Browser
                 onChange={onUrlChange ?? (() => {})}
                 onKeyDown={handleKeyDown}
                 disabled={isLoading}
-                className="w-full rounded-lg border border-transparent bg-surface-100 px-3 py-2 text-sm text-surface-800 transition-colors focus:border-primary-ink focus:bg-white focus:outline-hidden dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800"
+                className="bg-surface-100 text-surface-800 focus:border-primary-ink dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 w-full rounded-lg border border-transparent px-3 py-2 text-sm transition-colors focus:bg-white focus:outline-hidden"
               />
               {idleExtra}
             </div>

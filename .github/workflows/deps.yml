@@ -1,4 +1,4 @@
-name: 'Nix hashes'
+name: "Nix hashes"
 
 on:
   workflow_run:
@@ -156,7 +156,6 @@ jobs:
           git add nix/packages/source.nix
           git commit -m "chore(deps): update nix dependency hashes"
           echo "changed=true" >> "$GITHUB_OUTPUT"
-
 
       - name: Push hash update
         if: steps.commit.outputs.changed == 'true'

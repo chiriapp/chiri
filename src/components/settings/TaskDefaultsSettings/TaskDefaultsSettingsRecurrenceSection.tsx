@@ -25,12 +25,12 @@ export const TaskDefaultsSettingsRecurrenceSection = () => {
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between">
-        <h4 className="font-semibold text-sm text-surface-700 dark:text-surface-300">Repeat</h4>
+        <h4 className="text-surface-700 dark:text-surface-300 text-sm font-semibold">Repeat</h4>
         {hasChanged && (
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1 text-surface-500 text-xs outline-hidden transition-colors hover:text-surface-700 dark:text-surface-400 dark:hover:text-surface-200"
+            className="text-surface-500 hover:text-surface-700 dark:text-surface-400 dark:hover:text-surface-200 inline-flex items-center gap-1 text-xs outline-hidden transition-colors"
           >
             <RotateCcw className="h-3 w-3" />
             Reset
@@ -38,9 +38,9 @@ export const TaskDefaultsSettingsRecurrenceSection = () => {
         )}
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+      <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
         <div className="p-4">
-          <p className="mb-2 font-medium text-surface-500 text-xs dark:text-surface-400">
+          <p className="text-surface-500 dark:text-surface-400 mb-2 text-xs font-medium">
             Default repeat rule
           </p>
           {defaultRrule ? (

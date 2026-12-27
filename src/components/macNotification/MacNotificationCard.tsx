@@ -31,20 +31,20 @@ export const MacNotificationCard = ({
   const hasBody = Boolean(permissionDescription) || isTemporaryBanner || showActions;
 
   return (
-    <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+    <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
       <div className="flex items-center justify-between gap-4 p-4">
         <div className="min-w-0">
-          <p className="text-sm text-surface-700 dark:text-surface-300">
+          <p className="text-surface-700 dark:text-surface-300 text-sm">
             macOS notification permission
           </p>
           {permissionDescription && (
-            <p className="mt-0.5 text-pretty text-surface-500 text-xs dark:text-surface-400">
+            <p className="text-surface-500 dark:text-surface-400 mt-0.5 text-xs text-pretty">
               {permissionDescription}
             </p>
           )}
         </div>
         <span
-          className={`inline-flex shrink-0 items-center gap-1.5 font-medium text-xs ${status.textClass}`}
+          className={`inline-flex shrink-0 items-center gap-1.5 text-xs font-medium ${status.textClass}`}
         >
           <StatusIcon className="size-3.5 shrink-0" />
           {status.label}
@@ -52,7 +52,7 @@ export const MacNotificationCard = ({
       </div>
 
       {hasBody && (
-        <div className="space-y-3 border-surface-300 border-t px-4 py-3 dark:border-surface-700">
+        <div className="border-surface-300 dark:border-surface-700 space-y-3 border-t px-4 py-3">
           {isTemporaryBanner && <MacNotificationTemporaryTip />}
           {showActions && (
             <MacNotificationPermissionActions

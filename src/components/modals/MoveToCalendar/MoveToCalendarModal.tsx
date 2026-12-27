@@ -42,8 +42,8 @@ export const MoveToCalendarModal = ({
     >
       <div className="flex h-full min-h-0 flex-col">
         {task?.parentUid && (
-          <div className="mx-4 mt-4 flex shrink-0 items-start gap-2 rounded-lg border border-semantic-warning/30 bg-semantic-warning/10 px-3 py-2 text-sm text-surface-700 dark:text-surface-300">
-            <AlertTriangle className="mt-0.5 size-4 shrink-0 text-semantic-warning" />
+          <div className="border-semantic-warning/30 bg-semantic-warning/10 text-surface-700 dark:text-surface-300 mx-4 mt-4 flex shrink-0 items-start gap-2 rounded-lg border px-3 py-2 text-sm">
+            <AlertTriangle className="text-semantic-warning mt-0.5 size-4 shrink-0" />
             <span>Changing the calendar will convert this subtask to a regular task.</span>
           </div>
         )}

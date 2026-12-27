@@ -49,7 +49,7 @@ export const RepeatRulePreview = ({
 
   return (
     <div
-      className={`group flex items-stretch overflow-hidden rounded-lg border border-transparent transition-colors hover:border-surface-300 dark:hover:border-surface-500 ${surface === 'nested' ? 'bg-surface-50 dark:bg-surface-700/50' : 'bg-surface-100 dark:bg-surface-800'}`}
+      className={`group hover:border-surface-300 dark:hover:border-surface-500 flex items-stretch overflow-hidden rounded-lg border border-transparent transition-colors ${surface === 'nested' ? 'bg-surface-50 dark:bg-surface-700/50' : 'bg-surface-100 dark:bg-surface-800'}`}
     >
       <button
         type="button"
@@ -57,34 +57,34 @@ export const RepeatRulePreview = ({
         disabled={readOnly}
         aria-labelledby={labelId}
         title={`Repeat: ${fullSummary}`}
-        className={`flex min-w-0 flex-1 items-center gap-3 px-3 py-2 text-left outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset ${readOnly ? 'cursor-not-allowed' : ''}`}
+        className={`focus-visible:ring-primary-ink flex min-w-0 flex-1 items-center gap-3 px-3 py-2 text-left outline-hidden focus-visible:ring-2 focus-visible:ring-inset ${readOnly ? 'cursor-not-allowed' : ''}`}
       >
-        <RepeatIcon className="h-5 w-5 shrink-0 text-surface-500 dark:text-surface-300" />
+        <RepeatIcon className="text-surface-500 dark:text-surface-300 h-5 w-5 shrink-0" />
         <span className="min-w-0 flex-1">
-          <span className="block truncate font-medium text-sm text-surface-800 dark:text-surface-100">
+          <span className="text-surface-800 dark:text-surface-100 block truncate text-sm font-medium">
             {summary.primary}
           </span>
           {visibleDetails.length > 0 && (
-            <span className="block whitespace-nowrap text-surface-500 text-xs group-hover:truncate dark:text-surface-400">
+            <span className="text-surface-500 dark:text-surface-400 block text-xs whitespace-nowrap group-hover:truncate">
               {visibleDetails.join(' · ')}
             </span>
           )}
           {followingOccurrence ? (
-            <span className="block whitespace-nowrap text-surface-500 text-xs group-hover:truncate dark:text-surface-400">
+            <span className="text-surface-500 dark:text-surface-400 block text-xs whitespace-nowrap group-hover:truncate">
               Then: {formatDate(followingOccurrence, true, dateFormat)}
             </span>
           ) : repeatFrom === 1 ? (
-            <span className="block whitespace-nowrap text-surface-500 text-xs group-hover:truncate dark:text-surface-400">
+            <span className="text-surface-500 dark:text-surface-400 block text-xs whitespace-nowrap group-hover:truncate">
               Next date depends on completion
             </span>
           ) : !dueDate ? (
-            <span className="block whitespace-nowrap text-surface-500 text-xs group-hover:truncate dark:text-surface-400">
+            <span className="text-surface-500 dark:text-surface-400 block text-xs whitespace-nowrap group-hover:truncate">
               First date is set when the task completes
             </span>
           ) : null}
         </span>
         {!readOnly && (
-          <ChevronRight className="h-4 w-4 shrink-0 text-surface-500 opacity-0 group-hover:opacity-100 dark:text-surface-400" />
+          <ChevronRight className="text-surface-500 dark:text-surface-400 h-4 w-4 shrink-0 opacity-0 group-hover:opacity-100" />
         )}
       </button>
     </div>

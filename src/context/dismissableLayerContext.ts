@@ -1,12 +1,7 @@
 import { createContext, useContext } from 'react';
 
 export type DismissableLayerType =
-  | 'panel'
-  | 'modal'
-  | 'context-menu'
-  | 'dropdown'
-  | 'tooltip'
-  | 'confirm-dialog';
+  'panel' | 'modal' | 'context-menu' | 'dropdown' | 'tooltip' | 'confirm-dialog';
 
 export type DismissableLayerEscapeBehavior = 'dismiss' | 'block' | 'none';
 

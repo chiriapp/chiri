@@ -30,7 +30,7 @@ export const TaskEditorRepeat = ({
     <div>
       <div
         id="repeat-label"
-        className="mb-2 flex items-center gap-2 font-medium text-sm text-surface-600 dark:text-surface-400"
+        className="text-surface-600 dark:text-surface-400 mb-2 flex items-center gap-2 text-sm font-medium"
       >
         <RefreshCw className="h-4 w-4" />
         Repeat

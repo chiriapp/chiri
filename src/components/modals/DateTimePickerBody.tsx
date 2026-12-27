@@ -72,7 +72,7 @@ export const DateTimePickerBody = ({
     <div className="flex">
       <div
         ref={draft.presetListRef}
-        className="flex w-44 flex-col gap-2 border-surface-200 border-r p-4 dark:border-surface-700"
+        className="border-surface-200 dark:border-surface-700 flex w-44 flex-col gap-2 border-r p-4"
       >
         {!hideTimeControls && (
           <div className="flex flex-col gap-1.5">
@@ -94,7 +94,7 @@ export const DateTimePickerBody = ({
               );
             })}
 
-            <div className="border-surface-200 border-t pt-2 dark:border-surface-700">
+            <div className="border-surface-200 dark:border-surface-700 border-t pt-2">
               <button
                 type="button"
                 data-vertical-list-item
@@ -121,7 +121,7 @@ export const DateTimePickerBody = ({
         )}
 
         <div
-          className={`flex flex-col gap-1.5 ${!hideTimeControls ? 'border-surface-200 border-t pt-2 dark:border-surface-700' : ''}`}
+          className={`flex flex-col gap-1.5 ${!hideTimeControls ? 'border-surface-200 dark:border-surface-700 border-t pt-2' : ''}`}
         >
           <button
             type="button"
@@ -182,17 +182,17 @@ export const DateTimePickerBody = ({
         <div className="mb-3 min-h-8">
           {draft.selectedDateLabel ? (
             <div className="flex items-baseline gap-2">
-              <p className="font-medium text-sm text-surface-800 dark:text-surface-200">
+              <p className="text-surface-800 dark:text-surface-200 text-sm font-medium">
                 {draft.selectedDateLabel}
               </p>
               {draft.selectedTimeLabel && (
-                <p className="text-surface-500 text-xs dark:text-surface-400">
+                <p className="text-surface-500 dark:text-surface-400 text-xs">
                   {draft.selectedTimeLabel}
                 </p>
               )}
             </div>
           ) : (
-            <p className="text-sm text-surface-400 dark:text-surface-500">No date selected</p>
+            <p className="text-surface-400 dark:text-surface-500 text-sm">No date selected</p>
           )}
         </div>
 
@@ -200,17 +200,17 @@ export const DateTimePickerBody = ({
           <button
             type="button"
             onClick={draft.handlePreviousMonth}
-            className="rounded-sm p-1 text-surface-600 outline-hidden transition-colors hover:bg-surface-100 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:text-surface-400 dark:hover:bg-surface-700"
+            className="text-surface-600 hover:bg-surface-100 focus-visible:ring-primary-ink dark:text-surface-400 dark:hover:bg-surface-700 rounded-sm p-1 outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
-          <span className="font-medium text-sm text-surface-800 dark:text-surface-200">
+          <span className="text-surface-800 dark:text-surface-200 text-sm font-medium">
             {formatMonthYear(draft.currentMonth)}
           </span>
           <button
             type="button"
             onClick={draft.handleNextMonth}
-            className="rounded-sm p-1 text-surface-600 outline-hidden transition-colors hover:bg-surface-100 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:text-surface-400 dark:hover:bg-surface-700"
+            className="text-surface-600 hover:bg-surface-100 focus-visible:ring-primary-ink dark:text-surface-400 dark:hover:bg-surface-700 rounded-sm p-1 outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
@@ -226,7 +226,7 @@ export const DateTimePickerBody = ({
             {draft.daysOfWeek.map((day) => (
               <div
                 key={day}
-                className="text-center font-medium text-surface-500 text-xs dark:text-surface-400"
+                className="text-surface-500 dark:text-surface-400 text-center text-xs font-medium"
               >
                 {day}
               </div>
@@ -245,7 +245,7 @@ export const DateTimePickerBody = ({
                   data-calendar-day-time={day.getTime()}
                   style={index === 0 ? { gridColumnStart: draft.startPadding + 1 } : undefined}
                   onClick={() => draft.handleDayClick(day)}
-                  className={`flex h-8 w-8 items-center justify-center rounded-full text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset data-[keyboard-navigation-focus=true]:ring-2 data-[keyboard-navigation-focus=true]:ring-primary-ink data-[keyboard-navigation-focus=true]:ring-inset ${getDayButtonClass(selected, today, currentMonth)}`}
+                  className={`focus-visible:ring-primary-ink data-[keyboard-navigation-focus=true]:ring-primary-ink flex h-8 w-8 items-center justify-center rounded-full text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset data-[keyboard-navigation-focus=true]:ring-2 data-[keyboard-navigation-focus=true]:ring-inset ${getDayButtonClass(selected, today, currentMonth)}`}
                 >
                   {day.getDate()}
                 </button>

@@ -54,12 +54,12 @@ export const TaskDefaultsSettingsDateSection = () => {
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between">
-        <h4 className="font-semibold text-sm text-surface-700 dark:text-surface-300">Date</h4>
+        <h4 className="text-surface-700 dark:text-surface-300 text-sm font-semibold">Date</h4>
         {hasChanged && (
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1 text-surface-500 text-xs outline-hidden transition-colors hover:text-surface-700 dark:text-surface-400 dark:hover:text-surface-200"
+            className="text-surface-500 hover:text-surface-700 dark:text-surface-400 dark:hover:text-surface-200 inline-flex items-center gap-1 text-xs outline-hidden transition-colors"
           >
             <RotateCcw className="h-3 w-3" />
             Reset
@@ -67,18 +67,18 @@ export const TaskDefaultsSettingsDateSection = () => {
         )}
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+      <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
         <div className="flex items-center justify-between gap-4 p-4">
           <div>
             <p
               id="default-start-date-label"
-              className="text-sm text-surface-700 dark:text-surface-300"
+              className="text-surface-700 dark:text-surface-300 text-sm"
             >
               Start date
             </p>
             <p
               id="default-start-date-description"
-              className="text-surface-500 text-xs dark:text-surface-400"
+              className="text-surface-500 dark:text-surface-400 text-xs"
             >
               Applied when creating a new task
             </p>
@@ -103,19 +103,19 @@ export const TaskDefaultsSettingsDateSection = () => {
           </Select>
         </div>
 
-        <div className="border-surface-300 border-t dark:border-surface-700" />
+        <div className="border-surface-300 dark:border-surface-700 border-t" />
 
         <div className="flex items-center justify-between gap-4 p-4">
           <div>
             <p
               id="default-due-date-label"
-              className="text-sm text-surface-700 dark:text-surface-300"
+              className="text-surface-700 dark:text-surface-300 text-sm"
             >
               Due date
             </p>
             <p
               id="default-due-date-description"
-              className="text-surface-500 text-xs dark:text-surface-400"
+              className="text-surface-500 dark:text-surface-400 text-xs"
             >
               Applied when creating a new task
             </p>

@@ -7,5 +7,4 @@ export type CalDAVServerUrlParseFailureReason =
   | 'missing-hostname';
 
 export type CalDAVServerUrlParseResult =
-  | { ok: true; url: URL }
-  | { ok: false; reason: CalDAVServerUrlParseFailureReason };
+  { ok: true; url: URL } | { ok: false; reason: CalDAVServerUrlParseFailureReason };

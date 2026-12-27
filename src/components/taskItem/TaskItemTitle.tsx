@@ -25,7 +25,7 @@ export const TaskItemTitle = ({
   return (
     <div className={`${className} ${getTextClass()}`}>
       {title || (
-        <span className="text-surface-500 italic dark:text-surface-500">
+        <span className="text-surface-500 dark:text-surface-500 italic">
           {isSubtask ? 'Untitled subtask' : 'Untitled task'}
         </span>
       )}

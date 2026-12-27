@@ -80,7 +80,7 @@ export const TaskItemCheckbox = ({
       aria-pressed={selectionMode ? selected : undefined}
     >
       {selectionMode && selected && (
-        <Check className="h-4 w-4 text-white dark:text-surface-900" strokeWidth={3} />
+        <Check className="dark:text-surface-900 h-4 w-4 text-white" strokeWidth={3} />
       )}
       {!selectionMode && isCompleted && (
         <Check
@@ -90,10 +90,10 @@ export const TaskItemCheckbox = ({
         />
       )}
       {!selectionMode && isCancelled && (
-        <X className="h-4 w-4 text-primary-contrast" strokeWidth={3} />
+        <X className="text-primary-contrast h-4 w-4" strokeWidth={3} />
       )}
       {!selectionMode && isInProcess && (
-        <Minus className="h-4 w-4 dark:text-primary-contrast" strokeWidth={3} />
+        <Minus className="dark:text-primary-contrast h-4 w-4" strokeWidth={3} />
       )}
     </button>
   );

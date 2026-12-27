@@ -58,7 +58,7 @@ export const TaskEditorProgress = ({
     >
       <label
         htmlFor="task-percent-complete"
-        className="mb-1 flex items-center gap-2 font-medium text-sm text-surface-600 dark:text-surface-400"
+        className="text-surface-600 dark:text-surface-400 mb-1 flex items-center gap-2 text-sm font-medium"
       >
         <Timer className="h-4 w-4" />
         Progress ({percent}%)
@@ -86,7 +86,7 @@ export const TaskEditorProgress = ({
           className={`w-full ${readOnly ? 'pointer-events-none' : ''}`}
         />
       </div>
-      <div className="mt-1 flex justify-between text-surface-500 text-xs dark:text-surface-400">
+      <div className="text-surface-500 dark:text-surface-400 mt-1 flex justify-between text-xs">
         <span>0%</span>
         <span>100%</span>
       </div>

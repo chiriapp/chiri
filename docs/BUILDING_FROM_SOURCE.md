@@ -1,10 +1,12 @@
 # Building from source
+
 There are two supported workflows when it comes to building Chiri from source:
 
 - **Workflow 1**: using the repository's Nix flake on macOS or Linux (preferred)
 - **Workflow 2**: using the native Tauri toolchain (platform-agnostic)
 
 ## Table of contents
+
 - [Prerequisites](#prerequisites)
   - [Nix workflow](#nix-workflow-macos-or-linux)
   - [Native workflow](#native-workflow-platform-agnostic)
@@ -23,11 +25,13 @@ There are two supported workflows when it comes to building Chiri from source:
     - [Workflow 2: Building the app for production](#workflow-2-building-the-app-for-production)
 
 ## Prerequisites
+
 Choose one of the following workflows.
 
 For the complete list of requirements, see Tauri's [prerequisites guide](https://v2.tauri.app/start/prerequisites/).
 
 ### Nix workflow (macOS or Linux)
+
 Install:
 
 - Git
@@ -38,6 +42,7 @@ The Nix flake provides the rest of the toolchain, including Rust, Node.js, pnpm,
 You can skip ahead to the [Workflow 1 section](#workflow-1-nix-on-macos-or-linux-preferred) if you have Nix installed.
 
 ### Native workflow (platform-agnostic)
+
 Install:
 
 - Git
@@ -46,6 +51,7 @@ Install:
 - pnpm 11.1.2, matching the repository's `packageManager` field
 
 ### macOS
+
 For desktop development, install the Xcode Command Line Tools:
 
 ```bash
@@ -53,9 +59,11 @@ xcode-select --install
 ```
 
 ### Linux
+
 Install the system dependencies for your distribution from Tauri's [Linux prerequisites](https://v2.tauri.app/start/prerequisites/#linux).
 
 #### Ubuntu or Debian
+
 For Debian or Ubuntu, the current Tauri requirements are:
 
 ```bash
@@ -72,6 +80,7 @@ sudo apt install libwebkit2gtk-4.1-dev \
 ```
 
 #### Fedora
+
 For Fedora, the current Tauri requirements are:
 
 ```bash
@@ -81,6 +90,7 @@ sudo dnf install cargo gcc pkg-config desktop-file-utils \
 ```
 
 ### Windows
+
 Tauri requires the following native dependencies on Windows:
 
 - Rust using the MSVC toolchain. If Rust is already installed, select it with `rustup default stable-msvc`.
@@ -88,6 +98,7 @@ Tauri requires the following native dependencies on Windows:
 - [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/). It is included with Windows 10 version 1803 and later and Windows 11; otherwise install the Evergreen Bootstrapper.
 
 #### Quick setup with WinGet
+
 On Windows 10 or 11, [WinGet](https://learn.microsoft.com/windows/package-manager/winget/) can install the main prerequisites from an PowerShell with Administrator privileges.
 
 ```powershell
@@ -109,7 +120,9 @@ rustup default stable-msvc
 Then go to the [Workflow 2 section](#workflow-2-native-setup-without-nix-platform-agnostic) to continue with the native setup.
 
 ## Workflows
+
 ### Workflow 1: Nix on macOS or Linux (preferred)
+
 Install [Nix](https://nixos.org/download/) with flakes enabled. Then run:
 
 ```bash
@@ -120,6 +133,7 @@ pnpm install --frozen-lockfile
 ```
 
 #### Workflow 1: Starting the app in development mode
+
 Start the development app with:
 
 ```bash
@@ -127,6 +141,7 @@ just dev
 ```
 
 #### Workflow 1: Building the app for production
+
 To build the Nix package directly:
 
 ```bash
@@ -136,6 +151,7 @@ nix build .#source --print-build-logs
 The build result will be available through the `result` symlink in the current folder.
 
 ### Workflow 2: Native setup without Nix (platform-agnostic)
+
 After installing the prerequisites, clone the repository and install the dependencies with:
 
 ```bash
@@ -146,6 +162,7 @@ pnpm install --frozen-lockfile
 ```
 
 #### Workflow 2: Starting the app in development mode
+
 Run the following command to start the app in development mode:
 
 ```bash
@@ -155,6 +172,7 @@ pnpm tauri dev
 The first Rust build can take several minutes; later builds use Cargo's cache.
 
 #### Workflow 2: Building the app for production
+
 Run the following command to build the app for production:
 
 ```bash

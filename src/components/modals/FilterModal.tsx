@@ -80,7 +80,7 @@ export const FilterModal = ({ filterId, onClose }: FilterModalProps) => {
         <div>
           <label
             htmlFor="filter-name"
-            className="mb-1 block font-medium text-sm text-surface-700 dark:text-surface-300"
+            className="text-surface-700 dark:text-surface-300 mb-1 block text-sm font-medium"
           >
             Filter Name
           </label>
@@ -100,25 +100,25 @@ export const FilterModal = ({ filterId, onClose }: FilterModalProps) => {
               onChange={setName}
               placeholder="Filter name"
               required
-              className="flex-1 rounded-lg border border-transparent bg-surface-100 px-3 py-2 text-sm text-surface-800 transition-colors focus:border-primary-ink focus:bg-white focus:outline-hidden dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800"
+              className="bg-surface-100 text-surface-800 focus:border-primary-ink dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 flex-1 rounded-lg border border-transparent px-3 py-2 text-sm transition-colors focus:bg-white focus:outline-hidden"
             />
           </div>
         </div>
 
         {preset && (
-          <div className="rounded-lg border border-surface-200 bg-surface-50 px-3 py-2.5 dark:border-surface-700 dark:bg-surface-700/50">
-            <p className="mb-1 font-medium text-surface-500 text-xs dark:text-surface-400">
+          <div className="border-surface-200 bg-surface-50 dark:border-surface-700 dark:bg-surface-700/50 rounded-lg border px-3 py-2.5">
+            <p className="text-surface-500 dark:text-surface-400 mb-1 text-xs font-medium">
               Predefined filter
             </p>
-            <div className="flex items-center gap-2 text-sm text-surface-700 dark:text-surface-300">
-              <PresetIcon className="h-4 w-4 text-surface-500 dark:text-surface-400" />
+            <div className="text-surface-700 dark:text-surface-300 flex items-center gap-2 text-sm">
+              <PresetIcon className="text-surface-500 dark:text-surface-400 h-4 w-4" />
               <span>{preset.name}</span>
             </div>
           </div>
         )}
 
         <div>
-          <p className="mb-2 block font-medium text-sm text-surface-700 dark:text-surface-300">
+          <p className="text-surface-700 dark:text-surface-300 mb-2 block text-sm font-medium">
             Color
           </p>
           <ColorSwatchPicker

@@ -93,7 +93,7 @@ export const SidebarExpandedCalendarList = ({
 
   if (sortedCalendars.length === 0) {
     return (
-      <div className="px-3 py-1 text-sm text-surface-500 dark:text-surface-400">
+      <div className="text-surface-500 dark:text-surface-400 px-3 py-1 text-sm">
         No calendars yet.
       </div>
     );

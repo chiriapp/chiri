@@ -25,14 +25,14 @@ export const SidebarExpandedSectionHeader = ({
       onClick={onToggle}
       onContextMenu={onContextMenu}
       aria-expanded={!collapsed}
-      className="flex h-9 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-lg pr-19 pl-3 text-left outline-hidden transition-colors hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:hover:bg-surface-700"
+      className="hover:bg-surface-200 focus-visible:ring-primary-ink dark:hover:bg-surface-700 flex h-9 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-lg pr-19 pl-3 text-left outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset"
     >
-      <Icon className="h-4 w-4 shrink-0 text-surface-500 dark:text-surface-400" />
-      <span className="truncate font-semibold text-sm text-surface-500 dark:text-surface-400">
+      <Icon className="text-surface-500 dark:text-surface-400 h-4 w-4 shrink-0" />
+      <span className="text-surface-500 dark:text-surface-400 truncate text-sm font-semibold">
         {label}
       </span>
       <ChevronDown
-        className={`ml-auto h-4 w-4 shrink-0 text-surface-500 motion-safe:transition-transform motion-safe:duration-200 dark:text-surface-400 ${collapsed ? '-rotate-90' : 'rotate-0'}`}
+        className={`text-surface-500 dark:text-surface-400 ml-auto h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:duration-200 ${collapsed ? '-rotate-90' : 'rotate-0'}`}
       />
     </button>
 

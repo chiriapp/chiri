@@ -54,29 +54,29 @@ export const SidebarExpandedAccountsSortMenu = ({
       dataAttribute="data-context-menu-content"
     >
       <div className="space-y-1 px-3 py-2">
-        <div className="pt-1 pb-1 font-medium text-sm text-surface-500 dark:text-surface-400">
+        <div className="text-surface-500 dark:text-surface-400 pt-1 pb-1 text-sm font-medium">
           Accounts
         </div>
 
         <HoverFlyoutGroup>
           <button
             type="button"
-            className="-mx-2 flex w-[calc(100%+1rem)] items-center justify-between gap-3 rounded-md px-2 py-1.5 text-sm text-surface-700 outline-hidden transition-colors hover:bg-surface-100 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:text-surface-300 dark:hover:bg-surface-700"
+            className="text-surface-700 hover:bg-surface-100 focus-visible:ring-primary-ink dark:text-surface-300 dark:hover:bg-surface-700 -mx-2 flex w-[calc(100%+1rem)] items-center justify-between gap-3 rounded-md px-2 py-1.5 text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset"
           >
             <span>Sort By</span>
             <div className="flex min-w-0 items-center gap-2">
-              <span className="truncate text-surface-500 text-xs dark:text-surface-400">
+              <span className="text-surface-500 dark:text-surface-400 truncate text-xs">
                 {
                   ACCOUNT_SORT_OPTIONS.find((option) => option.value === accountSortConfig.mode)
                     ?.label
                 }
               </span>
-              <ChevronRight className="h-4 w-4 shrink-0 text-surface-400" />
+              <ChevronRight className="text-surface-400 h-4 w-4 shrink-0" />
             </div>
           </button>
 
           <HoverFlyout side="right" gap={8}>
-            <div className="flex items-center justify-between px-3 pb-1 font-medium text-sm text-surface-500 dark:text-surface-400">
+            <div className="text-surface-500 dark:text-surface-400 flex items-center justify-between px-3 pb-1 text-sm font-medium">
               <span>Sort By</span>
               <SidebarExpandedSortDirectionButton
                 direction={accountSortConfig.direction}
@@ -90,7 +90,7 @@ export const SidebarExpandedAccountsSortMenu = ({
                   type="button"
                   key={option.value}
                   onClick={() => handleAccountSortModeChange(option.value)}
-                  className={`flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset ${
+                  className={`focus-visible:ring-primary-ink flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset ${
                     accountSortConfig.mode === option.value
                       ? 'bg-surface-200 text-surface-900 dark:bg-surface-700 dark:text-surface-100'
                       : 'text-surface-700 hover:bg-surface-100 dark:text-surface-300 dark:hover:bg-surface-700'
@@ -103,29 +103,29 @@ export const SidebarExpandedAccountsSortMenu = ({
           </HoverFlyout>
         </HoverFlyoutGroup>
 
-        <div className="pt-3 pb-1 font-medium text-sm text-surface-500 dark:text-surface-400">
+        <div className="text-surface-500 dark:text-surface-400 pt-3 pb-1 text-sm font-medium">
           Calendars
         </div>
 
         <HoverFlyoutGroup>
           <button
             type="button"
-            className="-mx-2 flex w-[calc(100%+1rem)] items-center justify-between gap-3 rounded-md px-2 py-1.5 text-sm text-surface-700 outline-hidden transition-colors hover:bg-surface-100 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:text-surface-300 dark:hover:bg-surface-700"
+            className="text-surface-700 hover:bg-surface-100 focus-visible:ring-primary-ink dark:text-surface-300 dark:hover:bg-surface-700 -mx-2 flex w-[calc(100%+1rem)] items-center justify-between gap-3 rounded-md px-2 py-1.5 text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset"
           >
             <span>Sort By</span>
             <div className="flex min-w-0 items-center gap-2">
-              <span className="truncate text-surface-500 text-xs dark:text-surface-400">
+              <span className="text-surface-500 dark:text-surface-400 truncate text-xs">
                 {
                   CALENDAR_SORT_OPTIONS.find((option) => option.value === calendarSortConfig.mode)
                     ?.label
                 }
               </span>
-              <ChevronRight className="h-4 w-4 shrink-0 text-surface-400" />
+              <ChevronRight className="text-surface-400 h-4 w-4 shrink-0" />
             </div>
           </button>
 
           <HoverFlyout side="right" gap={8}>
-            <div className="flex items-center justify-between px-3 pb-1 font-medium text-sm text-surface-500 dark:text-surface-400">
+            <div className="text-surface-500 dark:text-surface-400 flex items-center justify-between px-3 pb-1 text-sm font-medium">
               <span>Sort By</span>
               <SidebarExpandedSortDirectionButton
                 direction={calendarSortConfig.direction}
@@ -139,7 +139,7 @@ export const SidebarExpandedAccountsSortMenu = ({
                   type="button"
                   key={option.value}
                   onClick={() => handleCalendarSortModeChange(option.value)}
-                  className={`flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset ${
+                  className={`focus-visible:ring-primary-ink flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset ${
                     calendarSortConfig.mode === option.value
                       ? 'bg-surface-200 text-surface-900 dark:bg-surface-700 dark:text-surface-100'
                       : 'text-surface-700 hover:bg-surface-100 dark:text-surface-300 dark:hover:bg-surface-700'

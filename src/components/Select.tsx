@@ -33,7 +33,7 @@ export const Select = ({ className = '', children, onMouseDown, ...props }: AppS
   return (
     <div className={`relative ${isFullWidth ? 'block w-full' : 'inline-flex items-center'}`}>
       <select
-        className={`appearance-none rounded-lg px-3 py-1.5 pr-7 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink ${sanitizedClassName}`}
+        className={`focus-visible:ring-primary-ink appearance-none rounded-lg px-3 py-1.5 pr-7 outline-hidden focus-visible:ring-2 ${sanitizedClassName}`}
         onMouseDown={handleMouseDown}
         {...props}
       >
@@ -41,7 +41,7 @@ export const Select = ({ className = '', children, onMouseDown, ...props }: AppS
       </select>
       <ChevronDown
         size={14}
-        className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 text-surface-500 dark:text-surface-400"
+        className="text-surface-500 dark:text-surface-400 pointer-events-none absolute top-1/2 right-2 -translate-y-1/2"
       />
     </div>
   );

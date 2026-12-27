@@ -121,16 +121,16 @@ export const NavigationSettings = () => {
 
   return (
     <div className="space-y-4">
-      <h3 className="font-semibold text-base text-surface-800 dark:text-surface-200">Navigation</h3>
+      <h3 className="text-surface-800 dark:text-surface-200 text-base font-semibold">Navigation</h3>
 
-      <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+      <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
         <label
           htmlFor="default-launch-view"
           className="flex items-center justify-between gap-4 p-4"
         >
           <div className="min-w-0">
-            <p className="text-sm text-surface-700 dark:text-surface-300">Default view on launch</p>
-            <p className="text-surface-500 text-xs dark:text-surface-400">
+            <p className="text-surface-700 dark:text-surface-300 text-sm">Default view on launch</p>
+            <p className="text-surface-500 dark:text-surface-400 text-xs">
               Choose what opens when Chiri starts
             </p>
           </div>
@@ -138,7 +138,7 @@ export const NavigationSettings = () => {
             id="default-launch-view"
             value={defaultLaunchView}
             onChange={(event) => setDefaultLaunchView(event.target.value as DefaultLaunchView)}
-            className="shrink-0 rounded-lg border border-transparent bg-surface-100 text-sm text-surface-800 outline-hidden transition-colors focus:border-primary-ink focus:bg-white dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800"
+            className="bg-surface-100 text-surface-800 focus:border-primary-ink dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 shrink-0 rounded-lg border border-transparent text-sm outline-hidden transition-colors focus:bg-white"
           >
             <option value="last-view">Last view</option>
             <optgroup label="Views">
@@ -157,12 +157,12 @@ export const NavigationSettings = () => {
           </Select>
         </label>
 
-        <div className="border-surface-300 border-t dark:border-surface-700" />
+        <div className="border-surface-300 dark:border-surface-700 border-t" />
 
         <label className="flex items-center justify-between gap-4 p-4">
           <div className="min-w-0">
-            <p className="text-sm text-surface-700 dark:text-surface-300">Task counts</p>
-            <p className="text-surface-500 text-xs dark:text-surface-400">
+            <p className="text-surface-700 dark:text-surface-300 text-sm">Task counts</p>
+            <p className="text-surface-500 dark:text-surface-400 text-xs">
               Show counts next to items in the sidebar
             </p>
           </div>
@@ -170,18 +170,18 @@ export const NavigationSettings = () => {
             type="checkbox"
             checked={showSidebarTaskCounts}
             onChange={(e) => setShowSidebarTaskCounts(e.target.checked)}
-            className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2"
+            className="border-surface-300 focus-visible:ring-primary-ink shrink-0 rounded-sm outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2"
           />
         </label>
       </div>
 
-      <h4 className="font-semibold text-sm text-surface-700 dark:text-surface-300">
+      <h4 className="text-surface-700 dark:text-surface-300 text-sm font-semibold">
         Sidebar sections
       </h4>
 
       <div
         ref={sidebarSectionsDragBoundsRef}
-        className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800"
+        className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white"
       >
         <DndContext
           sensors={sensors}

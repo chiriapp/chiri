@@ -8,25 +8,25 @@ const RETENTION_OPTIONS = [7, 14, 30, 60, 90];
 
 const Section = ({ children, title }: { children: ReactNode; title: string }) => (
   <div className="space-y-4">
-    <h4 className="font-semibold text-sm text-surface-700 dark:text-surface-300">{title}</h4>
+    <h4 className="text-surface-700 dark:text-surface-300 text-sm font-semibold">{title}</h4>
     {children}
   </div>
 );
 
 const Card = ({ children }: { children: ReactNode }) => (
-  <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+  <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
     {children}
   </div>
 );
 
-const RowDivider = () => <div className="border-surface-300 border-t dark:border-surface-700" />;
+const RowDivider = () => <div className="border-surface-300 dark:border-surface-700 border-t" />;
 
 const Label = ({ children }: { children: ReactNode }) => (
-  <p className="text-sm text-surface-700 dark:text-surface-300">{children}</p>
+  <p className="text-surface-700 dark:text-surface-300 text-sm">{children}</p>
 );
 
 const Hint = ({ children }: { children: ReactNode }) => (
-  <p className="text-surface-500 text-xs dark:text-surface-400">{children}</p>
+  <p className="text-surface-500 dark:text-surface-400 text-xs">{children}</p>
 );
 
 export const SafetySettings = () => {
@@ -43,7 +43,7 @@ export const SafetySettings = () => {
 
   return (
     <div className="space-y-4">
-      <h3 className="font-semibold text-base text-surface-800 dark:text-surface-200">Safety</h3>
+      <h3 className="text-surface-800 dark:text-surface-200 text-base font-semibold">Safety</h3>
 
       <Section title="Task deletion">
         <Card>
@@ -56,7 +56,7 @@ export const SafetySettings = () => {
               type="checkbox"
               checked={confirmBeforeMoveToRecentlyDeleted}
               onChange={(event) => setConfirmBeforeMoveToRecentlyDeleted(event.target.checked)}
-              className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2"
+              className="border-surface-300 focus-visible:ring-primary-ink shrink-0 rounded-sm outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2"
             />
           </label>
 
@@ -72,7 +72,7 @@ export const SafetySettings = () => {
               onChange={(event) =>
                 setDeleteSubtasksWithParent(event.target.value as SubtaskDeletionBehavior)
               }
-              className="shrink-0 rounded-lg border border-transparent bg-surface-100 text-sm text-surface-800 outline-hidden transition-colors focus:border-primary-ink focus:bg-white dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800"
+              className="bg-surface-100 text-surface-800 focus:border-primary-ink dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 shrink-0 rounded-lg border border-transparent text-sm outline-hidden transition-colors focus:bg-white"
             >
               <option value="delete">Delete subtasks</option>
               <option value="keep">Keep subtasks</option>
@@ -92,13 +92,13 @@ export const SafetySettings = () => {
               type="checkbox"
               checked={autoEmptyRecentlyDeleted}
               onChange={(event) => setAutoEmptyRecentlyDeleted(event.target.checked)}
-              className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2"
+              className="border-surface-300 focus-visible:ring-primary-ink shrink-0 rounded-sm outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2"
             />
           </label>
 
           {autoEmptyRecentlyDeleted && (
             <div className="px-4 pb-4">
-              <div className="border-surface-300 border-l-2 pl-4 dark:border-surface-600">
+              <div className="border-surface-300 dark:border-surface-600 border-l-2 pl-4">
                 <div className="flex items-center justify-between gap-4">
                   <div className="min-w-0">
                     <Label>Recently Deleted retention</Label>
@@ -109,7 +109,7 @@ export const SafetySettings = () => {
                     onChange={(event) =>
                       setRecentlyDeletedRetentionDays(Number(event.target.value))
                     }
-                    className="shrink-0 rounded-lg border border-transparent bg-surface-100 text-sm text-surface-800 outline-hidden transition-colors focus:border-primary-ink focus:bg-white dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800"
+                    className="bg-surface-100 text-surface-800 focus:border-primary-ink dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 shrink-0 rounded-lg border border-transparent text-sm outline-hidden transition-colors focus:bg-white"
                   >
                     {RETENTION_OPTIONS.map((days) => (
                       <option key={days} value={days}>

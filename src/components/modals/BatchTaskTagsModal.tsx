@@ -209,14 +209,14 @@ export const BatchTaskTagsModal = ({
       >
         <div className="p-4 pb-3">
           <div className="relative">
-            <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-surface-500 dark:text-surface-400" />
+            <Search className="text-surface-500 dark:text-surface-400 absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
             <input
               ref={searchInputRef}
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search tags, or type to create..."
-              className="w-full rounded-lg border border-transparent bg-surface-100 py-2 pr-3 pl-9 text-sm text-surface-800 transition-colors focus:border-primary-ink focus:bg-white focus:outline-hidden dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800"
+              className="bg-surface-100 text-surface-800 focus:border-primary-ink dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 w-full rounded-lg border border-transparent py-2 pr-3 pl-9 text-sm transition-colors focus:bg-white focus:outline-hidden"
             />
           </div>
         </div>
@@ -243,7 +243,7 @@ export const BatchTaskTagsModal = ({
                     ) : (
                       <Icon className="h-4 w-4" style={{ color: tagColor }} />
                     )}
-                    <span className="flex-1 text-left text-surface-700 dark:text-surface-300">
+                    <span className="text-surface-700 dark:text-surface-300 flex-1 text-left">
                       {tag.name}
                     </span>
                     <span
@@ -262,13 +262,13 @@ export const BatchTaskTagsModal = ({
             })}
 
             {filteredTags.length === 0 && tags.length > 0 && (
-              <div className="px-3 py-2 text-sm text-surface-500 dark:text-surface-400">
+              <div className="text-surface-500 dark:text-surface-400 px-3 py-2 text-sm">
                 No tags match your search.
               </div>
             )}
 
             {tags.length === 0 && !trimmedSearchQuery && (
-              <div className="px-3 py-2.5 text-sm text-surface-500 dark:text-surface-400">
+              <div className="text-surface-500 dark:text-surface-400 px-3 py-2.5 text-sm">
                 No tags available.
               </div>
             )}
@@ -276,7 +276,7 @@ export const BatchTaskTagsModal = ({
             {canCreateTag && (
               <button type="button" onClick={openCreateTagModal} className={tagRowButtonClass}>
                 <span className={`${tagRowContentClass} text-surface-700 dark:text-surface-300`}>
-                  <Plus className="h-4 w-4 shrink-0 text-surface-500 dark:text-surface-400" />
+                  <Plus className="text-surface-500 dark:text-surface-400 h-4 w-4 shrink-0" />
                   {trimmedSearchQuery ? `Create tag "${trimmedSearchQuery}"` : 'Create a new tag'}
                 </span>
               </button>

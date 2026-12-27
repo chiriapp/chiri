@@ -1,21 +1,21 @@
-name: 'Setup Tauri build'
-description: 'Install the shared toolchain and dependencies for Chiri Tauri builds.'
+name: "Setup Tauri build"
+description: "Install the shared toolchain and dependencies for Chiri Tauri builds."
 
 inputs:
   platform:
-    description: 'GitHub Actions runner label from the workflow matrix.'
+    description: "GitHub Actions runner label from the workflow matrix."
     required: true
   rust-targets:
-    description: 'Additional Rust targets to install.'
+    description: "Additional Rust targets to install."
     required: false
-    default: ''
+    default: ""
   pnpm-version:
-    description: 'pnpm version to install.'
+    description: "pnpm version to install."
     required: false
-    default: '11.1.2'
+    default: "11.1.2"
 
 runs:
-  using: 'composite'
+  using: "composite"
   steps:
     - name: Install Linux dependencies [Ubuntu]
       if: ${{ startsWith(inputs.platform, 'ubuntu') }}
@@ -42,7 +42,7 @@ runs:
     - name: Cache Rust dependencies
       uses: swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32 # v2
       with:
-        workspaces: './src-tauri -> target'
+        workspaces: "./src-tauri -> target"
 
     - name: Install Node dependencies
       shell: bash

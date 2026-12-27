@@ -38,7 +38,7 @@ export const NotificationSettingsSnoozeDuration = ({
         <button
           type="button"
           disabled={disabled}
-          className={`shrink-0 rounded-sm text-surface-500 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink dark:text-surface-500 ${disabled ? 'cursor-not-allowed' : 'cursor-grab active:cursor-grabbing'}`}
+          className={`text-surface-500 focus-visible:ring-primary-ink dark:text-surface-500 shrink-0 rounded-sm outline-hidden focus-visible:ring-2 ${disabled ? 'cursor-not-allowed' : 'cursor-grab active:cursor-grabbing'}`}
           aria-label={`Reorder snooze duration ${duration.value} ${duration.unit}`}
           {...attributes}
           {...listeners}
@@ -60,7 +60,7 @@ export const NotificationSettingsSnoozeDuration = ({
               );
             }}
             disabled={disabled}
-            className="w-20 shrink-0 rounded-lg border border-transparent bg-surface-100 px-3 py-1.5 text-sm text-surface-800 outline-hidden transition-colors focus:border-primary-ink focus:bg-white disabled:cursor-not-allowed dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800"
+            className="bg-surface-100 text-surface-800 focus:border-primary-ink dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 w-20 shrink-0 rounded-lg border border-transparent px-3 py-1.5 text-sm outline-hidden transition-colors focus:bg-white disabled:cursor-not-allowed"
           />
           <Select
             value={duration.unit}
@@ -68,7 +68,7 @@ export const NotificationSettingsSnoozeDuration = ({
               onChange(duration.id, duration.value, e.target.value as SnoozeDuration['unit'])
             }
             disabled={disabled}
-            className="shrink-0 rounded-lg border border-transparent bg-surface-100 text-sm text-surface-800 outline-hidden transition-colors focus:border-primary-ink focus:bg-white disabled:cursor-not-allowed dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800"
+            className="bg-surface-100 text-surface-800 focus:border-primary-ink dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 shrink-0 rounded-lg border border-transparent text-sm outline-hidden transition-colors focus:bg-white disabled:cursor-not-allowed"
           >
             {SNOOZE_DURATION_UNITS.map((option) => (
               <option key={option.value} value={option.value}>
@@ -84,7 +84,7 @@ export const NotificationSettingsSnoozeDuration = ({
         disabled={disabled}
         title={`Remove ${duration.value} ${duration.unit} snooze duration`}
         aria-label={`Remove snooze duration ${duration.value} ${duration.unit}`}
-        className="shrink-0 rounded-full p-1 text-surface-500 outline-hidden transition-colors hover:bg-surface-100 hover:text-semantic-error focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-50 dark:text-surface-400 dark:hover:bg-surface-800 dark:hover:text-semantic-error"
+        className="text-surface-500 hover:bg-surface-100 hover:text-semantic-error focus-visible:ring-primary-ink dark:text-surface-400 dark:hover:bg-surface-800 dark:hover:text-semantic-error shrink-0 rounded-full p-1 outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-50"
       >
         <X className="h-4 w-4" />
       </button>

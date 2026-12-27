@@ -1,43 +1,43 @@
-name: 'Build'
+name: "Build"
 
 on:
   workflow_dispatch:
   pull_request:
     paths:
-      - 'index.html'
-      - 'package.json'
-      - 'pnpm-lock.yaml'
-      - 'pnpm-workspace.yaml'
-      - 'public/**'
-      - 'src/**'
-      - 'src-tauri/**'
-      - 'tsconfig*.json'
-      - 'vite.config.ts'
-      - '.github/actions/setup-tauri-build/**'
-      - '.github/actions/setup-portable-appimage/**'
-      - '.github/actions/upload-tauri-artifact/**'
-      - '.github/workflows/build.yml'
-      - 'scripts/normalize-appimage-zsync.sh'
+      - "index.html"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "public/**"
+      - "src/**"
+      - "src-tauri/**"
+      - "tsconfig*.json"
+      - "vite.config.ts"
+      - ".github/actions/setup-tauri-build/**"
+      - ".github/actions/setup-portable-appimage/**"
+      - ".github/actions/upload-tauri-artifact/**"
+      - ".github/workflows/build.yml"
+      - "scripts/normalize-appimage-zsync.sh"
   push:
     branches:
       - main
       - master
       - develop
     paths:
-      - 'index.html'
-      - 'package.json'
-      - 'pnpm-lock.yaml'
-      - 'pnpm-workspace.yaml'
-      - 'public/**'
-      - 'src/**'
-      - 'src-tauri/**'
-      - 'tsconfig*.json'
-      - 'vite.config.ts'
-      - '.github/actions/setup-tauri-build/**'
-      - '.github/actions/setup-portable-appimage/**'
-      - '.github/actions/upload-tauri-artifact/**'
-      - '.github/workflows/build.yml'
-      - 'scripts/normalize-appimage-zsync.sh'
+      - "index.html"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "public/**"
+      - "src/**"
+      - "src-tauri/**"
+      - "tsconfig*.json"
+      - "vite.config.ts"
+      - ".github/actions/setup-tauri-build/**"
+      - ".github/actions/setup-portable-appimage/**"
+      - ".github/actions/upload-tauri-artifact/**"
+      - ".github/workflows/build.yml"
+      - "scripts/normalize-appimage-zsync.sh"
 
 permissions:
   contents: read
@@ -52,34 +52,34 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - platform: 'macos-26'
-            label: 'macOS (Apple Silicon)'
-            artifact: 'macos-apple-silicon'
-            args: '--target aarch64-apple-darwin'
-          - platform: 'macos-26-intel'
-            label: 'macOS (Intel)'
-            artifact: 'macos-intel'
-            args: '--target x86_64-apple-darwin'
-          - platform: 'ubuntu-22.04'
-            label: 'Ubuntu'
-            artifact: 'linux-ubuntu'
-            rpm_artifact: 'linux-fedora'
-            args: '--bundles deb,rpm'
-          - platform: 'ubuntu-22.04-arm'
-            label: 'Ubuntu (ARM)'
-            artifact: 'linux-ubuntu-arm'
-            rpm_artifact: 'linux-fedora-arm'
-            args: '--bundles deb,rpm'
-          - platform: 'windows-latest'
-            label: 'Windows'
-            nsis_artifact: 'windows-nsis'
-            msi_artifact: 'windows-msi'
-            args: ''
-          - platform: 'windows-11-arm'
-            label: 'Windows (ARM)'
-            nsis_artifact: 'windows-arm-nsis'
-            msi_artifact: 'windows-arm-msi'
-            args: ''
+          - platform: "macos-26"
+            label: "macOS (Apple Silicon)"
+            artifact: "macos-apple-silicon"
+            args: "--target aarch64-apple-darwin"
+          - platform: "macos-26-intel"
+            label: "macOS (Intel)"
+            artifact: "macos-intel"
+            args: "--target x86_64-apple-darwin"
+          - platform: "ubuntu-22.04"
+            label: "Ubuntu"
+            artifact: "linux-ubuntu"
+            rpm_artifact: "linux-fedora"
+            args: "--bundles deb,rpm"
+          - platform: "ubuntu-22.04-arm"
+            label: "Ubuntu (ARM)"
+            artifact: "linux-ubuntu-arm"
+            rpm_artifact: "linux-fedora-arm"
+            args: "--bundles deb,rpm"
+          - platform: "windows-latest"
+            label: "Windows"
+            nsis_artifact: "windows-nsis"
+            msi_artifact: "windows-msi"
+            args: ""
+          - platform: "windows-11-arm"
+            label: "Windows (ARM)"
+            nsis_artifact: "windows-arm-nsis"
+            msi_artifact: "windows-arm-msi"
+            args: ""
 
     runs-on: ${{ matrix.platform }}
     name: ${{ matrix.label }}
@@ -106,9 +106,9 @@ jobs:
       - uses: tauri-apps/tauri-action@84b9d35b5fc46c1e45415bdb6144030364f7ebc5 # v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MACOSX_DEPLOYMENT_TARGET: '12.0'
-          CARGO_TARGET_AARCH64_APPLE_DARWIN_RUSTFLAGS: '-C link-arg=-mmacosx-version-min=12.0'
-          CARGO_TARGET_X86_64_APPLE_DARWIN_RUSTFLAGS: '-C link-arg=-mmacosx-version-min=12.0'
+          MACOSX_DEPLOYMENT_TARGET: "12.0"
+          CARGO_TARGET_AARCH64_APPLE_DARWIN_RUSTFLAGS: "-C link-arg=-mmacosx-version-min=12.0"
+          CARGO_TARGET_X86_64_APPLE_DARWIN_RUSTFLAGS: "-C link-arg=-mmacosx-version-min=12.0"
         with:
           args: ${{ matrix.args }} --config '{"bundle":{"createUpdaterArtifacts":false}}'
 
@@ -157,14 +157,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - platform: 'ubuntu-24.04'
-            label: 'AppImage (x86_64)'
-            artifact: 'linux-appimage'
-            arch: 'amd64'
-          - platform: 'ubuntu-24.04-arm'
-            label: 'AppImage (ARM64)'
-            artifact: 'linux-appimage-arm'
-            arch: 'aarch64'
+          - platform: "ubuntu-24.04"
+            label: "AppImage (x86_64)"
+            artifact: "linux-appimage"
+            arch: "amd64"
+          - platform: "ubuntu-24.04-arm"
+            label: "AppImage (ARM64)"
+            artifact: "linux-appimage-arm"
+            arch: "aarch64"
 
     runs-on: ${{ matrix.platform }}
     container: ghcr.io/pkgforge-dev/archlinux@sha256:f6fc7e14b0612a355d7ab50efb3cc40010ba28e4766860bd238d313b308f190b
@@ -186,8 +186,8 @@ jobs:
       - name: Build portable AppImage
         uses: tauri-apps/tauri-action@84b9d35b5fc46c1e45415bdb6144030364f7ebc5 # v0
         env:
-          TAURI_BUNDLER_NEW_APPIMAGE_FORMAT: 'true'
-          UPINFO: 'gh-releases-zsync|chiriapp|chiri|latest|Chiri_*_${{ matrix.arch }}.AppImage.zsync'
+          TAURI_BUNDLER_NEW_APPIMAGE_FORMAT: "true"
+          UPINFO: "gh-releases-zsync|chiriapp|chiri|latest|Chiri_*_${{ matrix.arch }}.AppImage.zsync"
           VERSION: ${{ steps.version.outputs.version }}
         with:
           tauriScript: cargo tauri

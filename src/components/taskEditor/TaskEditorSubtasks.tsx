@@ -119,7 +119,7 @@ export const TaskEditorSubtasks = ({
       <CheckCheck className="h-4 w-4" />
       <span id="subtasks-label">Subtasks</span>
       {childCount > 0 && (
-        <span className="rounded-full bg-surface-100 px-1.5 py-0.5 font-normal text-surface-500 text-xs tabular-nums dark:bg-surface-800 dark:text-surface-400">
+        <span className="bg-surface-100 text-surface-500 dark:bg-surface-800 dark:text-surface-400 rounded-full px-1.5 py-0.5 text-xs font-normal tabular-nums">
           {childCount}
         </span>
       )}
@@ -128,13 +128,13 @@ export const TaskEditorSubtasks = ({
 
   return (
     <div>
-      <div className="mb-2 flex items-center gap-2 font-medium text-sm text-surface-600 dark:text-surface-400">
+      <div className="text-surface-600 dark:text-surface-400 mb-2 flex items-center gap-2 text-sm font-medium">
         {childCount > 0 ? (
           <button
             type="button"
             onClick={() => toggleTaskCollapsed(task.id)}
             aria-expanded={!isCollapsed}
-            className="flex w-full cursor-pointer items-center gap-2 rounded text-left outline-hidden transition-colors hover:text-surface-900 focus-visible:ring-2 focus-visible:ring-primary-ink dark:hover:text-surface-100"
+            className="hover:text-surface-900 focus-visible:ring-primary-ink dark:hover:text-surface-100 flex w-full cursor-pointer items-center gap-2 rounded text-left outline-hidden transition-colors focus-visible:ring-2"
           >
             {subtaskHeaderContent}
             {isCollapsed ? (
@@ -154,7 +154,7 @@ export const TaskEditorSubtasks = ({
           className={`overflow-hidden rounded-lg ${
             readOnly && childTasks.length === 0
               ? ''
-              : 'border border-surface-200 dark:border-surface-700'
+              : 'border-surface-200 dark:border-surface-700 border'
           }`}
           role="group"
           aria-labelledby="subtasks-label"
@@ -199,7 +199,7 @@ export const TaskEditorSubtasks = ({
                         }}
                       >
                         {targetSubtaskIndent !== subtaskOriginalIndentRef.current && (
-                          <div className="absolute -top-6 left-2 whitespace-nowrap rounded-sm bg-primary-500 px-2 py-0.5 text-primary-contrast text-xs shadow-sm">
+                          <div className="bg-primary-500 text-primary-contrast absolute -top-6 left-2 rounded-sm px-2 py-0.5 text-xs whitespace-nowrap shadow-sm">
                             {targetSubtaskIndent > subtaskOriginalIndentRef.current
                               ? `→ Nest in ${truncateName(targetSubtaskParentName || 'parent')}`
                               : targetSubtaskIndent === 1
@@ -240,8 +240,8 @@ export const TaskEditorSubtasks = ({
                 event.preventDefault();
                 newSubtaskInputRef.current?.focus();
               }}
-              className={`flex cursor-text items-center gap-2 py-2 pr-3 pl-3 text-surface-400 transition-colors focus-within:bg-surface-50 dark:text-surface-500 dark:focus-within:bg-surface-800/50 ${
-                childTasks.length > 0 ? 'border-surface-200 border-t dark:border-surface-700' : ''
+              className={`text-surface-400 focus-within:bg-surface-50 dark:text-surface-500 dark:focus-within:bg-surface-800/50 flex cursor-text items-center gap-2 py-2 pr-3 pl-3 transition-colors ${
+                childTasks.length > 0 ? 'border-surface-200 dark:border-surface-700 border-t' : ''
               }`}
             >
               <label
@@ -259,7 +259,7 @@ export const TaskEditorSubtasks = ({
                   onBlur={handleSubtaskBlur}
                   placeholder="Add a subtask..."
                   aria-label="Add a subtask"
-                  className="flex-1 bg-transparent text-sm text-surface-700 outline-hidden placeholder:text-surface-400 dark:text-surface-300 dark:placeholder:text-surface-500"
+                  className="text-surface-700 placeholder:text-surface-400 dark:text-surface-300 dark:placeholder:text-surface-500 flex-1 bg-transparent text-sm outline-hidden"
                 />
               </label>
               {hasNewSubtaskTitle ? (
@@ -268,7 +268,7 @@ export const TaskEditorSubtasks = ({
                   onMouseDown={(event) => event.preventDefault()}
                   onClick={handleCreateSubtaskFromInput}
                   aria-label="Add subtask"
-                  className="flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-md text-surface-400 outline-hidden transition-colors hover:bg-surface-100 hover:text-surface-600 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:text-surface-500 dark:hover:bg-surface-800 dark:hover:text-surface-400"
+                  className="text-surface-400 hover:bg-surface-100 hover:text-surface-600 focus-visible:ring-primary-ink dark:text-surface-500 dark:hover:bg-surface-800 dark:hover:text-surface-400 flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-md outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset"
                 >
                   <ArrowRight className="h-4 w-4" />
                 </button>

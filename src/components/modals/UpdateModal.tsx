@@ -71,11 +71,11 @@ export const UpdateModal = ({
           {error && (
             <div
               role="alert"
-              className="flex items-start gap-2 rounded-lg border border-semantic-error/30 bg-semantic-error/10 p-3 text-sm text-surface-700 dark:text-surface-300"
+              className="border-semantic-error/30 bg-semantic-error/10 text-surface-700 dark:text-surface-300 flex items-start gap-2 rounded-lg border p-3 text-sm"
             >
-              <CircleX className="mt-0.5 size-4 shrink-0 text-semantic-error" />
+              <CircleX className="text-semantic-error mt-0.5 size-4 shrink-0" />
               <div className="min-w-0">
-                <p className="font-medium text-semantic-error">{error.title}</p>
+                <p className="text-semantic-error font-medium">{error.title}</p>
                 <p className="mt-1 text-xs">{error.description}</p>
               </div>
             </div>
@@ -87,20 +87,20 @@ export const UpdateModal = ({
                 <span className="text-surface-600 dark:text-surface-400" aria-live="polite">
                   {isInstalling && isProgressFull ? 'Installing update' : 'Downloading update'}
                 </span>
-                <span className="font-medium text-surface-800 tabular-nums dark:text-surface-200">
+                <span className="text-surface-800 dark:text-surface-200 font-medium tabular-nums">
                   {Math.round(displayedProgress)}%
                 </span>
               </div>
-              <div className="h-1.5 overflow-hidden rounded-full bg-surface-200 dark:bg-surface-700">
+              <div className="bg-surface-200 dark:bg-surface-700 h-1.5 overflow-hidden rounded-full">
                 <div
-                  className="h-full rounded-full bg-primary-500"
+                  className="bg-primary-500 h-full rounded-full"
                   style={{ width: `${displayedProgress}%` }}
                 />
               </div>
             </div>
           ) : (
             <>
-              <p className="text-sm text-surface-500 dark:text-surface-400">
+              <p className="text-surface-500 dark:text-surface-400 text-sm">
                 Chiri v{updateInfo.version} is now available to install.
               </p>
               <div className="mt-auto">
@@ -112,7 +112,7 @@ export const UpdateModal = ({
                       date: updateInfo.date,
                     })
                   }
-                  className="flex items-center gap-1.5 font-medium text-primary-ink text-sm outline-hidden transition-colors hover:opacity-80 focus-visible:ring-2 focus-visible:ring-primary-ink dark:text-primary-400"
+                  className="text-primary-ink focus-visible:ring-primary-ink dark:text-primary-400 flex items-center gap-1.5 text-sm font-medium outline-hidden transition-colors hover:opacity-80 focus-visible:ring-2"
                 >
                   <FileText className="size-3.5" />
                   See what's new →

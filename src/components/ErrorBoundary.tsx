@@ -106,10 +106,10 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       const { error, errorInfo, confirmResetPrefs } = this.state;
 
       return (
-        <div className="flex min-h-screen items-center justify-center bg-white p-8 dark:bg-surface-900">
-          <div className="w-full max-w-2xl space-y-6 rounded-lg border border-surface-200 bg-white p-6 shadow-lg dark:border-surface-700 dark:bg-surface-800">
+        <div className="dark:bg-surface-900 flex min-h-screen items-center justify-center bg-white p-8">
+          <div className="border-surface-200 dark:border-surface-700 dark:bg-surface-800 w-full max-w-2xl space-y-6 rounded-lg border bg-white p-6 shadow-lg">
             <div className="space-y-2">
-              <h1 className="font-bold text-3xl text-surface-900 dark:text-surface-50">
+              <h1 className="text-surface-900 dark:text-surface-50 text-3xl font-bold">
                 Something went wrong :(
               </h1>
               <p className="text-surface-600 dark:text-surface-400">
@@ -119,13 +119,13 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 
             {error && (
               <div className="space-y-2">
-                <h2 className="font-semibold text-lg text-surface-900 dark:text-surface-50">
+                <h2 className="text-surface-900 dark:text-surface-50 text-lg font-semibold">
                   Error details:
                 </h2>
-                <div className="max-h-48 overflow-y-auto overflow-x-hidden rounded-md border border-surface-200 bg-surface-100 p-4 font-mono text-sm dark:border-surface-700 dark:bg-surface-900">
-                  <p className="wrap-break-word text-semantic-error">{error.message}</p>
+                <div className="border-surface-200 bg-surface-100 dark:border-surface-700 dark:bg-surface-900 max-h-48 overflow-x-hidden overflow-y-auto rounded-md border p-4 font-mono text-sm">
+                  <p className="text-semantic-error wrap-break-word">{error.message}</p>
                   {errorInfo?.componentStack && import.meta.env.DEV && (
-                    <pre className="wrap-break-word mt-2 whitespace-pre-wrap text-surface-600 text-xs dark:text-surface-400">
+                    <pre className="text-surface-600 dark:text-surface-400 mt-2 text-xs wrap-break-word whitespace-pre-wrap">
                       {errorInfo.componentStack}
                     </pre>
                   )}
@@ -134,27 +134,27 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             )}
 
             <div className="space-y-4">
-              <div className="space-y-2.5 rounded-lg border border-surface-200 bg-white p-5 shadow-lg dark:border-surface-700 dark:bg-surface-900/30">
-                <h2 className="font-semibold text-surface-900 text-xl dark:text-surface-50">
+              <div className="border-surface-200 dark:border-surface-700 dark:bg-surface-900/30 space-y-2.5 rounded-lg border bg-white p-5 shadow-lg">
+                <h2 className="text-surface-900 dark:text-surface-50 text-xl font-semibold">
                   Report Issue
                 </h2>
-                <p className="text-sm text-surface-600 dark:text-surface-400">
+                <p className="text-surface-600 dark:text-surface-400 text-sm">
                   Help us fix this issue by submitting a bug report on GitHub.
                 </p>
                 <button
                   type="button"
                   onClick={this.handleReportIssue}
-                  className="rounded-md bg-primary-500 px-4 py-2 font-medium text-primary-contrast text-sm outline-hidden transition-colors hover:bg-primary-600 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2 dark:focus-visible:ring-offset-surface-800"
+                  className="bg-primary-500 text-primary-contrast hover:bg-primary-600 focus-visible:ring-primary-ink dark:focus-visible:ring-offset-surface-800 rounded-md px-4 py-2 text-sm font-medium outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-offset-2"
                 >
                   File issue on GitHub
                 </button>
               </div>
 
-              <div className="space-y-2.5 rounded-lg border border-surface-200 bg-white p-5 shadow-lg dark:border-surface-700 dark:bg-surface-900/30">
-                <h2 className="font-semibold text-surface-900 text-xl dark:text-surface-50">
+              <div className="border-surface-200 dark:border-surface-700 dark:bg-surface-900/30 space-y-2.5 rounded-lg border bg-white p-5 shadow-lg">
+                <h2 className="text-surface-900 dark:text-surface-50 text-xl font-semibold">
                   Reset Preferences
                 </h2>
-                <p className="text-sm text-surface-600 dark:text-surface-400">
+                <p className="text-surface-600 dark:text-surface-400 text-sm">
                   Reset all preferences to their defaults and reload. Your accounts and task data
                   will not be affected.
                 </p>
@@ -162,13 +162,13 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
                   <button
                     type="button"
                     onClick={() => this.setState({ confirmResetPrefs: true })}
-                    className="rounded-md bg-surface-200 px-4 py-2 font-medium text-sm text-surface-800 outline-hidden transition-colors hover:bg-surface-300 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2 dark:bg-surface-700 dark:text-surface-200 dark:focus-visible:ring-offset-surface-800 dark:hover:bg-surface-600"
+                    className="bg-surface-200 text-surface-800 hover:bg-surface-300 focus-visible:ring-primary-ink dark:bg-surface-700 dark:text-surface-200 dark:focus-visible:ring-offset-surface-800 dark:hover:bg-surface-600 rounded-md px-4 py-2 text-sm font-medium outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-offset-2"
                   >
                     Reset Preferences
                   </button>
                 ) : (
                   <div className="space-y-3">
-                    <p className="font-semibold text-semantic-error text-sm">
+                    <p className="text-semantic-error text-sm font-semibold">
                       Are you sure? All preferences will be reset to defaults and the app will
                       reload.
                     </p>
@@ -176,14 +176,14 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
                       <button
                         type="button"
                         onClick={this.handleResetPreferences}
-                        className="rounded-md bg-semantic-error px-4 py-2 font-medium text-primary-contrast text-sm outline-hidden transition-colors hover:opacity-90 focus-visible:ring-2 focus-visible:ring-semantic-error focus-visible:ring-offset-2 dark:focus-visible:ring-offset-surface-800"
+                        className="bg-semantic-error text-primary-contrast focus-visible:ring-semantic-error dark:focus-visible:ring-offset-surface-800 rounded-md px-4 py-2 text-sm font-medium outline-hidden transition-colors hover:opacity-90 focus-visible:ring-2 focus-visible:ring-offset-2"
                       >
                         Yes, Reset Preferences
                       </button>
                       <button
                         type="button"
                         onClick={() => this.setState({ confirmResetPrefs: false })}
-                        className="rounded-md border border-surface-200 bg-white px-4 py-2 font-medium text-sm text-surface-700 outline-hidden transition-colors hover:bg-surface-100 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2 dark:border-surface-700 dark:bg-surface-800 dark:text-surface-300 dark:focus-visible:ring-offset-surface-800 dark:hover:bg-surface-700"
+                        className="border-surface-200 text-surface-700 hover:bg-surface-100 focus-visible:ring-primary-ink dark:border-surface-700 dark:bg-surface-800 dark:text-surface-300 dark:focus-visible:ring-offset-surface-800 dark:hover:bg-surface-700 rounded-md border bg-white px-4 py-2 text-sm font-medium outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-offset-2"
                       >
                         Cancel
                       </button>
@@ -192,18 +192,18 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
                 )}
               </div>
 
-              <div className="space-y-2.5 rounded-lg border border-surface-200 bg-white p-5 shadow-lg dark:border-surface-700 dark:bg-surface-900/30">
-                <h2 className="font-semibold text-surface-900 text-xl dark:text-surface-50">
+              <div className="border-surface-200 dark:border-surface-700 dark:bg-surface-900/30 space-y-2.5 rounded-lg border bg-white p-5 shadow-lg">
+                <h2 className="text-surface-900 dark:text-surface-50 text-xl font-semibold">
                   Recovery Options
                 </h2>
-                <p className="text-sm text-surface-600 dark:text-surface-400">
+                <p className="text-surface-600 dark:text-surface-400 text-sm">
                   You can try to continue using the app, or reload to attempt a fresh start.
                 </p>
                 <div className="flex flex-wrap gap-3">
                   <button
                     type="button"
                     onClick={this.handleReset}
-                    className="rounded-md bg-primary-500 px-4 py-2 font-medium text-primary-contrast text-sm outline-hidden transition-colors hover:bg-primary-600 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2 dark:focus-visible:ring-offset-surface-800"
+                    className="bg-primary-500 text-primary-contrast hover:bg-primary-600 focus-visible:ring-primary-ink dark:focus-visible:ring-offset-surface-800 rounded-md px-4 py-2 text-sm font-medium outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-offset-2"
                   >
                     Continue anyway
                   </button>
@@ -211,7 +211,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
                   <button
                     type="button"
                     onClick={this.handleReload}
-                    className="rounded-md bg-primary-500 px-4 py-2 font-medium text-primary-contrast text-sm outline-hidden transition-colors hover:bg-primary-600 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2 dark:focus-visible:ring-offset-surface-800"
+                    className="bg-primary-500 text-primary-contrast hover:bg-primary-600 focus-visible:ring-primary-ink dark:focus-visible:ring-offset-surface-800 rounded-md px-4 py-2 text-sm font-medium outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-offset-2"
                   >
                     Reload app
                   </button>

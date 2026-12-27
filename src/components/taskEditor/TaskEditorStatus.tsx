@@ -22,7 +22,7 @@ export const TaskEditorStatus = ({
     <div>
       <div
         id="status-label"
-        className="mb-2 flex items-center gap-2 font-medium text-sm text-surface-600 dark:text-surface-400"
+        className="text-surface-600 dark:text-surface-400 mb-2 flex items-center gap-2 text-sm font-medium"
       >
         <Activity className="h-4 w-4" />
         Status
@@ -82,7 +82,7 @@ export const TaskEditorStatus = ({
               key={s.value}
               onClick={() => onStatusChange(s.value)}
               disabled={readOnly}
-              className={`flex items-center gap-2 rounded-lg border px-3 py-2 font-medium text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset ${readOnly ? 'disabled:cursor-not-allowed' : ''} ${isActive ? activeClass : inactiveClass}`}
+              className={`focus-visible:ring-primary-ink flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset ${readOnly ? 'disabled:cursor-not-allowed' : ''} ${isActive ? activeClass : inactiveClass}`}
             >
               <Icon className="h-4 w-4 shrink-0" />
               <span>{s.label}</span>

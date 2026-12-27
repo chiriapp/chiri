@@ -236,14 +236,14 @@ export const ImportPreviewTaskRow = ({
             title={task.title || 'Untitled task'}
             status={status}
             isUnstarted={isUnstarted}
-            className="min-w-0 flex-1 font-medium text-sm leading-5"
+            className="min-w-0 flex-1 text-sm leading-5 font-medium"
           />
           {task.importStatus === 'importing' ? (
-            <LoadingSpinner className="mt-0.5 h-4 w-4 shrink-0 text-primary-ink" />
+            <LoadingSpinner className="text-primary-ink mt-0.5 h-4 w-4 shrink-0" />
           ) : task.importStatus === 'success' ? (
-            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-semantic-success" />
+            <CheckCircle2 className="text-semantic-success mt-0.5 h-4 w-4 shrink-0" />
           ) : task.importStatus === 'error' ? (
-            <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-semantic-error" />
+            <TriangleAlert className="text-semantic-error mt-0.5 h-4 w-4 shrink-0" />
           ) : null}
         </div>
 
@@ -277,7 +277,7 @@ export const ImportPreviewTaskRow = ({
         />
 
         {task.importStatus === 'error' && task.importError && (
-          <p className="mt-1 truncate text-semantic-error text-xs" title={task.importError}>
+          <p className="text-semantic-error mt-1 truncate text-xs" title={task.importError}>
             {task.importError}
           </p>
         )}

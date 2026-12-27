@@ -28,7 +28,7 @@ export const ColoredItemLabel = ({
   const ItemIcon = getIconByName(icon ?? defaultIcon);
 
   return (
-    <span className="inline-flex min-w-0 max-w-full items-center gap-1.5 align-middle">
+    <span className="inline-flex max-w-full min-w-0 items-center gap-1.5 align-middle">
       {emoji ? (
         <span
           className="shrink-0 text-xs leading-none"

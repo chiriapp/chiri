@@ -1,4 +1,10 @@
-import { EmojiPicker } from 'frimousse';
+import {
+  EmojiPicker,
+  type EmojiPickerListCategoryHeaderProps,
+  type EmojiPickerListComponents,
+  type EmojiPickerListEmojiProps,
+  type EmojiPickerListRowProps,
+} from 'frimousse';
 import Flag from 'lucide-react/icons/flag';
 import Gamepad2 from 'lucide-react/icons/gamepad-2';
 import Lightbulb from 'lucide-react/icons/lightbulb';
@@ -38,6 +44,38 @@ const EMOJI_CATEGORIES = [
 ] as const;
 
 const normalizeEmojiCategoryLabel = (label: string) => label.toLowerCase();
+
+const CategoryHeader = ({ category, ...props }: EmojiPickerListCategoryHeaderProps) => (
+  <div
+    data-emoji-category={category.label}
+    className="text-surface-600 dark:bg-surface-800 dark:text-surface-400 sticky top-0 bg-white px-3 pt-3 pb-1.5 text-xs font-medium"
+    {...props}
+  >
+    {category.label}
+  </div>
+);
+
+const EmojiRow = ({ children, ...props }: EmojiPickerListRowProps) => (
+  <div className="scroll-my-1.5 px-2" {...props}>
+    {children}
+  </div>
+);
+
+const EmojiButton = ({ emoji, ...props }: EmojiPickerListEmojiProps) => (
+  <button
+    type="button"
+    className="hover:bg-surface-100 focus-visible:ring-primary-ink dark:hover:bg-surface-700 flex h-8 max-w-1/9 flex-1 items-center justify-center rounded-lg text-lg outline-hidden focus-visible:ring-2 focus-visible:ring-inset"
+    {...props}
+  >
+    {emoji.emoji}
+  </button>
+);
+
+const EMOJI_LIST_COMPONENTS = {
+  CategoryHeader,
+  Row: EmojiRow,
+  Emoji: EmojiButton,
+} satisfies Partial<EmojiPickerListComponents>;
 
 export const IconEmojiPicker = ({
   iconValue,
@@ -224,13 +262,13 @@ export const IconEmojiPicker = ({
       dropdownClassName="z-80 w-88"
       dataAttribute="data-icon-emoji-picker-dropdown"
     >
-      <div className="flex border-surface-200 border-b dark:border-surface-700">
+      <div className="border-surface-200 dark:border-surface-700 flex border-b">
         <button
           type="button"
           onClick={() => setActiveTab('icon')}
-          className={`flex-1 px-4 py-2 font-medium text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset ${
+          className={`focus-visible:ring-primary-ink flex-1 px-4 py-2 text-sm font-medium outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset ${
             activeTab === 'icon'
-              ? 'border-primary-ink border-b-2 text-primary-ink'
+              ? 'border-primary-ink text-primary-ink border-b-2'
               : 'text-surface-600 hover:text-surface-800 dark:text-surface-400 dark:hover:text-surface-200'
           }`}
         >
@@ -239,9 +277,9 @@ export const IconEmojiPicker = ({
         <button
           type="button"
           onClick={() => setActiveTab('emoji')}
-          className={`flex-1 px-4 py-2 font-medium text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset ${
+          className={`focus-visible:ring-primary-ink flex-1 px-4 py-2 text-sm font-medium outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset ${
             activeTab === 'emoji'
-              ? 'border-primary-ink border-b-2 text-primary-ink'
+              ? 'border-primary-ink text-primary-ink border-b-2'
               : 'text-surface-600 hover:text-surface-800 dark:text-surface-400 dark:hover:text-surface-200'
           }`}
         >
@@ -259,24 +297,24 @@ export const IconEmojiPicker = ({
         >
           <div className="px-2 pt-2">
             <div className="relative z-10">
-              <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-surface-400" />
+              <Search className="text-surface-400 pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Search..."
                 value={iconSearch}
                 onChange={(e) => setIconSearch(e.target.value)}
-                className="w-full appearance-none rounded-md border border-transparent bg-surface-100 py-2 pr-2.5 pl-8 text-sm text-surface-800 transition-colors placeholder:text-surface-400 focus:border-primary-ink focus:bg-white focus:outline-hidden dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800"
+                className="bg-surface-100 text-surface-800 placeholder:text-surface-400 focus:border-primary-ink dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 w-full appearance-none rounded-md border border-transparent py-2 pr-2.5 pl-8 text-sm transition-colors focus:bg-white focus:outline-hidden"
               />
             </div>
           </div>
           <div className="h-71.5 overflow-y-auto">
             {filteredIcons.length === 0 ? (
-              <div className="flex h-full items-center justify-center text-sm text-surface-400 dark:text-surface-500">
+              <div className="text-surface-400 dark:text-surface-500 flex h-full items-center justify-center text-sm">
                 No icons found
               </div>
             ) : (
               <>
-                <div className="px-3 pt-3 pb-1.5 font-medium text-surface-600 text-xs dark:text-surface-400">
+                <div className="text-surface-600 dark:text-surface-400 px-3 pt-3 pb-1.5 text-xs font-medium">
                   All
                 </div>
                 <div className="grid grid-cols-9 px-2 pb-1.5">
@@ -289,7 +327,7 @@ export const IconEmojiPicker = ({
                         onEmojiChange(''); // clear emoji when selecting icon
                         setIsOpen(false);
                       }}
-                      className="flex h-8 w-full cursor-pointer items-center justify-center rounded-lg text-surface-600 outline-hidden transition-colors hover:bg-surface-100 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:text-surface-400 dark:hover:bg-surface-700"
+                      className="text-surface-600 hover:bg-surface-100 focus-visible:ring-primary-ink dark:text-surface-400 dark:hover:bg-surface-700 flex h-8 w-full cursor-pointer items-center justify-center rounded-lg outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset"
                     >
                       <Icon className="h-4 w-4" />
                     </button>
@@ -318,7 +356,7 @@ export const IconEmojiPicker = ({
           >
             <div className="px-2 pt-2">
               <div className="relative z-10">
-                <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-surface-400" />
+                <Search className="text-surface-400 pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2" />
                 <EmojiPicker.Search
                   placeholder="Search..."
                   value={emojiSearch}
@@ -330,14 +368,14 @@ export const IconEmojiPicker = ({
                       setActiveEmojiCategory(EMOJI_CATEGORIES[0].label);
                     }
                   }}
-                  className="w-full appearance-none rounded-md border border-transparent bg-surface-100 py-2 pr-2.5 pl-8 text-sm text-surface-800 transition-colors placeholder:text-surface-400 focus:border-primary-ink focus:bg-white focus:outline-hidden dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800"
+                  className="bg-surface-100 text-surface-800 placeholder:text-surface-400 focus:border-primary-ink dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 w-full appearance-none rounded-md border border-transparent py-2 pr-2.5 pl-8 text-sm transition-colors focus:bg-white focus:outline-hidden"
                 />
               </div>
             </div>
 
             <nav
               aria-label="Emoji categories"
-              className="mt-2 grid grid-cols-9 gap-0.5 border-surface-200 border-b px-2 pb-1 dark:border-surface-700"
+              className="border-surface-200 dark:border-surface-700 mt-2 grid grid-cols-9 gap-0.5 border-b px-2 pb-1"
             >
               {EMOJI_CATEGORIES.map(({ label, icon: Icon }) => (
                 <button
@@ -351,7 +389,7 @@ export const IconEmojiPicker = ({
                       normalizeEmojiCategoryLabel(label)
                   }
                   onClick={() => handleEmojiCategoryClick(label)}
-                  className={`flex h-7 w-full items-center justify-center rounded-md outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset ${
+                  className={`focus-visible:ring-primary-ink flex h-7 w-full items-center justify-center rounded-md outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset ${
                     !isEmojiSearching &&
                     normalizeEmojiCategoryLabel(activeEmojiCategory) ===
                       normalizeEmojiCategoryLabel(label)
@@ -369,54 +407,27 @@ export const IconEmojiPicker = ({
               onScroll={handleEmojiViewportScroll}
               className="h-63 outline-hidden"
             >
-              <EmojiPicker.Loading className="absolute inset-0 flex items-center justify-center text-sm text-surface-400 dark:text-surface-500">
+              <EmojiPicker.Loading className="text-surface-400 dark:text-surface-500 absolute inset-0 flex items-center justify-center text-sm">
                 Loading…
               </EmojiPicker.Loading>
-              <EmojiPicker.Empty className="absolute inset-0 flex items-center justify-center text-sm text-surface-400 dark:text-surface-500">
+              <EmojiPicker.Empty className="text-surface-400 dark:text-surface-500 absolute inset-0 flex items-center justify-center text-sm">
                 No emoji found
               </EmojiPicker.Empty>
-              <EmojiPicker.List
-                className="select-none pb-1.5"
-                components={{
-                  CategoryHeader: ({ category, ...props }) => (
-                    <div
-                      data-emoji-category={category.label}
-                      className="sticky top-0 bg-white px-3 pt-3 pb-1.5 font-medium text-surface-600 text-xs dark:bg-surface-800 dark:text-surface-400"
-                      {...props}
-                    >
-                      {category.label}
-                    </div>
-                  ),
-                  Row: ({ children, ...props }) => (
-                    <div className="scroll-my-1.5 px-2" {...props}>
-                      {children}
-                    </div>
-                  ),
-                  Emoji: ({ emoji, ...props }) => (
-                    <button
-                      type="button"
-                      className="flex h-8 max-w-1/9 flex-1 items-center justify-center rounded-lg text-lg outline-hidden hover:bg-surface-100 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:hover:bg-surface-700"
-                      {...props}
-                    >
-                      {emoji.emoji}
-                    </button>
-                  ),
-                }}
-              />
+              <EmojiPicker.List className="pb-1.5 select-none" components={EMOJI_LIST_COMPONENTS} />
             </EmojiPicker.Viewport>
 
-            <div className="flex min-h-8.5 items-center gap-2 border-surface-200 border-t px-3 py-2 dark:border-surface-700">
+            <div className="border-surface-200 dark:border-surface-700 flex min-h-8.5 items-center gap-2 border-t px-3 py-2">
               <EmojiPicker.ActiveEmoji>
                 {({ emoji }) =>
                   emoji ? (
                     <>
                       <span className="text-base leading-none">{emoji.emoji}</span>
-                      <span className="truncate text-surface-600 text-xs dark:text-surface-400">
+                      <span className="text-surface-600 dark:text-surface-400 truncate text-xs">
                         {emoji.label}
                       </span>
                     </>
                   ) : (
-                    <span className="text-surface-400 text-xs dark:text-surface-500">
+                    <span className="text-surface-400 dark:text-surface-500 text-xs">
                       Hover to preview…
                     </span>
                   )
@@ -443,9 +454,9 @@ export const IconEmojiPicker = ({
           setIsOpen(!isOpen);
         }}
         aria-expanded={isOpen}
-        className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border text-surface-600 outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-primary-ink dark:text-surface-300 ${
+        className={`text-surface-600 focus-visible:ring-primary-ink dark:text-surface-300 flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border outline-hidden transition-colors focus-visible:ring-2 ${
           isOpen
-            ? 'border-primary-ink bg-primary-500/10 ring-2 ring-primary-ink/30 dark:bg-primary-500/15'
+            ? 'border-primary-ink bg-primary-500/10 ring-primary-ink/30 dark:bg-primary-500/15 ring-2'
             : 'border-surface-200 bg-surface-50 hover:border-surface-300 dark:border-surface-600 dark:bg-surface-700 dark:hover:border-surface-500'
         }`}
         style={color ? { color } : undefined}

@@ -88,14 +88,14 @@ export const TaskDefaultsSettingsStatusSection = () => {
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between">
-        <h4 className="font-semibold text-sm text-surface-700 dark:text-surface-300">
+        <h4 className="text-surface-700 dark:text-surface-300 text-sm font-semibold">
           Status &amp; progress
         </h4>
         {hasChanged && (
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1 text-surface-500 text-xs outline-hidden transition-colors hover:text-surface-700 dark:text-surface-400 dark:hover:text-surface-200"
+            className="text-surface-500 hover:text-surface-700 dark:text-surface-400 dark:hover:text-surface-200 inline-flex items-center gap-1 text-xs outline-hidden transition-colors"
           >
             <RotateCcw className="h-3 w-3" />
             Reset
@@ -103,16 +103,16 @@ export const TaskDefaultsSettingsStatusSection = () => {
         )}
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+      <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
         <div className="p-4">
-          <p className="mb-2 font-medium text-surface-500 text-xs dark:text-surface-400">Status</p>
+          <p className="text-surface-500 dark:text-surface-400 mb-2 text-xs font-medium">Status</p>
           <div className="grid grid-cols-2 gap-2">
             {STATUS_OPTIONS.map(({ value, label, Icon, hoverBorderColor, activeClass }) => (
               <button
                 key={value}
                 type="button"
                 onClick={() => handleStatusChange(value as Status)}
-                className={`flex items-center gap-2 rounded-lg border px-3 py-2 font-medium text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset ${
+                className={`focus-visible:ring-primary-ink flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset ${
                   defaultStatus === value
                     ? value === 'completed' && useAccentColorForCheckboxes
                       ? 'border-primary-ink bg-primary-500/15 text-surface-900 dark:text-surface-100'
@@ -127,12 +127,12 @@ export const TaskDefaultsSettingsStatusSection = () => {
           </div>
         </div>
 
-        <div className="border-surface-300 border-t dark:border-surface-700" />
+        <div className="border-surface-300 dark:border-surface-700 border-t" />
 
         <div className="p-4">
           <div className="mb-1 flex items-center justify-between">
-            <p className="font-medium text-surface-500 text-xs dark:text-surface-400">Progress</p>
-            <span className="font-medium text-surface-600 text-xs dark:text-surface-400">
+            <p className="text-surface-500 dark:text-surface-400 text-xs font-medium">Progress</p>
+            <span className="text-surface-600 dark:text-surface-400 text-xs font-medium">
               {defaultPercentComplete}%
             </span>
           </div>

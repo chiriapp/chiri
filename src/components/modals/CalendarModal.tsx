@@ -243,7 +243,7 @@ export const CalendarModal = ({ calendar, accountId, onClose }: CalendarModalPro
         <div>
           <label
             htmlFor="calendar-name"
-            className="mb-1 block font-medium text-sm text-surface-700 dark:text-surface-300"
+            className="text-surface-700 dark:text-surface-300 mb-1 block text-sm font-medium"
           >
             Calendar Name
           </label>
@@ -263,18 +263,18 @@ export const CalendarModal = ({ calendar, accountId, onClose }: CalendarModalPro
               onChange={setDisplayName}
               placeholder="My Calendar"
               required
-              className="flex-1 rounded-lg border border-transparent bg-surface-100 px-3 py-2 text-sm text-surface-800 transition-colors focus:border-primary-ink focus:bg-white focus:outline-hidden dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800"
+              className="bg-surface-100 text-surface-800 focus:border-primary-ink dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 flex-1 rounded-lg border border-transparent px-3 py-2 text-sm transition-colors focus:bg-white focus:outline-hidden"
             />
           </div>
         </div>
 
         <div>
-          <p className="mb-2 block font-medium text-sm text-surface-700 dark:text-surface-300">
+          <p className="text-surface-700 dark:text-surface-300 mb-2 block text-sm font-medium">
             Color
           </p>
           {hasCustomDefaultColor && (
-            <div className="mb-3 flex items-start gap-2 rounded-lg border border-semantic-info/30 bg-semantic-info/10 px-3 py-2 text-sm text-surface-700 dark:text-surface-300">
-              <Info className="mt-0.5 size-4 shrink-0 text-semantic-info" />
+            <div className="border-semantic-info/30 bg-semantic-info/10 text-surface-700 dark:text-surface-300 mb-3 flex items-start gap-2 rounded-lg border px-3 py-2 text-sm">
+              <Info className="text-semantic-info mt-0.5 size-4 shrink-0" />
               <div className="min-w-0 flex-1">
                 <p>
                   {isUsingDefaultColor
@@ -286,7 +286,7 @@ export const CalendarModal = ({ calendar, accountId, onClose }: CalendarModalPro
                       <button
                         type="button"
                         onClick={() => setColor(resolvedDefaultCalendarColor)}
-                        className="font-medium text-semantic-info outline-hidden hover:underline focus-visible:underline"
+                        className="text-semantic-info font-medium outline-hidden hover:underline focus-visible:underline"
                       >
                         Use default
                       </button>
@@ -311,14 +311,14 @@ export const CalendarModal = ({ calendar, accountId, onClose }: CalendarModalPro
         </div>
 
         {warning && (
-          <div className="rounded-lg border border-semantic-warning/30 bg-semantic-warning/10 p-3 text-sm text-surface-700 dark:text-surface-300">
+          <div className="border-semantic-warning/30 bg-semantic-warning/10 text-surface-700 dark:text-surface-300 rounded-lg border p-3 text-sm">
             {warning}
           </div>
         )}
 
         {isVikunja && calendar && (
-          <div className="flex gap-2 rounded-lg border border-semantic-info/30 bg-semantic-info/10 px-3 py-2 text-surface-700 text-xs dark:text-surface-300">
-            <AlertTriangle className="mt-px size-3.5 shrink-0 text-semantic-info" />
+          <div className="border-semantic-info/30 bg-semantic-info/10 text-surface-700 dark:text-surface-300 flex gap-2 rounded-lg border px-3 py-2 text-xs">
+            <AlertTriangle className="text-semantic-info mt-px size-3.5 shrink-0" />
             <span>
               Vikunja doesn't support editing projects via CalDAV.{' '}
               {editProjectUrl && (
@@ -337,8 +337,8 @@ export const CalendarModal = ({ calendar, accountId, onClose }: CalendarModalPro
         )}
 
         {isVikunja && !calendar && (
-          <div className="flex gap-2 rounded-lg border border-semantic-info/30 bg-semantic-info/10 px-3 py-2 text-surface-700 text-xs dark:text-surface-300">
-            <AlertTriangle className="mt-px size-3.5 shrink-0 text-semantic-info" />
+          <div className="border-semantic-info/30 bg-semantic-info/10 text-surface-700 dark:text-surface-300 flex gap-2 rounded-lg border px-3 py-2 text-xs">
+            <AlertTriangle className="text-semantic-info mt-px size-3.5 shrink-0" />
             <span>
               Vikunja doesn't support creating projects via CalDAV.{' '}
               {createProjectUrl && (
@@ -357,7 +357,7 @@ export const CalendarModal = ({ calendar, accountId, onClose }: CalendarModalPro
         )}
 
         {error && !isVikunja && (
-          <div className="rounded-lg border border-semantic-error/30 bg-semantic-error/10 p-3 text-semantic-error text-sm">
+          <div className="border-semantic-error/30 bg-semantic-error/10 text-semantic-error rounded-lg border p-3 text-sm">
             {error}
           </div>
         )}

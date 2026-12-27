@@ -25,23 +25,23 @@ export const AboutSettingsLinkRow = ({
     type="button"
     onClick={onClick}
     disabled={loading}
-    className="group flex w-full items-center gap-3 px-4 py-3 text-left outline-hidden transition-colors hover:bg-surface-100 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60 dark:hover:bg-surface-700/60"
+    className="group hover:bg-surface-100 focus-visible:ring-primary-ink dark:hover:bg-surface-700/60 flex w-full items-center gap-3 px-4 py-3 text-left outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60"
   >
-    <span className="shrink-0 text-surface-500 dark:text-surface-500">{icon}</span>
+    <span className="text-surface-500 dark:text-surface-500 shrink-0">{icon}</span>
 
     <div className="min-w-0 flex-1">
-      <p className="text-sm text-surface-800 dark:text-surface-200">{label}</p>
+      <p className="text-surface-800 dark:text-surface-200 text-sm">{label}</p>
       {description && (
-        <p className="mt-0.5 text-surface-500 text-xs dark:text-surface-400">{description}</p>
+        <p className="text-surface-500 dark:text-surface-400 mt-0.5 text-xs">{description}</p>
       )}
     </div>
 
     {loading ? (
-      <LoadingSpinner className="h-3.5 w-3.5 text-surface-500 dark:text-surface-500" />
+      <LoadingSpinner className="text-surface-500 dark:text-surface-500 h-3.5 w-3.5" />
     ) : variant === 'internal' ? (
-      <ChevronRight className="h-5 w-5 shrink-0 text-surface-500 transition-colors group-hover:text-surface-600 dark:text-surface-500 dark:group-hover:text-surface-300" />
+      <ChevronRight className="text-surface-500 group-hover:text-surface-600 dark:text-surface-500 dark:group-hover:text-surface-300 h-5 w-5 shrink-0 transition-colors" />
     ) : (
-      <ExternalLink className="h-4 w-4 shrink-0 text-surface-500 dark:text-surface-500" />
+      <ExternalLink className="text-surface-500 dark:text-surface-500 h-4 w-4 shrink-0" />
     )}
   </button>
 );

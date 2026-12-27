@@ -19,7 +19,7 @@ export const UNSUPPORTED_CALDAV_WARNINGS: Record<UnsupportedCalDAVProvider, CalD
         <p className="text-surface-700 dark:text-surface-300">
           Chiri syncs tasks through VTODO, so Google Calendar CalDAV accounts cannot sync tasks.
         </p>
-        <p className="font-extrabold text-surface-800 dark:text-surface-200">
+        <p className="text-surface-800 dark:text-surface-200 font-extrabold">
           This account is unsupported. It's recommended to use a CalDAV server with VTODO support
           instead.
         </p>
@@ -40,7 +40,7 @@ export const UNSUPPORTED_CALDAV_WARNINGS: Record<UnsupportedCalDAVProvider, CalD
           You can continue to synchronize tasks with iCloud, but upgraded Apple Reminders data will
           not appear in iOS 13+, macOS 10.15+, or iCloud.com.
         </p>
-        <p className="font-extrabold text-surface-800 dark:text-surface-200">
+        <p className="text-surface-800 dark:text-surface-200 font-extrabold">
           iCloud accounts are unsupported. It's recommended to use a different CalDAV server if
           possible.
         </p>
@@ -61,7 +61,7 @@ export const CALDAV_SERVER_WARNINGS: Partial<Record<ServerType, CalDAVWarning>> 
           This app may not work reliably with Vikunja, and you may encounter sync problems, missing
           features, or other bugs.
         </p>
-        <p className="font-extrabold text-surface-800 dark:text-surface-200">
+        <p className="text-surface-800 dark:text-surface-200 font-extrabold">
           Only limited support will be offered. It's recommended to use a different CalDAV server if
           possible.
         </p>

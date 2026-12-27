@@ -201,14 +201,14 @@ export const BatchTaskDatesModal = ({
 
     return (
       <div className="space-y-2">
-        <div className="flex items-center gap-2 font-medium text-sm text-surface-600 dark:text-surface-400">
+        <div className="text-surface-600 dark:text-surface-400 flex items-center gap-2 text-sm font-medium">
           <Icon className="h-4 w-4" />
           {getFieldLabel(field)}
         </div>
         <button
           type="button"
           onClick={() => setEditingField(field)}
-          className="flex w-full items-center gap-2 rounded-lg border border-transparent bg-surface-100 px-3 py-2 text-left text-sm transition-colors hover:border-surface-300 focus:border-primary-ink focus:bg-white focus:outline-hidden dark:bg-surface-700 dark:focus:bg-surface-700 dark:hover:border-surface-500"
+          className="bg-surface-100 hover:border-surface-300 focus:border-primary-ink dark:bg-surface-700 dark:focus:bg-surface-700 dark:hover:border-surface-500 flex w-full items-center gap-2 rounded-lg border border-transparent px-3 py-2 text-left text-sm transition-colors focus:bg-white focus:outline-hidden"
         >
           {date ? (
             <span className="text-surface-700 dark:text-surface-300">
@@ -222,9 +222,9 @@ export const BatchTaskDatesModal = ({
             </span>
           )}
         </button>
-        <p className="text-surface-500 text-xs dark:text-surface-400">{summary}</p>
+        <p className="text-surface-500 dark:text-surface-400 text-xs">{summary}</p>
         {date && !allDay && (
-          <label className="flex items-center gap-2 text-sm text-surface-700 dark:text-surface-300">
+          <label className="text-surface-700 dark:text-surface-300 flex items-center gap-2 text-sm">
             <input
               type="checkbox"
               checked={preserveTime}
@@ -233,7 +233,7 @@ export const BatchTaskDatesModal = ({
                 if (isDue) setHasSetDueDate(true);
                 else setHasSetStartDate(true);
               }}
-              className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2"
+              className="border-surface-300 focus-visible:ring-primary-ink shrink-0 rounded-sm outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2"
             />
             Preserve each task&apos;s existing time
           </label>

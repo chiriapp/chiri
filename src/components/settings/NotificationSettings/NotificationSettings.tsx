@@ -149,7 +149,7 @@ export const NotificationSettings = () => {
 
   return (
     <div className="space-y-4">
-      <h3 className="font-semibold text-base text-surface-800 dark:text-surface-200">
+      <h3 className="text-surface-800 dark:text-surface-200 text-base font-semibold">
         Notifications
       </h3>
 
@@ -162,14 +162,14 @@ export const NotificationSettings = () => {
         />
       )}
 
-      <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+      <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
         <div className="p-4">
           <label
             className={`flex items-center justify-between ${macPermissionPending ? 'cursor-not-allowed opacity-50' : ''}`}
           >
             <div>
-              <p className="text-sm text-surface-700 dark:text-surface-300">Enable notifications</p>
-              <p className="text-surface-500 text-xs dark:text-surface-400">
+              <p className="text-surface-700 dark:text-surface-300 text-sm">Enable notifications</p>
+              <p className="text-surface-500 dark:text-surface-400 text-xs">
                 Get notified for task reminders and overdue tasks
               </p>
             </div>
@@ -178,12 +178,12 @@ export const NotificationSettings = () => {
               checked={notifications}
               onChange={(e) => setNotifications(e.target.checked)}
               disabled={macPermissionPending}
-              className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2 disabled:cursor-not-allowed"
+              className="border-surface-300 focus-visible:ring-primary-ink shrink-0 rounded-sm outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed"
             />
           </label>
           {macPermissionPending && (
-            <div className="mt-3 flex gap-2 rounded-lg border border-semantic-warning/30 bg-semantic-warning/10 px-3 py-2 text-surface-700 text-xs dark:text-surface-300">
-              <TriangleAlert className="mt-px size-3.5 shrink-0 text-semantic-warning" />
+            <div className="border-semantic-warning/30 bg-semantic-warning/10 text-surface-700 dark:text-surface-300 mt-3 flex gap-2 rounded-lg border px-3 py-2 text-xs">
+              <TriangleAlert className="text-semantic-warning mt-px size-3.5 shrink-0" />
               <span>
                 macOS notification permissions are required. Use the controls above to grant them.
               </span>
@@ -193,13 +193,13 @@ export const NotificationSettings = () => {
 
         {notifications && (
           <div className="px-4 pb-4">
-            <div className="space-y-3 border-surface-300 border-l-2 pl-4 dark:border-surface-600">
+            <div className="border-surface-300 dark:border-surface-600 space-y-3 border-l-2 pl-4">
               <label
                 className={`flex items-center justify-between ${macPermissionPending ? 'cursor-not-allowed opacity-50' : ''}`}
               >
                 <div>
-                  <p className="text-sm text-surface-700 dark:text-surface-300">Reminders</p>
-                  <p className="text-surface-500 text-xs dark:text-surface-400">
+                  <p className="text-surface-700 dark:text-surface-300 text-sm">Reminders</p>
+                  <p className="text-surface-500 dark:text-surface-400 text-xs">
                     Notify when a task reminder is due
                   </p>
                 </div>
@@ -208,7 +208,7 @@ export const NotificationSettings = () => {
                   checked={notifyReminders}
                   onChange={(e) => setNotifyReminders(e.target.checked)}
                   disabled={macPermissionPending}
-                  className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2 disabled:cursor-not-allowed"
+                  className="border-surface-300 focus-visible:ring-primary-ink shrink-0 rounded-sm outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed"
                 />
               </label>
 
@@ -216,8 +216,8 @@ export const NotificationSettings = () => {
                 className={`flex items-center justify-between ${macPermissionPending ? 'cursor-not-allowed opacity-50' : ''}`}
               >
                 <div>
-                  <p className="text-sm text-surface-700 dark:text-surface-300">Overdue tasks</p>
-                  <p className="text-surface-500 text-xs dark:text-surface-400">
+                  <p className="text-surface-700 dark:text-surface-300 text-sm">Overdue tasks</p>
+                  <p className="text-surface-500 dark:text-surface-400 text-xs">
                     Notify when a task's due date has passed
                   </p>
                 </div>
@@ -226,7 +226,7 @@ export const NotificationSettings = () => {
                   checked={notifyOverdue}
                   onChange={(e) => setNotifyOverdue(e.target.checked)}
                   disabled={macPermissionPending}
-                  className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2 disabled:cursor-not-allowed"
+                  className="border-surface-300 focus-visible:ring-primary-ink shrink-0 rounded-sm outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed"
                 />
               </label>
             </div>
@@ -234,11 +234,11 @@ export const NotificationSettings = () => {
         )}
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+      <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
         <label className="flex cursor-pointer items-center justify-between p-4">
           <div>
-            <p className="text-sm text-surface-700 dark:text-surface-300">App icon badge count</p>
-            <p className="text-surface-500 text-xs dark:text-surface-400">
+            <p className="text-surface-700 dark:text-surface-300 text-sm">App icon badge count</p>
+            <p className="text-surface-500 dark:text-surface-400 text-xs">
               Show the number of overdue tasks on the app icon
             </p>
           </div>
@@ -246,16 +246,16 @@ export const NotificationSettings = () => {
             type="checkbox"
             checked={showAppIconBadge}
             onChange={(e) => setShowAppIconBadge(e.target.checked)}
-            className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2 disabled:cursor-not-allowed"
+            className="border-surface-300 focus-visible:ring-primary-ink shrink-0 rounded-sm outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed"
           />
         </label>
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+      <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
         <label className="flex items-center justify-between p-4">
           <div>
-            <p className="text-sm text-surface-700 dark:text-surface-300">Quiet hours</p>
-            <p className="text-surface-500 text-xs dark:text-surface-400">
+            <p className="text-surface-700 dark:text-surface-300 text-sm">Quiet hours</p>
+            <p className="text-surface-500 dark:text-surface-400 text-xs">
               Suppress all notifications during a set time window
             </p>
           </div>
@@ -263,30 +263,30 @@ export const NotificationSettings = () => {
             type="checkbox"
             checked={quietHoursEnabled}
             onChange={(e) => setQuietHoursEnabled(e.target.checked)}
-            className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2"
+            className="border-surface-300 focus-visible:ring-primary-ink shrink-0 rounded-sm outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2"
           />
         </label>
 
         {quietHoursEnabled && (
           <div className="px-4 pb-4">
-            <div className="space-y-3 border-surface-300 border-l-2 pl-4 dark:border-surface-600">
+            <div className="border-surface-300 dark:border-surface-600 space-y-3 border-l-2 pl-4">
               <div className="flex items-center justify-between">
-                <p className="text-sm text-surface-600 dark:text-surface-400">From</p>
+                <p className="text-surface-600 dark:text-surface-400 text-sm">From</p>
                 <button
                   type="button"
                   onClick={() => setQuietHoursStartModalOpen(true)}
-                  className="shrink-0 rounded-lg border border-transparent bg-surface-100 px-3 py-1 text-sm text-surface-800 outline-hidden transition-colors hover:bg-surface-200 focus:border-primary-ink focus:bg-white dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 dark:hover:bg-surface-600"
+                  className="bg-surface-100 text-surface-800 hover:bg-surface-200 focus:border-primary-ink dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 dark:hover:bg-surface-600 shrink-0 rounded-lg border border-transparent px-3 py-1 text-sm outline-hidden transition-colors focus:bg-white"
                 >
                   {formatHour(quietHoursStart, use24h)}
                 </button>
               </div>
 
               <div className="flex items-center justify-between">
-                <p className="text-sm text-surface-600 dark:text-surface-400">Until</p>
+                <p className="text-surface-600 dark:text-surface-400 text-sm">Until</p>
                 <button
                   type="button"
                   onClick={() => setQuietHoursEndModalOpen(true)}
-                  className="shrink-0 rounded-lg border border-transparent bg-surface-100 px-3 py-1 text-sm text-surface-800 outline-hidden transition-colors hover:bg-surface-200 focus:border-primary-ink focus:bg-white dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 dark:hover:bg-surface-600"
+                  className="bg-surface-100 text-surface-800 hover:bg-surface-200 focus:border-primary-ink dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 dark:hover:bg-surface-600 shrink-0 rounded-lg border border-transparent px-3 py-1 text-sm outline-hidden transition-colors focus:bg-white"
                 >
                   {formatHour(quietHoursEnd, use24h)}
                 </button>
@@ -296,11 +296,11 @@ export const NotificationSettings = () => {
         )}
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+      <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
         <label className="flex items-center justify-between p-4">
           <div>
-            <p className="text-sm text-surface-700 dark:text-surface-300">All-day reminders</p>
-            <p className="text-surface-500 text-xs dark:text-surface-400">
+            <p className="text-surface-700 dark:text-surface-300 text-sm">All-day reminders</p>
+            <p className="text-surface-500 dark:text-surface-400 text-xs">
               Add default reminders to all-day tasks
             </p>
           </div>
@@ -308,19 +308,19 @@ export const NotificationSettings = () => {
             type="checkbox"
             checked={allDayReminderNotificationsEnabled}
             onChange={(e) => setAllDayReminderNotificationsEnabled(e.target.checked)}
-            className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2"
+            className="border-surface-300 focus-visible:ring-primary-ink shrink-0 rounded-sm outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2"
           />
         </label>
 
         {allDayReminderNotificationsEnabled && (
           <div className="px-4 pb-4">
-            <div className="border-surface-300 border-l-2 pl-4 dark:border-surface-600">
+            <div className="border-surface-300 dark:border-surface-600 border-l-2 pl-4">
               <div className="flex items-center justify-between">
-                <p className="text-sm text-surface-600 dark:text-surface-400">Notification time</p>
+                <p className="text-surface-600 dark:text-surface-400 text-sm">Notification time</p>
                 <button
                   type="button"
                   onClick={() => setAllDayReminderTimeModalOpen(true)}
-                  className="shrink-0 rounded-lg border border-transparent bg-surface-100 px-3 py-1 text-sm text-surface-800 outline-hidden transition-colors hover:bg-surface-200 focus:border-primary-ink focus:bg-white dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 dark:hover:bg-surface-600"
+                  className="bg-surface-100 text-surface-800 hover:bg-surface-200 focus:border-primary-ink dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 dark:hover:bg-surface-600 shrink-0 rounded-lg border border-transparent px-3 py-1 text-sm outline-hidden transition-colors focus:bg-white"
                 >
                   {formatHour(defaultAllDayReminderHour, use24h)}
                 </button>
@@ -330,20 +330,20 @@ export const NotificationSettings = () => {
         )}
       </div>
 
-      <h4 className="font-semibold text-sm text-surface-700 dark:text-surface-300">
+      <h4 className="text-surface-700 dark:text-surface-300 text-sm font-semibold">
         Notification actions
       </h4>
       {macPermissionPending ? (
-        <div className="flex items-start gap-2 rounded-lg border border-semantic-warning/30 bg-semantic-warning/10 px-3 py-2 text-surface-700 text-xs dark:text-surface-300">
-          <TriangleAlert className="mt-0.5 size-3.5 shrink-0 text-semantic-warning" />
+        <div className="border-semantic-warning/30 bg-semantic-warning/10 text-surface-700 dark:text-surface-300 flex items-start gap-2 rounded-lg border px-3 py-2 text-xs">
+          <TriangleAlert className="text-semantic-warning mt-0.5 size-3.5 shrink-0" />
           <span>
             Notification actions are disabled until notification permissions are granted. Use the
             controls above to grant permission.
           </span>
         </div>
       ) : (
-        <div className="flex items-start gap-2 rounded-lg border border-semantic-info/30 bg-semantic-info/10 px-3 py-2 text-surface-700 text-xs dark:text-surface-300">
-          <Info className="mt-0.5 size-3.5 shrink-0 text-semantic-info" />
+        <div className="border-semantic-info/30 bg-semantic-info/10 text-surface-700 dark:text-surface-300 flex items-start gap-2 rounded-lg border px-3 py-2 text-xs">
+          <Info className="text-semantic-info mt-0.5 size-3.5 shrink-0" />
           <div className="space-y-1">
             {platformActionWarning && <p>{platformActionWarning}</p>}
             <p>
@@ -354,7 +354,7 @@ export const NotificationSettings = () => {
         </div>
       )}
       <div
-        className={`overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800 ${macPermissionPending ? 'cursor-not-allowed opacity-50' : ''}`}
+        className={`border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white ${macPermissionPending ? 'cursor-not-allowed opacity-50' : ''}`}
       >
         <DndContext
           sensors={sensors}

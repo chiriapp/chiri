@@ -104,7 +104,7 @@ export const SidebarCollapsedView = ({
     <span className="flex items-center gap-3 whitespace-nowrap">
       <span>Import tasks...</span>
       {footer.importShortcut && (
-        <span className="font-normal text-white/70 text-xs">{footer.importShortcut}</span>
+        <span className="text-xs font-normal text-white/70">{footer.importShortcut}</span>
       )}
     </span>
   );
@@ -112,7 +112,7 @@ export const SidebarCollapsedView = ({
     <span className="flex items-center gap-3 whitespace-nowrap">
       <span>Settings</span>
       {footer.settingsShortcut && (
-        <span className="font-normal text-white/70 text-xs">{footer.settingsShortcut}</span>
+        <span className="text-xs font-normal text-white/70">{footer.settingsShortcut}</span>
       )}
     </span>
   );
@@ -125,9 +125,9 @@ export const SidebarCollapsedView = ({
         <div className="flex shrink-0 flex-col items-center gap-1">
           <Tooltip
             content={
-              <span className="flex flex-col whitespace-nowrap leading-tight">
+              <span className="flex flex-col leading-tight whitespace-nowrap">
                 <span>All Tasks</span>
-                <span className="font-normal text-[10px] text-white/65">View</span>
+                <span className="text-[10px] font-normal text-white/65">View</span>
               </span>
             }
             position="right"
@@ -136,7 +136,7 @@ export const SidebarCollapsedView = ({
             <button
               type="button"
               onClick={navigation.onAllTasks}
-              className={`flex size-9 shrink-0 items-center justify-center rounded-lg outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset ${
+              className={`focus-visible:ring-primary-ink flex size-9 shrink-0 items-center justify-center rounded-lg outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset ${
                 navigation.activeView === 'tasks' &&
                 navigation.activeCalendarId === null &&
                 navigation.activeTagId === null
@@ -150,9 +150,9 @@ export const SidebarCollapsedView = ({
 
           <Tooltip
             content={
-              <span className="flex flex-col whitespace-nowrap leading-tight">
+              <span className="flex flex-col leading-tight whitespace-nowrap">
                 <span>Recently Deleted</span>
-                <span className="font-normal text-[10px] text-white/65">View</span>
+                <span className="text-[10px] font-normal text-white/65">View</span>
               </span>
             }
             position="right"
@@ -161,7 +161,7 @@ export const SidebarCollapsedView = ({
             <button
               type="button"
               onClick={navigation.onRecentlyDeleted}
-              className={`flex size-9 shrink-0 items-center justify-center rounded-lg outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset ${
+              className={`focus-visible:ring-primary-ink flex size-9 shrink-0 items-center justify-center rounded-lg outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset ${
                 navigation.activeView === 'recently-deleted'
                   ? 'bg-surface-200 text-surface-900 dark:bg-surface-700 dark:text-surface-100'
                   : 'text-surface-500 hover:bg-surface-200 dark:text-surface-400 dark:hover:bg-surface-700'
@@ -174,7 +174,7 @@ export const SidebarCollapsedView = ({
 
         <div
           aria-hidden="true"
-          className="my-1 h-px w-8 shrink-0 bg-surface-200 dark:bg-surface-700"
+          className="bg-surface-200 dark:bg-surface-700 my-1 h-px w-8 shrink-0"
         />
 
         {sectionOrder.map((section) => {
@@ -257,14 +257,14 @@ export const SidebarCollapsedView = ({
         })}
       </div>
 
-      <div className="relative flex w-full shrink-0 flex-col items-center gap-1 bg-surface-100 px-1 py-2 dark:bg-surface-900">
+      <div className="bg-surface-100 dark:bg-surface-900 relative flex w-full shrink-0 flex-col items-center gap-1 px-1 py-2">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 -top-8 h-8 bg-linear-to-t from-surface-100 to-transparent dark:from-surface-900"
+          className="from-surface-100 dark:from-surface-900 pointer-events-none absolute inset-x-0 -top-8 h-8 bg-linear-to-t to-transparent"
         />
         <div
           aria-hidden="true"
-          className="my-1 h-px w-8 shrink-0 bg-surface-200 dark:bg-surface-700"
+          className="bg-surface-200 dark:bg-surface-700 my-1 h-px w-8 shrink-0"
         />
         <div
           className={`grid w-full motion-safe:transition-[grid-template-rows,opacity] motion-safe:duration-200 motion-safe:ease-in-out ${footer.updateAvailable ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
@@ -282,9 +282,9 @@ export const SidebarCollapsedView = ({
               <button
                 type="button"
                 onClick={() => footer.onUpdateClick?.()}
-                className="flex size-9 shrink-0 items-center justify-center rounded-lg text-surface-500 outline-hidden transition-colors hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:text-surface-400 dark:hover:bg-surface-700"
+                className="text-surface-500 hover:bg-surface-200 focus-visible:ring-primary-ink dark:text-surface-400 dark:hover:bg-surface-700 flex size-9 shrink-0 items-center justify-center rounded-lg outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset"
               >
-                <Download className="h-5 w-5 text-primary-ink" />
+                <Download className="text-primary-ink h-5 w-5" />
               </button>
             </Tooltip>
           </div>
@@ -294,7 +294,7 @@ export const SidebarCollapsedView = ({
             <button
               type="button"
               onClick={() => footer.onOpenImport?.()}
-              className="flex size-9 shrink-0 items-center justify-center rounded-lg text-surface-500 outline-hidden transition-colors hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:text-surface-400 dark:hover:bg-surface-700"
+              className="text-surface-500 hover:bg-surface-200 focus-visible:ring-primary-ink dark:text-surface-400 dark:hover:bg-surface-700 flex size-9 shrink-0 items-center justify-center rounded-lg outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset"
             >
               <Import className="h-5 w-5" />
             </button>
@@ -303,7 +303,7 @@ export const SidebarCollapsedView = ({
             <button
               type="button"
               onClick={() => footer.onOpenSettings?.()}
-              className="flex size-9 shrink-0 items-center justify-center rounded-lg text-surface-500 outline-hidden transition-colors hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:text-surface-400 dark:hover:bg-surface-700"
+              className="text-surface-500 hover:bg-surface-200 focus-visible:ring-primary-ink dark:text-surface-400 dark:hover:bg-surface-700 flex size-9 shrink-0 items-center justify-center rounded-lg outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset"
             >
               <Settings className="h-5 w-5" />
             </button>

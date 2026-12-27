@@ -1,18 +1,18 @@
-name: 'Setup portable AppImage build'
-description: 'Install the Arch Linux dependencies and experimental Tauri AppImage bundler.'
+name: "Setup portable AppImage build"
+description: "Install the Arch Linux dependencies and experimental Tauri AppImage bundler."
 
 inputs:
   pnpm-version:
-    description: 'pnpm version to install.'
+    description: "pnpm version to install."
     required: false
-    default: '11.1.2'
+    default: "11.1.2"
   tauri-revision:
-    description: 'tauri-apps/tauri commit containing the sharun AppImage bundler.'
+    description: "tauri-apps/tauri commit containing the sharun AppImage bundler."
     required: false
-    default: '105550cf9986a1a752eafb288baa562d6a564cce'
+    default: "105550cf9986a1a752eafb288baa562d6a564cce"
 
 runs:
-  using: 'composite'
+  using: "composite"
   steps:
     - name: Set up AnyLinux packaging tools
       uses: pkgforge-dev/anylinux-setup-action@8872fabe63f9a00b35e25b2f46da62a05afc9a7d # v1
@@ -48,7 +48,7 @@ runs:
     - name: Cache Rust dependencies
       uses: swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32 # v2
       with:
-        workspaces: './src-tauri -> target'
+        workspaces: "./src-tauri -> target"
 
     - name: Install portable AppImage Tauri CLI
       shell: bash

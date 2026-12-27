@@ -61,7 +61,7 @@ export const RepeatRuleEditor = ({
 
           {draft.isRecurring && (
             <div className="space-y-2">
-              <p className="text-surface-500 text-xs dark:text-surface-400">Repeat every</p>
+              <p className="text-surface-500 dark:text-surface-400 text-xs">Repeat every</p>
               {draft.showInterval ? (
                 <div className="flex items-center gap-2">
                   <input
@@ -89,20 +89,20 @@ export const RepeatRuleEditor = ({
                       ))}
                     </Select>
                   ) : (
-                    <span className="text-sm text-surface-700 dark:text-surface-300">
+                    <span className="text-surface-700 dark:text-surface-300 text-sm">
                       {draft.periodLabel}
                     </span>
                   )}
                 </div>
               ) : (
-                <span className="text-sm text-surface-700 dark:text-surface-300">Weekday</span>
+                <span className="text-surface-700 dark:text-surface-300 text-sm">Weekday</span>
               )}
             </div>
           )}
 
           {draft.showDayPicker && (
             <div className="space-y-2">
-              <p className="text-surface-500 text-xs dark:text-surface-400">On days</p>
+              <p className="text-surface-500 dark:text-surface-400 text-xs">On days</p>
               <fieldset aria-label="Days of week" className="m-0 flex min-w-0 gap-1.5 border-0 p-0">
                 {(ui.freq === 'weekdays'
                   ? draft.orderedWeekdays.filter(({ value }) => value !== 'SA' && value !== 'SU')
@@ -121,7 +121,7 @@ export const RepeatRuleEditor = ({
                             : [...ui.byday, value],
                         })
                       }
-                      className={`h-9 w-9 rounded-full border font-medium text-xs outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-primary-ink ${
+                      className={`focus-visible:ring-primary-ink h-9 w-9 rounded-full border text-xs font-medium outline-hidden transition-colors focus-visible:ring-2 ${
                         active
                           ? 'border-surface-300 bg-surface-200 text-surface-900 dark:border-surface-500 dark:bg-surface-700 dark:text-surface-100'
                           : 'border-surface-200 text-surface-600 hover:border-surface-300 hover:bg-surface-50 dark:border-surface-700 dark:text-surface-400 dark:hover:bg-surface-700'
@@ -137,7 +137,7 @@ export const RepeatRuleEditor = ({
 
           {draft.showMonthlyPattern && (
             <div className="space-y-2">
-              <p className="text-surface-500 text-xs dark:text-surface-400">Repeat on</p>
+              <p className="text-surface-500 dark:text-surface-400 text-xs">Repeat on</p>
               <div className="flex gap-2">
                 {(
                   [
@@ -158,7 +158,7 @@ export const RepeatRuleEditor = ({
               </div>
               {ui.monthlyMode === 'monthday' ? (
                 <div className="flex items-center gap-2">
-                  <span className="text-sm text-surface-600 dark:text-surface-400">Day</span>
+                  <span className="text-surface-600 dark:text-surface-400 text-sm">Day</span>
                   <input
                     type="number"
                     min={1}
@@ -205,7 +205,7 @@ export const RepeatRuleEditor = ({
 
           {draft.isRecurring && (
             <div className="space-y-2">
-              <p className="text-surface-500 text-xs dark:text-surface-400">Ends</p>
+              <p className="text-surface-500 dark:text-surface-400 text-xs">Ends</p>
               <div className="flex gap-2">
                 {(
                   [
@@ -236,7 +236,7 @@ export const RepeatRuleEditor = ({
                     onBlur={draft.handleCountInputBlur}
                     className={`w-16 text-center ${inputCls}`}
                   />
-                  <span className="text-sm text-surface-600 dark:text-surface-400">
+                  <span className="text-surface-600 dark:text-surface-400 text-sm">
                     {ui.count === 1 ? 'time' : 'times'}
                   </span>
                 </div>
@@ -246,12 +246,12 @@ export const RepeatRuleEditor = ({
                 <button
                   type="button"
                   onClick={onOpenUntilPicker}
-                  className="flex h-9 w-full items-center gap-2 rounded-lg border border-transparent bg-surface-100 px-3 py-2 text-left text-sm transition-colors hover:border-surface-300 focus:border-primary-ink focus:bg-white focus:outline-hidden dark:bg-surface-700 dark:focus:bg-surface-800 dark:hover:border-surface-500"
+                  className="bg-surface-100 hover:border-surface-300 focus:border-primary-ink dark:bg-surface-700 dark:focus:bg-surface-800 dark:hover:border-surface-500 flex h-9 w-full items-center gap-2 rounded-lg border border-transparent px-3 py-2 text-left text-sm transition-colors focus:bg-white focus:outline-hidden"
                 >
                   {ui.until ? (
-                    <Calendar className="h-4 w-4 shrink-0 text-surface-400" />
+                    <Calendar className="text-surface-400 h-4 w-4 shrink-0" />
                   ) : (
-                    <CalendarPlus className="h-4 w-4 shrink-0 text-surface-400" />
+                    <CalendarPlus className="text-surface-400 h-4 w-4 shrink-0" />
                   )}
                   <span
                     className={
@@ -269,7 +269,7 @@ export const RepeatRuleEditor = ({
 
           {draft.isRecurring && (
             <div className="space-y-2">
-              <p className="text-surface-500 text-xs dark:text-surface-400">Schedule next task</p>
+              <p className="text-surface-500 dark:text-surface-400 text-xs">Schedule next task</p>
               <div className="flex gap-2">
                 {(
                   [

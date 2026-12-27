@@ -1,4 +1,4 @@
-name: 'Publish'
+name: "Publish"
 
 on:
   workflow_dispatch:
@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           persist-credentials: false
-          fetch-depth: 0  # Need full history for changelog
+          fetch-depth: 0 # Need full history for changelog
 
       - name: Verify release version
         id: get_version
@@ -245,18 +245,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - platform: 'macos-26'
-            label: 'macOS (Apple Silicon)'
-            args: '--target aarch64-apple-darwin'
-          - platform: 'macos-26-intel'
-            label: 'macOS (Intel)'
-            args: '--target x86_64-apple-darwin'
-          - platform: 'ubuntu-22.04'
-            label: 'Ubuntu'
-            args: '--bundles deb,rpm'
-          - platform: 'ubuntu-22.04-arm'
-            label: 'Ubuntu (ARM)'
-            args: '--bundles deb,rpm'
+          - platform: "macos-26"
+            label: "macOS (Apple Silicon)"
+            args: "--target aarch64-apple-darwin"
+          - platform: "macos-26-intel"
+            label: "macOS (Intel)"
+            args: "--target x86_64-apple-darwin"
+          - platform: "ubuntu-22.04"
+            label: "Ubuntu"
+            args: "--bundles deb,rpm"
+          - platform: "ubuntu-22.04-arm"
+            label: "Ubuntu (ARM)"
+            args: "--bundles deb,rpm"
 
     runs-on: ${{ matrix.platform }}
     steps:
@@ -353,9 +353,9 @@ jobs:
           APPLE_API_ISSUER: ${{ env.APPLE_API_ISSUER }}
           APPLE_API_KEY: ${{ env.APPLE_API_KEY }}
           APPLE_API_KEY_PATH: ${{ env.APPLE_API_KEY_PATH }}
-          MACOSX_DEPLOYMENT_TARGET: '12.0'
-          CARGO_TARGET_AARCH64_APPLE_DARWIN_RUSTFLAGS: '-C link-arg=-mmacosx-version-min=12.0'
-          CARGO_TARGET_X86_64_APPLE_DARWIN_RUSTFLAGS: '-C link-arg=-mmacosx-version-min=12.0'
+          MACOSX_DEPLOYMENT_TARGET: "12.0"
+          CARGO_TARGET_AARCH64_APPLE_DARWIN_RUSTFLAGS: "-C link-arg=-mmacosx-version-min=12.0"
+          CARGO_TARGET_X86_64_APPLE_DARWIN_RUSTFLAGS: "-C link-arg=-mmacosx-version-min=12.0"
         with:
           # use existing release created by prepare-release job
           releaseId: ${{ needs.prepare-release.outputs.release_id }}
@@ -379,7 +379,7 @@ jobs:
       - name: Attest build provenance
         uses: actions/attest@v4
         with:
-          subject-path: 'attestation-subjects/*'
+          subject-path: "attestation-subjects/*"
 
   publish-windows:
     name: ${{ matrix.label }}
@@ -394,12 +394,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - platform: 'windows-latest'
-            label: 'Windows'
-            arch: 'x64'
-          - platform: 'windows-11-arm'
-            label: 'Windows (ARM)'
-            arch: 'arm64'
+          - platform: "windows-latest"
+            label: "Windows"
+            arch: "x64"
+          - platform: "windows-11-arm"
+            label: "Windows (ARM)"
+            arch: "arm64"
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
@@ -580,7 +580,7 @@ jobs:
       - name: Attest signed Windows provenance
         uses: actions/attest@v4
         with:
-          subject-path: 'release-assets/*'
+          subject-path: "release-assets/*"
 
       - name: Write Windows signing summary
         if: always()
@@ -602,12 +602,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - platform: 'ubuntu-24.04'
-            label: 'AppImage (x86_64)'
-            arch: 'amd64'
-          - platform: 'ubuntu-24.04-arm'
-            label: 'AppImage (ARM64)'
-            arch: 'aarch64'
+          - platform: "ubuntu-24.04"
+            label: "AppImage (x86_64)"
+            arch: "amd64"
+          - platform: "ubuntu-24.04-arm"
+            label: "AppImage (ARM64)"
+            arch: "aarch64"
 
     runs-on: ${{ matrix.platform }}
     container: ghcr.io/pkgforge-dev/archlinux@sha256:f6fc7e14b0612a355d7ab50efb3cc40010ba28e4766860bd238d313b308f190b
@@ -634,8 +634,8 @@ jobs:
         uses: tauri-apps/tauri-action@84b9d35b5fc46c1e45415bdb6144030364f7ebc5 # v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAURI_BUNDLER_NEW_APPIMAGE_FORMAT: 'true'
-          UPINFO: 'gh-releases-zsync|chiriapp|chiri|latest|Chiri_*_${{ matrix.arch }}.AppImage.zsync'
+          TAURI_BUNDLER_NEW_APPIMAGE_FORMAT: "true"
+          UPINFO: "gh-releases-zsync|chiriapp|chiri|latest|Chiri_*_${{ matrix.arch }}.AppImage.zsync"
           TAURI_SIGNING_PRIVATE_KEY: ${{ env.TAURI_SIGNING_PRIVATE_KEY || secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ env.TAURI_SIGNING_PRIVATE_KEY_PASSWORD || secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
           VERSION: ${{ needs.prepare-release.outputs.version }}
@@ -645,7 +645,7 @@ jobs:
           tagName: app-v${{ needs.prepare-release.outputs.version }}
           # Generate one complete latest.json after every platform finishes.
           includeUpdaterJson: false
-          assetNamePattern: 'Chiri_[version]_[arch][ext]'
+          assetNamePattern: "Chiri_[version]_[arch][ext]"
           args: --bundles appimage --config src-tauri/tauri.appimage.conf.json
 
       - name: Install GitHub CLI
@@ -713,7 +713,7 @@ jobs:
       - name: Attest build provenance
         uses: actions/attest@v4
         with:
-          subject-path: 'attestation-subjects/*'
+          subject-path: "attestation-subjects/*"
 
   normalize-release-asset-names:
     name: Group release signatures

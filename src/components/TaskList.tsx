@@ -358,7 +358,7 @@ export const TaskList = () => {
   const isFilterView = activeView === 'filter';
   const isDragEnabled = sortConfig.mode === 'manual' && !isRecentlyDeleted;
   const taskListHeader = isRecentlyDeleted ? (
-    <div className="app-task-list shrink-0 bg-surface-50 px-4 py-4 dark:bg-surface-900">
+    <div className="app-task-list bg-surface-50 dark:bg-surface-900 shrink-0 px-4 py-4">
       <RecentlyDeletedNoticeBanner />
     </div>
   ) : (
@@ -389,11 +389,11 @@ export const TaskList = () => {
         {taskListHeader}
         <div className="app-task-list flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain p-4">
           <div className="flex flex-1 flex-col items-center justify-center p-4 text-center">
-            <Icon className="mb-4 h-16 w-16 text-surface-500 dark:text-surface-600" />
-            <h3 className="mb-2 font-medium text-lg text-surface-700 dark:text-surface-300">
+            <Icon className="text-surface-500 dark:text-surface-600 mb-4 h-16 w-16" />
+            <h3 className="text-surface-700 dark:text-surface-300 mb-2 text-lg font-medium">
               {title}
             </h3>
-            <p className="mb-6 text-surface-500 dark:text-surface-400">{description}</p>
+            <p className="text-surface-500 dark:text-surface-400 mb-6">{description}</p>
           </div>
         </div>
       </div>
@@ -489,7 +489,7 @@ export const TaskList = () => {
                   style={{ marginLeft: `${targetIndent * 24}px` }}
                 >
                   {targetIndent !== originalIndentRef.current && (
-                    <div className="absolute -top-6 left-2 whitespace-nowrap rounded-sm bg-primary-500 px-2 py-0.5 text-primary-contrast text-xs shadow-sm">
+                    <div className="bg-primary-500 text-primary-contrast absolute -top-6 left-2 rounded-sm px-2 py-0.5 text-xs whitespace-nowrap shadow-sm">
                       {targetIndent > originalIndentRef.current
                         ? `→ Nest in ${truncateName(targetParentName || 'parent')}`
                         : targetIndent === 0

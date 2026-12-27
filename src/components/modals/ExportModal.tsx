@@ -201,14 +201,14 @@ export const ExportModal = ({
       }
     >
       <div className="space-y-2">
-        <p className="block font-medium text-sm text-surface-700 dark:text-surface-300">Format</p>
+        <p className="text-surface-700 dark:text-surface-300 block text-sm font-medium">Format</p>
         <div className="grid grid-cols-1 gap-2">
           {EXPORT_FORMATS.map((format) => (
             <button
               type="button"
               key={format.id}
               onClick={() => setSelectedFormat(format.id)}
-              className={`flex items-start gap-3 rounded-lg border p-3 text-left outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset ${
+              className={`focus-visible:ring-primary-ink flex items-start gap-3 rounded-lg border p-3 text-left outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset ${
                 selectedFormat === format.id
                   ? 'border-primary-ink bg-primary-500/10'
                   : 'border-surface-200 hover:border-surface-300 dark:border-surface-700 dark:hover:border-surface-600'
@@ -216,7 +216,7 @@ export const ExportModal = ({
             >
               <div className="flex-1">
                 <div
-                  className={`font-medium text-sm ${
+                  className={`text-sm font-medium ${
                     selectedFormat === format.id
                       ? 'text-primary-ink dark:text-primary-300'
                       : 'text-surface-700 dark:text-surface-300'
@@ -224,12 +224,12 @@ export const ExportModal = ({
                 >
                   {format.label}
                 </div>
-                <div className="mt-0.5 text-surface-500 text-xs dark:text-surface-400">
+                <div className="text-surface-500 dark:text-surface-400 mt-0.5 text-xs">
                   {format.description}
                 </div>
               </div>
               {selectedFormat === format.id && (
-                <div className="shrink-0 text-primary-ink dark:text-primary-400">
+                <div className="text-primary-ink dark:text-primary-400 shrink-0">
                   <CheckCircle2 className="h-5 w-5" />
                 </div>
               )}
@@ -239,15 +239,15 @@ export const ExportModal = ({
       </div>
 
       {tasks.length === 0 && (
-        <div className="flex gap-2 rounded-lg border border-semantic-info/30 bg-semantic-info/10 px-3 py-2 text-surface-700 text-xs dark:text-surface-300">
-          <Info className="mt-px size-3.5 shrink-0 text-semantic-info" />
+        <div className="border-semantic-info/30 bg-semantic-info/10 text-surface-700 dark:text-surface-300 flex gap-2 rounded-lg border px-3 py-2 text-xs">
+          <Info className="text-semantic-info mt-px size-3.5 shrink-0" />
           <span>There are no tasks to export.</span>
         </div>
       )}
 
       {error && (
-        <div className="flex items-start gap-2 rounded-lg border border-semantic-error/30 bg-semantic-error/10 p-3">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-semantic-error" />
+        <div className="border-semantic-error/30 bg-semantic-error/10 flex items-start gap-2 rounded-lg border p-3">
+          <AlertCircle className="text-semantic-error mt-0.5 h-4 w-4 shrink-0" />
           <p className="text-semantic-error text-sm">{error}</p>
         </div>
       )}

@@ -123,15 +123,15 @@ export const ConfirmDialogModal = ({
         {message && (
           <div
             id="confirm-dialog-description"
-            className="text-sm text-surface-600 leading-relaxed dark:text-surface-400"
+            className="text-surface-600 dark:text-surface-400 text-sm leading-relaxed"
           >
             {message}
           </div>
         )}
 
         {notice && (
-          <div className="flex gap-2 rounded-lg border border-semantic-info/30 bg-semantic-info/10 px-3 py-2 text-surface-700 text-xs dark:text-surface-300">
-            <AlertTriangle className="mt-px size-3.5 shrink-0 text-semantic-info" />
+          <div className="border-semantic-info/30 bg-semantic-info/10 text-surface-700 dark:text-surface-300 flex gap-2 rounded-lg border px-3 py-2 text-xs">
+            <AlertTriangle className="text-semantic-info mt-px size-3.5 shrink-0" />
             <span>
               {notice.message}{' '}
               {notice.link && (
@@ -150,8 +150,8 @@ export const ConfirmDialogModal = ({
         )}
 
         {error && (
-          <div className="flex gap-2 rounded-lg border border-semantic-error/30 bg-semantic-error/10 px-3 py-2 text-surface-700 text-xs dark:text-surface-300">
-            <AlertTriangle className="mt-px size-3.5 shrink-0 text-semantic-error" />
+          <div className="border-semantic-error/30 bg-semantic-error/10 text-surface-700 dark:text-surface-300 flex gap-2 rounded-lg border px-3 py-2 text-xs">
+            <AlertTriangle className="text-semantic-error mt-px size-3.5 shrink-0" />
             <span>{error}</span>
           </div>
         )}

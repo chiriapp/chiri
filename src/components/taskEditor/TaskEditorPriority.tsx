@@ -19,7 +19,7 @@ export const TaskEditorPriority = ({ task, readOnly = false }: PriorityProps) =>
     <div>
       <div
         id="priority-label"
-        className="mb-2 flex items-center gap-2 font-medium text-sm text-surface-600 dark:text-surface-400"
+        className="text-surface-600 dark:text-surface-400 mb-2 flex items-center gap-2 text-sm font-medium"
       >
         <Flag className="h-4 w-4" />
         Priority
@@ -33,7 +33,7 @@ export const TaskEditorPriority = ({ task, readOnly = false }: PriorityProps) =>
             onClick={() => handlePriorityChange(p.value)}
             disabled={readOnly}
             aria-pressed={task.priority === p.value}
-            className={`flex-1 rounded-lg border px-3 py-2 font-medium text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset ${
+            className={`focus-visible:ring-primary-ink flex-1 rounded-lg border px-3 py-2 text-sm font-medium outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset ${
               task.priority === p.value
                 ? `${p.borderColor} ${p.bgColor} text-surface-900 dark:text-surface-100`
                 : `border-surface-200 text-surface-600 dark:border-surface-700 dark:text-surface-400 ${readOnly ? 'opacity-60' : `${p.hoverBorderColor} hover:bg-surface-50 hover:text-surface-700 dark:hover:bg-surface-800 dark:hover:text-surface-300`}`

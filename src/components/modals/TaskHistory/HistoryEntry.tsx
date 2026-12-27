@@ -165,20 +165,20 @@ export const HistoryEntry = ({ entry, timeFormat, isLast }: HistoryEntryProps) =
   return (
     <div className="flex gap-3">
       <div className="flex shrink-0 flex-col items-center pt-1">
-        <div className="h-2 w-2 rounded-full bg-surface-300 dark:bg-surface-600" />
-        {!isLast && <div className="mt-1 w-px flex-1 bg-surface-200 dark:bg-surface-700" />}
+        <div className="bg-surface-300 dark:bg-surface-600 h-2 w-2 rounded-full" />
+        {!isLast && <div className="bg-surface-200 dark:bg-surface-700 mt-1 w-px flex-1" />}
       </div>
       <div className={`min-w-0 flex-1 ${!isLast ? 'pb-4' : ''}`}>
-        <div className="flex items-center gap-1.5 font-medium text-sm text-surface-700 dark:text-surface-300">
-          <Icon className="h-3.5 w-3.5 shrink-0 text-surface-400 dark:text-surface-500" />
+        <div className="text-surface-700 dark:text-surface-300 flex items-center gap-1.5 text-sm font-medium">
+          <Icon className="text-surface-400 dark:text-surface-500 h-3.5 w-3.5 shrink-0" />
           <span>{label}</span>
           <span className="text-surface-300 dark:text-surface-600">&middot;</span>
-          <span className="font-normal text-surface-400 text-xs dark:text-surface-500">
+          <span className="text-surface-400 dark:text-surface-500 text-xs font-normal">
             {formatTime(entry.changedAt, timeFormat)}
           </span>
         </div>
         {!isCreationEvent && (
-          <div className="mt-0.5 pl-5 text-surface-500 text-xs dark:text-surface-400">
+          <div className="text-surface-500 dark:text-surface-400 mt-0.5 pl-5 text-xs">
             {entry.oldValue !== null && entry.oldValue !== '' && (
               <>
                 <span className="line-through">

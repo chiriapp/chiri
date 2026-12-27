@@ -81,31 +81,31 @@ export const RegionTimeStep = () => {
   const systemLabel = systemPreferences ? 'Detected from system' : 'Detecting system defaults';
 
   return (
-    <section className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
-      <div className="flex items-center justify-between gap-3 border-surface-300 border-b p-4 dark:border-surface-700">
+    <section className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
+      <div className="border-surface-300 dark:border-surface-700 flex items-center justify-between gap-3 border-b p-4">
         <div className="flex items-center gap-2">
-          <Globe className="h-4 w-4 text-primary-ink" />
-          <h3 className="font-semibold text-sm text-surface-800 dark:text-surface-200">
+          <Globe className="text-primary-ink h-4 w-4" />
+          <h3 className="text-surface-800 dark:text-surface-200 text-sm font-semibold">
             Region &amp; time
           </h3>
         </div>
-        <div className="max-w-64 truncate text-surface-500 text-xs dark:text-surface-400">
+        <div className="text-surface-500 dark:text-surface-400 max-w-64 truncate text-xs">
           {systemLabel}
         </div>
       </div>
 
-      <div className="divide-y divide-surface-300 dark:divide-surface-700">
+      <div className="divide-surface-300 dark:divide-surface-700 divide-y">
         <div className="flex items-center justify-between gap-3 p-4">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-100 text-surface-700 dark:bg-surface-700 dark:text-surface-200">
+            <span className="bg-surface-100 text-surface-700 dark:bg-surface-700 dark:text-surface-200 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg">
               <CalendarDays className="h-4 w-4" />
             </span>
 
             <div className="flex flex-col">
-              <span className="min-w-0 text-sm text-surface-700 dark:text-surface-300">
+              <span className="text-surface-700 dark:text-surface-300 min-w-0 text-sm">
                 Date format
               </span>
-              <span className="min-w-0 text-surface-500 text-xs dark:text-surface-400">
+              <span className="text-surface-500 dark:text-surface-400 min-w-0 text-xs">
                 How dates appear throughout the app
               </span>
             </div>
@@ -125,14 +125,14 @@ export const RegionTimeStep = () => {
 
         <div className="flex items-center justify-between gap-3 p-4">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-100 text-surface-700 dark:bg-surface-700 dark:text-surface-200">
+            <span className="bg-surface-100 text-surface-700 dark:bg-surface-700 dark:text-surface-200 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg">
               <Clock className="h-4 w-4" />
             </span>
             <div className="flex flex-col">
-              <span className="min-w-0 text-sm text-surface-700 dark:text-surface-300">
+              <span className="text-surface-700 dark:text-surface-300 min-w-0 text-sm">
                 Time format
               </span>
-              <span className="min-w-0 text-surface-500 text-xs dark:text-surface-400">
+              <span className="text-surface-500 dark:text-surface-400 min-w-0 text-xs">
                 12-hour (AM/PM) or 24-hour clock
               </span>
             </div>
@@ -151,7 +151,7 @@ export const RegionTimeStep = () => {
                 className={`${TIME_FORMAT_BUTTON_CLASS} ${
                   timeFormat === value
                     ? 'border-surface-300 bg-surface-200 text-surface-900 dark:border-surface-500 dark:bg-surface-700 dark:text-surface-100'
-                    : 'border-transparent bg-surface-100 text-surface-500 hover:bg-surface-100 hover:text-surface-700 dark:bg-surface-700/50 dark:text-surface-400 dark:hover:bg-surface-700 dark:hover:text-surface-300'
+                    : 'bg-surface-100 text-surface-500 hover:bg-surface-100 hover:text-surface-700 dark:bg-surface-700/50 dark:text-surface-400 dark:hover:bg-surface-700 dark:hover:text-surface-300 border-transparent'
                 }`}
               >
                 {label}
@@ -162,15 +162,15 @@ export const RegionTimeStep = () => {
 
         <div className="flex items-center justify-between gap-3 p-4">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-100 text-surface-700 dark:bg-surface-700 dark:text-surface-200">
+            <span className="bg-surface-100 text-surface-700 dark:bg-surface-700 dark:text-surface-200 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg">
               <CalendarDays className="h-4 w-4" />
             </span>
 
             <div className="flex flex-col">
-              <span className="min-w-0 text-sm text-surface-700 dark:text-surface-300">
+              <span className="text-surface-700 dark:text-surface-300 min-w-0 text-sm">
                 Week starts on
               </span>
-              <span className="min-w-0 text-surface-500 text-xs dark:text-surface-400">
+              <span className="text-surface-500 dark:text-surface-400 min-w-0 text-xs">
                 First day of the week in date pickers
               </span>
             </div>

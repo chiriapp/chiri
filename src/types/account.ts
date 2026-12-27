@@ -1,28 +1,15 @@
 import type { Calendar } from '$types/calendar';
 
 type ManagedServerTypes =
-  | 'disrootCloud'
-  | 'fastmail'
-  | 'fruux'
-  | 'mailbox'
-  | 'migadu'
-  | 'purelymail'
-  | 'runbox';
+  'disrootCloud' | 'fastmail' | 'fruux' | 'mailbox' | 'migadu' | 'purelymail' | 'runbox';
 
 type SelfHostedServerTypes =
-  | 'baikal'
-  | 'nextcloud'
-  | 'radicale'
-  | 'rustical'
-  | 'stalwart'
-  | 'vikunja'
-  | 'xandikos';
+  'baikal' | 'nextcloud' | 'radicale' | 'rustical' | 'stalwart' | 'vikunja' | 'xandikos';
 
 export type ServerType = ManagedServerTypes | SelfHostedServerTypes | 'generic';
 
 export type ServerValidationResult =
-  | { ok: true }
-  | { ok: false; reason: 'timeout' | 'unreachable' };
+  { ok: true } | { ok: false; reason: 'timeout' | 'unreachable' };
 
 export interface AccountDraft {
   name: string;

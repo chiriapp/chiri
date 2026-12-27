@@ -112,15 +112,15 @@ export const DataSettings = ({ onClose, onRunOnboarding }: DataSettingsProps) =>
 
   return (
     <div className="space-y-4">
-      <h3 className="font-semibold text-base text-surface-800 dark:text-surface-200">
+      <h3 className="text-surface-800 dark:text-surface-200 text-base font-semibold">
         Data & diagnostics
       </h3>
 
-      <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+      <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
         <div className="flex items-center justify-between gap-4 p-4">
           <div>
-            <p className="text-sm text-surface-700 dark:text-surface-300">Export settings</p>
-            <p className="text-surface-500 text-xs dark:text-surface-400">
+            <p className="text-surface-700 dark:text-surface-300 text-sm">Export settings</p>
+            <p className="text-surface-500 dark:text-surface-400 text-xs">
               Save your preferences to a file
             </p>
           </div>
@@ -130,19 +130,19 @@ export const DataSettings = ({ onClose, onRunOnboarding }: DataSettingsProps) =>
               const json = exportSettings();
               await exportSettingsToFile(json);
             }}
-            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-surface-100 px-3 py-1.5 text-sm text-surface-700 outline-hidden transition-colors hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60 dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600"
+            className="bg-surface-100 text-surface-700 hover:bg-surface-200 focus-visible:ring-primary-ink dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600 inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-1.5 text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Download className="h-4 w-4" />
             Export
           </button>
         </div>
 
-        <div className="border-surface-300 border-t dark:border-surface-700" />
+        <div className="border-surface-300 dark:border-surface-700 border-t" />
 
         <div className="flex items-center justify-between p-4">
           <div>
-            <p className="text-sm text-surface-700 dark:text-surface-300">Import settings</p>
-            <p className="text-surface-500 text-xs dark:text-surface-400">
+            <p className="text-surface-700 dark:text-surface-300 text-sm">Import settings</p>
+            <p className="text-surface-500 dark:text-surface-400 text-xs">
               Restore preferences from a backup file
             </p>
           </div>
@@ -151,26 +151,26 @@ export const DataSettings = ({ onClose, onRunOnboarding }: DataSettingsProps) =>
             onClick={async () => {
               await importSettingsFromFile(importSettings);
             }}
-            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-surface-100 px-3 py-1.5 text-sm text-surface-700 outline-hidden transition-colors hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60 dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600"
+            className="bg-surface-100 text-surface-700 hover:bg-surface-200 focus-visible:ring-primary-ink dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600 inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-1.5 text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Upload className="h-4 w-4" />
             Import
           </button>
         </div>
 
-        <div className="border-surface-300 border-t px-4 py-3 dark:border-surface-700">
-          <p className="text-surface-500 text-xs dark:text-surface-500">
+        <div className="border-surface-300 dark:border-surface-700 border-t px-4 py-3">
+          <p className="text-surface-500 dark:text-surface-500 text-xs">
             Account credentials and task data are not included.
           </p>
         </div>
       </div>
 
-      <h4 className="font-semibold text-sm text-surface-700 dark:text-surface-300">Diagnostics</h4>
+      <h4 className="text-surface-700 dark:text-surface-300 text-sm font-semibold">Diagnostics</h4>
 
-      <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+      <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
         <div className="flex items-center justify-between gap-4 p-4">
           <div className="min-w-0">
-            <p className="text-sm text-surface-700 dark:text-surface-300">Diagnostics report</p>
+            <p className="text-surface-700 dark:text-surface-300 text-sm">Diagnostics report</p>
           </div>
           <div className="flex shrink-0 items-center gap-2">
             <button
@@ -178,8 +178,8 @@ export const DataSettings = ({ onClose, onRunOnboarding }: DataSettingsProps) =>
               onClick={handleCopyDiagnostics}
               className={
                 didCopyDiagnostics
-                  ? 'inline-flex shrink-0 items-center gap-2 rounded-lg bg-primary-500 px-3 py-1.5 font-medium text-primary-contrast text-sm outline-hidden transition-colors hover:bg-primary-600 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-50'
-                  : 'inline-flex shrink-0 items-center gap-2 rounded-lg bg-surface-100 px-3 py-1.5 text-sm text-surface-700 outline-hidden transition-colors hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60 dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600'
+                  ? 'bg-primary-500 text-primary-contrast hover:bg-primary-600 focus-visible:ring-primary-ink inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-50'
+                  : 'bg-surface-100 text-surface-700 hover:bg-surface-200 focus-visible:ring-primary-ink dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600 inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-1.5 text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60'
               }
             >
               {didCopyDiagnostics ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
@@ -188,7 +188,7 @@ export const DataSettings = ({ onClose, onRunOnboarding }: DataSettingsProps) =>
             <button
               type="button"
               onClick={handleExportDiagnostics}
-              className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-surface-100 px-3 py-1.5 text-sm text-surface-700 outline-hidden transition-colors hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60 dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600"
+              className="bg-surface-100 text-surface-700 hover:bg-surface-200 focus-visible:ring-primary-ink dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600 inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-1.5 text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Download className="h-4 w-4" />
               Export
@@ -196,17 +196,17 @@ export const DataSettings = ({ onClose, onRunOnboarding }: DataSettingsProps) =>
           </div>
         </div>
 
-        <div className="border-surface-300 border-t dark:border-surface-700" />
+        <div className="border-surface-300 dark:border-surface-700 border-t" />
 
         <div className="flex items-center justify-between gap-4 p-4">
           <div className="min-w-0">
-            <p className="text-sm text-surface-700 dark:text-surface-300">Logs folder</p>
+            <p className="text-surface-700 dark:text-surface-300 text-sm">Logs folder</p>
           </div>
           <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
             <button
               type="button"
               onClick={handleExportLogs}
-              className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-surface-100 px-3 py-1.5 text-sm text-surface-700 outline-hidden transition-colors hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60 dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600"
+              className="bg-surface-100 text-surface-700 hover:bg-surface-200 focus-visible:ring-primary-ink dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600 inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-1.5 text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Download className="h-4 w-4" />
               Export
@@ -214,7 +214,7 @@ export const DataSettings = ({ onClose, onRunOnboarding }: DataSettingsProps) =>
             <button
               type="button"
               onClick={async () => openPath(await appLogDir())}
-              className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-surface-100 px-3 py-1.5 text-sm text-surface-700 outline-hidden transition-colors hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60 dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600"
+              className="bg-surface-100 text-surface-700 hover:bg-surface-200 focus-visible:ring-primary-ink dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600 inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-1.5 text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60"
             >
               <FolderOpen className="h-4 w-4" />
               Open
@@ -222,16 +222,16 @@ export const DataSettings = ({ onClose, onRunOnboarding }: DataSettingsProps) =>
           </div>
         </div>
 
-        <div className="border-surface-300 border-t dark:border-surface-700" />
+        <div className="border-surface-300 dark:border-surface-700 border-t" />
 
         <div className="flex items-center justify-between gap-4 p-4">
           <div className="min-w-0">
-            <p className="text-sm text-surface-700 dark:text-surface-300">Local database folder</p>
+            <p className="text-surface-700 dark:text-surface-300 text-sm">Local database folder</p>
           </div>
           <button
             type="button"
             onClick={async () => openPath(await getDatabaseDirectory())}
-            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-surface-100 px-3 py-1.5 text-sm text-surface-700 outline-hidden transition-colors hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60 dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600"
+            className="bg-surface-100 text-surface-700 hover:bg-surface-200 focus-visible:ring-primary-ink dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600 inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-1.5 text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60"
           >
             <FolderOpen className="h-4 w-4" />
             Open
@@ -239,64 +239,64 @@ export const DataSettings = ({ onClose, onRunOnboarding }: DataSettingsProps) =>
         </div>
 
         {diagnosticsMessage ? (
-          <div className="border-surface-300 border-t px-4 py-3 dark:border-surface-700">
-            <p className="text-surface-500 text-xs dark:text-surface-400">{diagnosticsMessage}</p>
+          <div className="border-surface-300 dark:border-surface-700 border-t px-4 py-3">
+            <p className="text-surface-500 dark:text-surface-400 text-xs">{diagnosticsMessage}</p>
           </div>
         ) : null}
       </div>
 
-      <h4 className="font-semibold text-sm text-surface-700 dark:text-surface-300">Reset</h4>
+      <h4 className="text-surface-700 dark:text-surface-300 text-sm font-semibold">Reset</h4>
 
-      <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+      <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
         <div className="flex items-center justify-between gap-4 p-4">
           <div>
-            <p className="text-sm text-surface-700 dark:text-surface-300">Run setup guide again</p>
-            <p className="text-surface-500 text-xs dark:text-surface-400">
+            <p className="text-surface-700 dark:text-surface-300 text-sm">Run setup guide again</p>
+            <p className="text-surface-500 dark:text-surface-400 text-xs">
               Revisit onboarding choices without changing your tasks or accounts
             </p>
           </div>
           <button
             type="button"
             onClick={onRunOnboarding}
-            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-surface-100 px-3 py-1.5 text-sm text-surface-700 outline-hidden transition-colors hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60 dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600"
+            className="bg-surface-100 text-surface-700 hover:bg-surface-200 focus-visible:ring-primary-ink dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600 inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-1.5 text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60"
           >
             <RotateCcw className="h-4 w-4" />
             Run again
           </button>
         </div>
 
-        <div className="border-surface-300 border-t dark:border-surface-700" />
+        <div className="border-surface-300 dark:border-surface-700 border-t" />
 
         <div className="flex items-center justify-between p-4">
           <div>
-            <p className="text-sm text-surface-700 dark:text-surface-300">Reset preferences</p>
-            <p className="text-surface-500 text-xs dark:text-surface-400">
+            <p className="text-surface-700 dark:text-surface-300 text-sm">Reset preferences</p>
+            <p className="text-surface-500 dark:text-surface-400 text-xs">
               Restore all preferences to their default values
             </p>
           </div>
           <button
             type="button"
             onClick={handleResetPreferences}
-            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-surface-100 px-3 py-1.5 text-sm text-surface-700 outline-hidden transition-colors hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60 dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600"
+            className="bg-surface-100 text-surface-700 hover:bg-surface-200 focus-visible:ring-primary-ink dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600 inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-1.5 text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60"
           >
             <RotateCcw className="h-4 w-4" />
             Reset
           </button>
         </div>
 
-        <div className="border-surface-300 border-t dark:border-surface-700" />
+        <div className="border-surface-300 dark:border-surface-700 border-t" />
 
         <div className="flex items-center justify-between p-4">
           <div>
             <p className="text-semantic-error text-sm">Reset database</p>
-            <p className="text-surface-500 text-xs dark:text-surface-400">
+            <p className="text-surface-500 dark:text-surface-400 text-xs">
               Deletes all local data. Only use this as a last resort.
             </p>
           </div>
           <button
             type="button"
             onClick={handleResetDatabase}
-            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-semantic-error px-3 py-1.5 text-sm text-white outline-hidden transition-colors hover:opacity-90 focus-visible:ring-2 focus-visible:ring-surface-950 focus-visible:ring-inset dark:text-primary-contrast dark:focus-visible:ring-white"
+            className="bg-semantic-error focus-visible:ring-surface-950 dark:text-primary-contrast inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-1.5 text-sm text-white outline-hidden transition-colors hover:opacity-90 focus-visible:ring-2 focus-visible:ring-inset dark:focus-visible:ring-white"
           >
             <RotateCcw className="h-4 w-4" />
             Reset

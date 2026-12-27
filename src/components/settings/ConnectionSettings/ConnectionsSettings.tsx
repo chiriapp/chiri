@@ -145,7 +145,7 @@ export const ConnectionsSettings = ({
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="font-semibold text-base text-surface-800 dark:text-surface-200">
+        <h3 className="text-surface-800 dark:text-surface-200 text-base font-semibold">
           Connections
         </h3>
 
@@ -153,7 +153,7 @@ export const ConnectionsSettings = ({
           <button
             type="button"
             onClick={handleAddAccount}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-surface-300 bg-surface-100 px-2.5 py-1.5 text-surface-700 text-xs leading-none outline-hidden transition-colors hover:border-surface-400 hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60 dark:border-surface-600 dark:bg-surface-700 dark:text-surface-300 dark:hover:border-surface-500 dark:hover:bg-surface-600"
+            className="border-surface-300 bg-surface-100 text-surface-700 hover:border-surface-400 hover:bg-surface-200 focus-visible:ring-primary-ink dark:border-surface-600 dark:bg-surface-700 dark:text-surface-300 dark:hover:border-surface-500 dark:hover:bg-surface-600 inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs leading-none outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Plus className="size-3.5" />
             Add Account
@@ -163,8 +163,8 @@ export const ConnectionsSettings = ({
 
       <div>
         {accounts.length === 0 ? (
-          <div className="rounded-lg border border-surface-300 bg-white p-4 dark:border-surface-700 dark:bg-surface-800">
-            <p className="text-sm text-surface-500 dark:text-surface-400">
+          <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 rounded-lg border bg-white p-4">
+            <p className="text-surface-500 dark:text-surface-400 text-sm">
               No accounts connected yet.
             </p>
           </div>
@@ -180,13 +180,13 @@ export const ConnectionsSettings = ({
               return (
                 <div
                   key={account.id}
-                  className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800"
+                  className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white"
                 >
                   <div className="flex justify-between gap-3 p-4">
                     <div className="flex flex-col">
                       <div className="mb-1 flex items-center gap-2">
-                        <p className="flex flex-row items-center gap-1.5 font-medium text-sm text-surface-700 dark:text-surface-300">
-                          <User className="h-4 w-4 shrink-0 text-surface-500 dark:text-surface-400" />
+                        <p className="text-surface-700 dark:text-surface-300 flex flex-row items-center gap-1.5 text-sm font-medium">
+                          <User className="text-surface-500 dark:text-surface-400 h-4 w-4 shrink-0" />
                           {account.name}
                         </p>
                         {!isConnected && (
@@ -209,7 +209,7 @@ export const ConnectionsSettings = ({
                         )}
                       </div>
 
-                      <div className="flex items-center gap-1 text-surface-500 text-xs dark:text-surface-400">
+                      <div className="text-surface-500 dark:text-surface-400 flex items-center gap-1 text-xs">
                         <span>
                           {account.calendars.length}{' '}
                           {pluralize(account.calendars.length, 'calendar', 'calendars')}
@@ -232,7 +232,7 @@ export const ConnectionsSettings = ({
                         <button
                           type="button"
                           onClick={() => handleEditAccount(account.id)}
-                          className="rounded-sm p-1.5 text-surface-600 outline-hidden transition-colors hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:text-surface-400 dark:hover:bg-surface-600"
+                          className="text-surface-600 hover:bg-surface-200 focus-visible:ring-primary-ink dark:text-surface-400 dark:hover:bg-surface-600 rounded-sm p-1.5 outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset"
                         >
                           <Edit2 className="h-5 w-5" />
                         </button>
@@ -241,7 +241,7 @@ export const ConnectionsSettings = ({
                         <button
                           type="button"
                           onClick={() => handleExportMobileConfig(account)}
-                          className="rounded-sm p-1.5 text-surface-600 outline-hidden transition-colors hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:text-surface-400 dark:hover:bg-surface-600"
+                          className="text-surface-600 hover:bg-surface-200 focus-visible:ring-primary-ink dark:text-surface-400 dark:hover:bg-surface-600 rounded-sm p-1.5 outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset"
                         >
                           <Download className="h-5 w-5" />
                         </button>
@@ -251,7 +251,7 @@ export const ConnectionsSettings = ({
                           type="button"
                           onClick={() => handleTestConnection(account)}
                           disabled={isTesting}
-                          className="rounded-sm p-1.5 text-surface-600 outline-hidden transition-colors hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset disabled:opacity-50 dark:text-surface-400 dark:hover:bg-surface-600"
+                          className="text-surface-600 hover:bg-surface-200 focus-visible:ring-primary-ink dark:text-surface-400 dark:hover:bg-surface-600 rounded-sm p-1.5 outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset disabled:opacity-50"
                         >
                           {isTesting ? (
                             <LoadingSpinner className="h-5 w-5" />
@@ -264,7 +264,7 @@ export const ConnectionsSettings = ({
                         <button
                           type="button"
                           onClick={() => handleDeleteAccount(account)}
-                          className="rounded-sm p-1.5 text-semantic-error outline-hidden transition-colors hover:bg-semantic-error/10 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset"
+                          className="text-semantic-error hover:bg-semantic-error/10 focus-visible:ring-primary-ink rounded-sm p-1.5 outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset"
                         >
                           <Trash2 className="h-5 w-5" />
                         </button>

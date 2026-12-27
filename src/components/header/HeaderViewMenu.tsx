@@ -54,7 +54,7 @@ export const HeaderViewMenu = ({
           type="button"
           onClick={() => setIsOpen((current) => !current)}
           aria-label="View options"
-          className={`flex h-9 w-9 items-center justify-center rounded-lg border border-transparent outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset ${
+          className={`focus-visible:ring-primary-ink flex h-9 w-9 items-center justify-center rounded-lg border border-transparent outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset ${
             isOpen
               ? 'bg-surface-200 text-surface-700 dark:bg-surface-600 dark:text-surface-200'
               : `text-surface-600 dark:text-surface-400 ${!isAnyModalOpen ? 'hover:bg-surface-100 dark:hover:bg-surface-700' : ''}`
@@ -71,8 +71,8 @@ export const HeaderViewMenu = ({
           dropdownClassName="z-50 min-w-60"
           dataAttribute="data-context-menu-content"
         >
-          <div className="border-surface-300 border-b px-3 py-2 dark:border-surface-700">
-            <div className="pt-1 pb-1 font-medium text-sm text-surface-500 dark:text-surface-400">
+          <div className="border-surface-300 dark:border-surface-700 border-b px-3 py-2">
+            <div className="text-surface-500 dark:text-surface-400 pt-1 pb-1 text-sm font-medium">
               View
             </div>
             <ViewMenuCheckbox
@@ -94,26 +94,26 @@ export const HeaderViewMenu = ({
           </div>
 
           <div className="space-y-1 px-3 py-2">
-            <div className="pt-1 pb-1 font-medium text-sm text-surface-500 dark:text-surface-400">
+            <div className="text-surface-500 dark:text-surface-400 pt-1 pb-1 text-sm font-medium">
               Tasks
             </div>
 
             <HoverFlyoutGroup>
               <button
                 type="button"
-                className="-mx-2 flex w-[calc(100%+1rem)] items-center justify-between gap-3 rounded-md px-2 py-1.5 text-sm text-surface-700 outline-hidden transition-colors hover:bg-surface-100 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:text-surface-300 dark:hover:bg-surface-700"
+                className="text-surface-700 hover:bg-surface-100 focus-visible:ring-primary-ink dark:text-surface-300 dark:hover:bg-surface-700 -mx-2 flex w-[calc(100%+1rem)] items-center justify-between gap-3 rounded-md px-2 py-1.5 text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset"
               >
                 <span>Sort By</span>
                 <div className="flex min-w-0 items-center gap-2">
-                  <span className="truncate text-surface-500 text-xs dark:text-surface-400">
+                  <span className="text-surface-500 dark:text-surface-400 truncate text-xs">
                     {SORT_OPTIONS.find((option) => option.value === sortConfig.mode)?.label}
                   </span>
-                  <ChevronRight className="h-4 w-4 shrink-0 text-surface-500 dark:text-surface-400" />
+                  <ChevronRight className="text-surface-500 dark:text-surface-400 h-4 w-4 shrink-0" />
                 </div>
               </button>
 
               <HoverFlyout side="left" gap={8} minWidthClassName="min-w-52">
-                <div className="flex items-center justify-between px-3 pb-1 font-medium text-sm text-surface-500 dark:text-surface-400">
+                <div className="text-surface-500 dark:text-surface-400 flex items-center justify-between px-3 pb-1 text-sm font-medium">
                   <span>Sort By</span>
                   <SortDirectionButton
                     direction={sortConfig.direction}
@@ -138,22 +138,22 @@ export const HeaderViewMenu = ({
             <HoverFlyoutGroup>
               <button
                 type="button"
-                className="-mx-2 flex w-[calc(100%+1rem)] items-center justify-between gap-3 rounded-md px-2 py-1.5 text-sm text-surface-700 outline-hidden transition-colors hover:bg-surface-100 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:text-surface-300 dark:hover:bg-surface-700"
+                className="text-surface-700 hover:bg-surface-100 focus-visible:ring-primary-ink dark:text-surface-300 dark:hover:bg-surface-700 -mx-2 flex w-[calc(100%+1rem)] items-center justify-between gap-3 rounded-md px-2 py-1.5 text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset"
               >
                 <span>Group By</span>
                 <div className="flex min-w-0 items-center gap-2">
-                  <span className="truncate text-surface-500 text-xs dark:text-surface-400">
+                  <span className="text-surface-500 dark:text-surface-400 truncate text-xs">
                     {
                       TASK_GROUP_OPTIONS.find((option) => option.value === taskGroupConfig.mode)
                         ?.label
                     }
                   </span>
-                  <ChevronRight className="h-4 w-4 shrink-0 text-surface-500 dark:text-surface-400" />
+                  <ChevronRight className="text-surface-500 dark:text-surface-400 h-4 w-4 shrink-0" />
                 </div>
               </button>
 
               <HoverFlyout side="left" gap={8} minWidthClassName="min-w-52">
-                <div className="flex items-center justify-between px-3 pb-1 font-medium text-sm text-surface-500 dark:text-surface-400">
+                <div className="text-surface-500 dark:text-surface-400 flex items-center justify-between px-3 pb-1 text-sm font-medium">
                   Group By
                   <SortDirectionButton
                     direction={taskGroupConfig.direction}

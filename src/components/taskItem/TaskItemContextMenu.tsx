@@ -37,7 +37,7 @@ const FLYOUT_HIDE_DELAY_MS = 40;
 
 const getSelectionHeader = (taskCount: number) =>
   taskCount > 1 ? (
-    <div className="px-3 py-2 font-medium text-surface-500 text-xs dark:text-surface-400">
+    <div className="text-surface-500 dark:text-surface-400 px-3 py-2 text-xs font-medium">
       {taskCount} selected tasks
     </div>
   ) : null;
@@ -244,11 +244,11 @@ export const TaskItemContextMenu = ({
                 {isMultiTaskContext ? 'Restore tasks' : 'Restore'}
               </button>
 
-              <div className="border-surface-300 border-t dark:border-surface-700" />
+              <div className="border-surface-300 dark:border-surface-700 border-t" />
               <button
                 type="button"
                 onClick={handlePermanentDelete}
-                className="flex w-full items-center gap-2 rounded-b-md px-3 py-2 text-semantic-error text-sm outline-hidden hover:bg-semantic-error/15 focus-visible:ring-2 focus-visible:ring-semantic-error focus-visible:ring-inset"
+                className="text-semantic-error hover:bg-semantic-error/15 focus-visible:ring-semantic-error flex w-full items-center gap-2 rounded-b-md px-3 py-2 text-sm outline-hidden focus-visible:ring-2 focus-visible:ring-inset"
               >
                 <Trash2 className="h-4 w-4" />
                 {isMultiTaskContext ? 'Delete tasks permanently' : 'Delete permanently'}
@@ -270,7 +270,7 @@ export const TaskItemContextMenu = ({
                     Edit
                   </button>
 
-                  <div className="border-surface-300 border-t dark:border-surface-700" />
+                  <div className="border-surface-300 dark:border-surface-700 border-t" />
                 </>
               )}
 
@@ -285,7 +285,7 @@ export const TaskItemContextMenu = ({
                 <ChevronRight className="h-3 w-3" />
               </button>
 
-              <div className="border-surface-300 border-t dark:border-surface-700" />
+              <div className="border-surface-300 dark:border-surface-700 border-t" />
               <button
                 type="button"
                 onClick={() => {
@@ -298,7 +298,7 @@ export const TaskItemContextMenu = ({
                 Move to calendar
               </button>
 
-              <div className="border-surface-300 border-t dark:border-surface-700" />
+              <div className="border-surface-300 dark:border-surface-700 border-t" />
               <button
                 type="button"
                 onMouseEnter={handlePriorityMouseEnter}
@@ -310,7 +310,7 @@ export const TaskItemContextMenu = ({
                 <ChevronRight className="h-3 w-3" />
               </button>
 
-              <div className="border-surface-300 border-t dark:border-surface-700" />
+              <div className="border-surface-300 dark:border-surface-700 border-t" />
               <button
                 type="button"
                 onClick={() => {
@@ -325,7 +325,7 @@ export const TaskItemContextMenu = ({
 
               {!isMultiTaskContext && (
                 <>
-                  <div className="border-surface-300 border-t dark:border-surface-700" />
+                  <div className="border-surface-300 dark:border-surface-700 border-t" />
                   <button
                     type="button"
                     onClick={() => {
@@ -349,17 +349,17 @@ export const TaskItemContextMenu = ({
                 </>
               )}
 
-              <div className="border-surface-300 border-t dark:border-surface-700" />
+              <div className="border-surface-300 dark:border-surface-700 border-t" />
               <button type="button" onClick={handleExport} className={menuItemClass}>
                 <Share2 className="h-4 w-4" />
                 Export
               </button>
 
-              <div className="border-surface-300 border-t dark:border-surface-700" />
+              <div className="border-surface-300 dark:border-surface-700 border-t" />
               <button
                 type="button"
                 onClick={handleDelete}
-                className="flex w-full items-center gap-2 rounded-b-md px-3 py-2 text-semantic-error text-sm outline-hidden hover:bg-semantic-error/15 focus-visible:ring-2 focus-visible:ring-semantic-error focus-visible:ring-inset"
+                className="text-semantic-error hover:bg-semantic-error/15 focus-visible:ring-semantic-error flex w-full items-center gap-2 rounded-b-md px-3 py-2 text-sm outline-hidden focus-visible:ring-2 focus-visible:ring-inset"
               >
                 <Trash2 className="h-4 w-4" />
                 Delete
@@ -371,7 +371,7 @@ export const TaskItemContextMenu = ({
             <div
               data-context-menu-content
               role="menu"
-              className="fixed z-60 min-w-35 rounded-lg border border-surface-300 bg-white shadow-lg motion-safe:animate-scale-in dark:border-surface-700 dark:bg-surface-800"
+              className="border-surface-300 motion-safe:animate-scale-in dark:border-surface-700 dark:bg-surface-800 fixed z-60 min-w-35 rounded-lg border bg-white shadow-lg"
               style={
                 priorityFlyoutPos.useRight
                   ? { right: priorityFlyoutPos.x, top: priorityFlyoutPos.y }
@@ -385,17 +385,17 @@ export const TaskItemContextMenu = ({
                   type="button"
                   key={p.value}
                   onClick={() => handleChangePriority(p.value)}
-                  className={`flex w-full items-center gap-2 px-3 py-2 text-sm outline-hidden hover:bg-surface-100 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:hover:bg-surface-700 ${
+                  className={`hover:bg-surface-100 focus-visible:ring-primary-ink dark:hover:bg-surface-700 flex w-full items-center gap-2 px-3 py-2 text-sm outline-hidden focus-visible:ring-2 focus-visible:ring-inset ${
                     i === 0
-                      ? 'rounded-t-lg border-surface-300 border-b dark:border-surface-700'
+                      ? 'border-surface-300 dark:border-surface-700 rounded-t-lg border-b'
                       : i === PRIORITIES.length - 1
                         ? 'rounded-b-lg'
-                        : 'border-surface-300 border-b dark:border-surface-700'
+                        : 'border-surface-300 dark:border-surface-700 border-b'
                   }`}
                 >
                   <span className={`flex-1 text-left ${p.color}`}>{p.label}</span>
                   {targetTasks.every((targetTask) => targetTask.priority === p.value) && (
-                    <Check className="h-3.5 w-3.5 shrink-0 text-primary-ink" />
+                    <Check className="text-primary-ink h-3.5 w-3.5 shrink-0" />
                   )}
                 </button>
               ))}
@@ -406,7 +406,7 @@ export const TaskItemContextMenu = ({
             <div
               data-context-menu-content
               role="menu"
-              className="fixed z-60 min-w-40 rounded-lg border border-surface-300 bg-white shadow-lg motion-safe:animate-scale-in dark:border-surface-700 dark:bg-surface-800"
+              className="border-surface-300 motion-safe:animate-scale-in dark:border-surface-700 dark:bg-surface-800 fixed z-60 min-w-40 rounded-lg border bg-white shadow-lg"
               style={
                 statusFlyoutPos.useRight
                   ? { right: statusFlyoutPos.x, top: statusFlyoutPos.y }
@@ -420,18 +420,18 @@ export const TaskItemContextMenu = ({
                   type="button"
                   key={value}
                   onClick={() => handleChangeStatus(value)}
-                  className={`flex w-full items-center gap-2 px-3 py-2 text-sm text-surface-700 outline-hidden hover:bg-surface-100 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:text-surface-300 dark:hover:bg-surface-700 ${
+                  className={`text-surface-700 hover:bg-surface-100 focus-visible:ring-primary-ink dark:text-surface-300 dark:hover:bg-surface-700 flex w-full items-center gap-2 px-3 py-2 text-sm outline-hidden focus-visible:ring-2 focus-visible:ring-inset ${
                     i === 0
-                      ? 'rounded-t-lg border-surface-300 border-b dark:border-surface-700'
+                      ? 'border-surface-300 dark:border-surface-700 rounded-t-lg border-b'
                       : i === STATUS_OPTIONS.length - 1
                         ? 'rounded-b-lg'
-                        : 'border-surface-300 border-b dark:border-surface-700'
+                        : 'border-surface-300 dark:border-surface-700 border-b'
                   }`}
                 >
                   <Icon className="h-4 w-4 shrink-0" />
                   <span className="flex-1 text-left">{label}</span>
                   {targetTasks.every((targetTask) => targetTask.status === value) && (
-                    <Check className="h-3.5 w-3.5 shrink-0 text-primary-ink" />
+                    <Check className="text-primary-ink h-3.5 w-3.5 shrink-0" />
                   )}
                 </button>
               ))}

@@ -86,7 +86,7 @@ export const ModalStateProvider = ({ children }: { children: ReactNode }) => {
           <div
             key={ghost.id}
             data-modal-backdrop-ghost
-            className={`pointer-events-none fixed inset-0 motion-safe:animate-fade-out ${ghost.zIndex} ${ghost.backdropClassName ?? 'bg-black/50'}`}
+            className={`motion-safe:animate-fade-out pointer-events-none fixed inset-0 ${ghost.zIndex} ${ghost.backdropClassName ?? 'bg-black/50'}`}
             style={{ '--fade-out-start-opacity': ghost.startOpacity } as CSSProperties}
           />
         )),

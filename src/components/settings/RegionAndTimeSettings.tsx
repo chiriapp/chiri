@@ -12,14 +12,14 @@ export const RegionAndTimeSettings = () => {
 
   return (
     <div className="space-y-4">
-      <h3 className="font-semibold text-base text-surface-800 dark:text-surface-200">
+      <h3 className="text-surface-800 dark:text-surface-200 text-base font-semibold">
         Region & time
       </h3>
-      <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+      <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
         <div className="flex items-center justify-between gap-4 p-4">
           <div>
-            <p className="text-sm text-surface-700 dark:text-surface-300">Date format</p>
-            <p className="text-surface-500 text-xs dark:text-surface-400">
+            <p className="text-surface-700 dark:text-surface-300 text-sm">Date format</p>
+            <p className="text-surface-500 dark:text-surface-400 text-xs">
               How dates appear throughout the app
             </p>
           </div>
@@ -36,12 +36,12 @@ export const RegionAndTimeSettings = () => {
           </Select>
         </div>
 
-        <div className="border-surface-300 border-t dark:border-surface-700" />
+        <div className="border-surface-300 dark:border-surface-700 border-t" />
 
         <div className="flex items-center justify-between gap-4 p-4">
           <div>
-            <p className="text-sm text-surface-700 dark:text-surface-300">Time format</p>
-            <p className="text-surface-500 text-xs dark:text-surface-400">
+            <p className="text-surface-700 dark:text-surface-300 text-sm">Time format</p>
+            <p className="text-surface-500 dark:text-surface-400 text-xs">
               12-hour (AM/PM) or 24-hour clock
             </p>
           </div>
@@ -56,10 +56,10 @@ export const RegionAndTimeSettings = () => {
                 key={value}
                 type="button"
                 onClick={() => setTimeFormat(value)}
-                className={`flex items-center rounded-lg border px-3 py-1.5 text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset ${
+                className={`focus-visible:ring-primary-ink flex items-center rounded-lg border px-3 py-1.5 text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset ${
                   timeFormat === value
                     ? 'border-surface-300 bg-surface-200 text-surface-900 dark:border-surface-500 dark:bg-surface-700 dark:text-surface-100'
-                    : 'border-transparent bg-surface-100 text-surface-500 hover:bg-surface-100 hover:text-surface-700 dark:bg-surface-700/50 dark:text-surface-400 dark:hover:bg-surface-700 dark:hover:text-surface-300'
+                    : 'bg-surface-100 text-surface-500 hover:bg-surface-100 hover:text-surface-700 dark:bg-surface-700/50 dark:text-surface-400 dark:hover:bg-surface-700 dark:hover:text-surface-300 border-transparent'
                 }`}
               >
                 {label}
@@ -68,12 +68,12 @@ export const RegionAndTimeSettings = () => {
           </div>
         </div>
 
-        <div className="border-surface-300 border-t dark:border-surface-700" />
+        <div className="border-surface-300 dark:border-surface-700 border-t" />
 
         <div className="flex items-center justify-between gap-4 p-4">
           <div>
-            <p className="text-sm text-surface-700 dark:text-surface-300">Week starts on</p>
-            <p className="text-surface-500 text-xs dark:text-surface-400">
+            <p className="text-surface-700 dark:text-surface-300 text-sm">Week starts on</p>
+            <p className="text-surface-500 dark:text-surface-400 text-xs">
               First day of the week in date pickers
             </p>
           </div>

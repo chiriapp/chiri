@@ -21,13 +21,13 @@ export const SidebarTagItemContextMenu = ({
         onEditTag(tagId);
         onClose();
       }}
-      className="flex w-full items-center gap-2 rounded-t-md px-3 py-2 text-sm text-surface-700 outline-hidden hover:bg-surface-100 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:text-surface-300 dark:hover:bg-surface-700"
+      className="text-surface-700 hover:bg-surface-100 focus-visible:ring-primary-ink dark:text-surface-300 dark:hover:bg-surface-700 flex w-full items-center gap-2 rounded-t-md px-3 py-2 text-sm outline-hidden focus-visible:ring-2 focus-visible:ring-inset"
     >
       <Edit2 className="h-4 w-4" />
       Edit Tag
     </button>
 
-    <div className="border-surface-200 border-t dark:border-surface-700" />
+    <div className="border-surface-200 dark:border-surface-700 border-t" />
 
     <button
       type="button"
@@ -35,7 +35,7 @@ export const SidebarTagItemContextMenu = ({
         onClose();
         await onDeleteTag(tagId);
       }}
-      className="flex w-full items-center gap-2 rounded-b-md px-3 py-2 text-semantic-error text-sm outline-hidden hover:bg-semantic-error/15 focus-visible:ring-2 focus-visible:ring-semantic-error focus-visible:ring-inset"
+      className="text-semantic-error hover:bg-semantic-error/15 focus-visible:ring-semantic-error flex w-full items-center gap-2 rounded-b-md px-3 py-2 text-sm outline-hidden focus-visible:ring-2 focus-visible:ring-inset"
     >
       <Trash2 className="h-4 w-4" />
       Delete

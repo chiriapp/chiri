@@ -50,10 +50,10 @@ export const NotificationsStep = ({
       />
     )}
 
-    <section className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
-      <div className="flex items-center gap-2 border-surface-300 border-b p-4 dark:border-surface-700">
-        <Bell className="h-4 w-4 text-primary-ink" />
-        <h3 className="font-semibold text-sm text-surface-800 dark:text-surface-200">Alerts</h3>
+    <section className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
+      <div className="border-surface-300 dark:border-surface-700 flex items-center gap-2 border-b p-4">
+        <Bell className="text-primary-ink h-4 w-4" />
+        <h3 className="text-surface-800 dark:text-surface-200 text-sm font-semibold">Alerts</h3>
       </div>
       <ToggleRow
         icon={<Bell className="h-4 w-4" />}
@@ -65,7 +65,7 @@ export const NotificationsStep = ({
       />
       {notifications && (
         <div className="px-4 pb-4">
-          <div className="space-y-3 border-surface-300 border-l-2 pl-4 dark:border-surface-600">
+          <div className="border-surface-300 dark:border-surface-600 space-y-3 border-l-2 pl-4">
             <ToggleRow
               nested
               icon={<BellOff className="h-4 w-4" />}
@@ -89,10 +89,10 @@ export const NotificationsStep = ({
       )}
     </section>
 
-    <section className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
-      <div className="flex items-center gap-2 border-surface-300 border-b p-4 dark:border-surface-700">
-        <Hash className="h-4 w-4 text-primary-ink" />
-        <h3 className="font-semibold text-sm text-surface-800 dark:text-surface-200">Badge</h3>
+    <section className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
+      <div className="border-surface-300 dark:border-surface-700 flex items-center gap-2 border-b p-4">
+        <Hash className="text-primary-ink h-4 w-4" />
+        <h3 className="text-surface-800 dark:text-surface-200 text-sm font-semibold">Badge</h3>
       </div>
       <ToggleRow
         icon={<Hash className="h-4 w-4" />}

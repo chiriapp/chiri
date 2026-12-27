@@ -3,8 +3,7 @@ export type MobileConfigExportIneligibleReason = 'local-account' | 'invalid-serv
 export type MobileConfigCredentialWarning = 'oauth-token-may-expire';
 
 export type MobileConfigExportEligibility =
-  | { eligible: true }
-  | { eligible: false; reason: MobileConfigExportIneligibleReason };
+  { eligible: true } | { eligible: false; reason: MobileConfigExportIneligibleReason };
 
 export type MobileConfigExportResult = 'saved' | 'cancelled';
 

@@ -43,15 +43,15 @@ export const AboutSettings = ({ onNavigateToUpdates }: AboutSettingsProps) => {
           <img
             src="/icon.png"
             alt={name}
-            className="h-16 w-16 select-none rounded-2xl shadow-md"
+            className="h-16 w-16 rounded-2xl shadow-md select-none"
             draggable={false}
           />
           <div className="text-center">
-            <h1 className="mb-1 font-bold text-2xl text-surface-800 dark:text-surface-200">
+            <h1 className="text-surface-800 dark:text-surface-200 mb-1 text-2xl font-bold">
               {name}
             </h1>
-            <p className="text-sm text-surface-500 dark:text-surface-400">Version {version}</p>
-            <p className="mt-2 max-w-xs text-surface-500 text-xs dark:text-surface-400">
+            <p className="text-surface-500 dark:text-surface-400 text-sm">Version {version}</p>
+            <p className="text-surface-500 dark:text-surface-400 mt-2 max-w-xs text-xs">
               {description}
             </p>
           </div>
@@ -120,10 +120,10 @@ export const AboutSettings = ({ onNavigateToUpdates }: AboutSettingsProps) => {
 
         <AboutSettingsSection title="Credits">
           <div className="flex items-center gap-3 px-4 py-3">
-            <span className="shrink-0 text-surface-500 dark:text-surface-400">
+            <span className="text-surface-500 dark:text-surface-400 shrink-0">
               <Sparkles className="h-5 w-5 text-[#2196F2]" />
             </span>
-            <p className="text-sm text-surface-800 dark:text-surface-200">
+            <p className="text-surface-800 dark:text-surface-200 text-sm">
               Special thanks to{' '}
               <button
                 type="button"
@@ -144,10 +144,10 @@ export const AboutSettings = ({ onNavigateToUpdates }: AboutSettingsProps) => {
           </div>
 
           <div className="flex items-center gap-3 px-4 py-3">
-            <span className="shrink-0 text-surface-500 dark:text-surface-400">
+            <span className="text-surface-500 dark:text-surface-400 shrink-0">
               <HeartHandshake className="h-5 w-5 text-[#25CCFF]" />
             </span>
-            <p className="text-sm text-surface-800 dark:text-surface-200">
+            <p className="text-surface-800 dark:text-surface-200 text-sm">
               Special thanks to the{' '}
               <button
                 type="button"
@@ -161,10 +161,10 @@ export const AboutSettings = ({ onNavigateToUpdates }: AboutSettingsProps) => {
           </div>
 
           <div className="flex items-center gap-3 px-4 py-3">
-            <span className="shrink-0 text-surface-500 dark:text-surface-400">
+            <span className="text-surface-500 dark:text-surface-400 shrink-0">
               <Heart className="h-5 w-5 text-[#FF218C]" />
             </span>
-            <p className="text-sm text-surface-800 dark:text-surface-200">
+            <p className="text-surface-800 dark:text-surface-200 text-sm">
               Special thanks to{' '}
               <button
                 type="button"
@@ -178,10 +178,10 @@ export const AboutSettings = ({ onNavigateToUpdates }: AboutSettingsProps) => {
           </div>
 
           <div className="flex items-center gap-3 px-4 py-3">
-            <span className="shrink-0 text-surface-500 dark:text-surface-400">
+            <span className="text-surface-500 dark:text-surface-400 shrink-0">
               <Heart className="h-5 w-5 text-[#F5C2E7]" />
             </span>
-            <p className="text-sm text-surface-800 dark:text-surface-200">
+            <p className="text-surface-800 dark:text-surface-200 text-sm">
               Chiri is made with love by{' '}
               <button
                 type="button"

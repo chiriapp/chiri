@@ -29,18 +29,18 @@ export const ReviewStep = ({
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between rounded-lg border border-surface-300 bg-white p-4 dark:border-surface-700 dark:bg-surface-800">
+      <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 flex items-center justify-between rounded-lg border bg-white p-4">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-surface-100 dark:bg-surface-700">
-            <span className="font-semibold text-lg text-surface-900 dark:text-surface-100">
+          <div className="bg-surface-100 dark:bg-surface-700 flex h-10 w-10 items-center justify-center rounded-lg">
+            <span className="text-surface-900 dark:text-surface-100 text-lg font-semibold">
               {tasks.length}
             </span>
           </div>
           <div>
-            <p className="font-medium text-sm text-surface-800 dark:text-surface-200">
+            <p className="text-surface-800 dark:text-surface-200 text-sm font-medium">
               {tasks.length === 1 ? '1 task' : `${tasks.length} tasks`} ready to import
             </p>
-            <p className="text-surface-500 text-xs dark:text-surface-400">
+            <p className="text-surface-500 dark:text-surface-400 text-xs">
               {completedTasks.length > 0 && (
                 <span>
                   {completedTasks.length} completed, {pendingTasks.length} pending
@@ -52,7 +52,7 @@ export const ReviewStep = ({
         </div>
 
         {selectedCalendar && (
-          <div className="flex items-center gap-2 text-surface-500 text-xs dark:text-surface-400">
+          <div className="text-surface-500 dark:text-surface-400 flex items-center gap-2 text-xs">
             <div
               className="h-2.5 w-2.5 rounded-full"
               style={{ backgroundColor: selectedCalendarColor }}
@@ -70,9 +70,9 @@ export const ReviewStep = ({
               {Math.round(importProgress)}%
             </span>
           </div>
-          <div className="h-2 overflow-hidden rounded-full bg-surface-200 dark:bg-surface-700">
+          <div className="bg-surface-200 dark:bg-surface-700 h-2 overflow-hidden rounded-full">
             <div
-              className="h-full bg-primary-500 transition-all duration-300 ease-out"
+              className="bg-primary-500 h-full transition-all duration-300 ease-out"
               style={{ width: `${importProgress}%` }}
             />
           </div>
@@ -82,7 +82,7 @@ export const ReviewStep = ({
       <button
         type="button"
         onClick={() => setIsPreviewOpen(true)}
-        className="inline-flex items-center gap-1.5 rounded-lg bg-surface-100 px-3 py-1.5 text-sm text-surface-700 outline-hidden transition-colors hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600"
+        className="bg-surface-100 text-surface-700 hover:bg-surface-200 focus-visible:ring-primary-ink dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600 inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset"
       >
         <Eye className="h-4 w-4" />
         Preview tasks

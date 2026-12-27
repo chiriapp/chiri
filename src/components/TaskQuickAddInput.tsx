@@ -20,7 +20,7 @@ export const TaskQuickAddInput = ({
   const hasTitle = title.trim().length > 0;
 
   return (
-    <div className="app-task-list shrink-0 bg-surface-50 px-4 py-4 dark:bg-surface-900">
+    <div className="app-task-list bg-surface-50 dark:bg-surface-900 shrink-0 px-4 py-4">
       {/* biome-ignore lint/a11y/noStaticElementInteractions: wrapper focuses the nested input when clicking its non-interactive area */}
       <div
         onMouseDown={(event: MouseEvent<HTMLDivElement>) => {
@@ -29,7 +29,7 @@ export const TaskQuickAddInput = ({
           event.preventDefault();
           inputRef.current?.focus();
         }}
-        className="flex w-full cursor-text items-center gap-3 rounded-lg border border-transparent bg-surface-100/70 px-3 py-1.5 text-surface-500 outline-hidden transition-colors focus-within:border-primary-ink focus-within:bg-surface-50 hover:bg-surface-100 dark:bg-surface-800/70 dark:text-surface-400 dark:hover:bg-surface-800 dark:focus-within:border-primary-ink dark:focus-within:bg-surface-800/80"
+        className="bg-surface-100/70 text-surface-500 focus-within:border-primary-ink focus-within:bg-surface-50 hover:bg-surface-100 dark:bg-surface-800/70 dark:text-surface-400 dark:hover:bg-surface-800 dark:focus-within:border-primary-ink dark:focus-within:bg-surface-800/80 flex w-full cursor-text items-center gap-3 rounded-lg border border-transparent px-3 py-1.5 outline-hidden transition-colors"
       >
         <label
           htmlFor="add-task-input"
@@ -45,7 +45,7 @@ export const TaskQuickAddInput = ({
             onKeyDown={onKeyDown}
             placeholder="Add a task..."
             aria-label="Add a task"
-            className="min-w-0 flex-1 bg-transparent text-surface-700 outline-hidden placeholder:text-surface-500 dark:text-surface-300 dark:placeholder:text-surface-400"
+            className="text-surface-700 placeholder:text-surface-500 dark:text-surface-300 dark:placeholder:text-surface-400 min-w-0 flex-1 bg-transparent outline-hidden"
           />
         </label>
         {hasTitle ? (
@@ -53,7 +53,7 @@ export const TaskQuickAddInput = ({
             type="button"
             onClick={onCreate}
             aria-label="Add task"
-            className="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-surface-400 outline-hidden transition-colors hover:bg-surface-200 hover:text-surface-700 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:text-surface-500 dark:hover:bg-surface-700 dark:hover:text-surface-300"
+            className="text-surface-400 hover:bg-surface-200 hover:text-surface-700 focus-visible:ring-primary-ink dark:text-surface-500 dark:hover:bg-surface-700 dark:hover:text-surface-300 flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-md outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset"
           >
             <ArrowRight className="h-4 w-4" />
           </button>

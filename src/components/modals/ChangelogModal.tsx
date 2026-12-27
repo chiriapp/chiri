@@ -53,7 +53,7 @@ export const ChangelogModal = ({ version, html, date, onClose }: ChangelogModalP
       {hasContent ? (
         <ChangelogProse html={html} contentRef={contentRef} />
       ) : (
-        <p className="py-8 text-center text-sm text-surface-500 italic dark:text-surface-400">
+        <p className="text-surface-500 dark:text-surface-400 py-8 text-center text-sm italic">
           No changelog available for this release.
         </p>
       )}

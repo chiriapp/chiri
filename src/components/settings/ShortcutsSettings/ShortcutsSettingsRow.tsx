@@ -136,13 +136,13 @@ export const ShortcutsSettingsRow = ({
             aria-label="Press keys to set shortcut. Press Escape to cancel."
             className="flex min-w-0 flex-1 items-center justify-between gap-3 outline-hidden"
           >
-            <span className="min-w-0 flex-1 truncate text-sm text-surface-700 dark:text-surface-300">
+            <span className="text-surface-700 dark:text-surface-300 min-w-0 flex-1 truncate text-sm">
               {shortcut.description}
             </span>
             <div className="flex h-5.75 shrink-0 items-center">
               {errorMessage ? (
                 <span
-                  className="flex min-w-0 items-center gap-1.5 text-semantic-error text-xs"
+                  className="text-semantic-error flex min-w-0 items-center gap-1.5 text-xs"
                   title={errorMessage}
                 >
                   <CircleAlert className="size-3.5 shrink-0" />
@@ -152,10 +152,10 @@ export const ShortcutsSettingsRow = ({
                 <ShortcutKeycaps shortcut={displayShortcut} highlight />
               ) : (
                 <span
-                  className="inline-flex shrink-0 items-center gap-1.5 font-medium text-primary-ink text-xs leading-none dark:text-primary-400"
+                  className="text-primary-ink dark:text-primary-400 inline-flex shrink-0 items-center gap-1.5 text-xs leading-none font-medium"
                   aria-live="polite"
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-primary-500" />
+                  <span className="bg-primary-500 h-1.5 w-1.5 rounded-full" />
                   Recording…
                 </span>
               )}
@@ -172,7 +172,7 @@ export const ShortcutsSettingsRow = ({
                   }}
                   disabled={!canSave}
                   aria-label={`Save shortcut for ${shortcut.description}`}
-                  className="inline-flex h-5.75 w-6 shrink-0 items-center justify-center rounded-md border border-primary-ink bg-primary-500 text-primary-contrast outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset enabled:hover:bg-primary-600 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="border-primary-ink bg-primary-500 text-primary-contrast focus-visible:ring-primary-ink enabled:hover:bg-primary-600 inline-flex h-5.75 w-6 shrink-0 items-center justify-center rounded-md border outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <Check className="h-3.5 w-3.5" />
                 </button>
@@ -185,7 +185,7 @@ export const ShortcutsSettingsRow = ({
                     onCancelEdit();
                   }}
                   aria-label={`Cancel editing shortcut for ${shortcut.description}`}
-                  className="inline-flex h-5.75 w-6 shrink-0 items-center justify-center rounded-md border border-surface-300 bg-surface-100 text-surface-600 outline-hidden transition-colors hover:border-surface-400 hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:border-surface-600 dark:bg-surface-700 dark:text-surface-300 dark:hover:border-surface-500 dark:hover:bg-surface-600"
+                  className="border-surface-300 bg-surface-100 text-surface-600 hover:border-surface-400 hover:bg-surface-200 focus-visible:ring-primary-ink dark:border-surface-600 dark:bg-surface-700 dark:text-surface-300 dark:hover:border-surface-500 dark:hover:bg-surface-600 inline-flex h-5.75 w-6 shrink-0 items-center justify-center rounded-md border outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -194,8 +194,8 @@ export const ShortcutsSettingsRow = ({
           )}
         </div>
       ) : (
-        <div className="flex h-11 min-w-0 flex-1 items-center justify-between gap-3 rounded-lg border border-surface-300 bg-white px-4 dark:border-surface-700 dark:bg-surface-800">
-          <span className="min-w-0 flex-1 truncate text-sm text-surface-700 dark:text-surface-300">
+        <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 flex h-11 min-w-0 flex-1 items-center justify-between gap-3 rounded-lg border bg-white px-4">
+          <span className="text-surface-700 dark:text-surface-300 min-w-0 flex-1 truncate text-sm">
             {shortcut.description}
           </span>
           <div className="flex shrink-0 items-center gap-1.5">
@@ -205,7 +205,7 @@ export const ShortcutsSettingsRow = ({
                   type="button"
                   onClick={handleRevertToDefault}
                   aria-label={`Revert shortcut for ${shortcut.description} to default`}
-                  className="inline-flex h-5.75 w-6 shrink-0 items-center justify-center rounded-md text-primary-ink outline-hidden transition-colors hover:bg-primary-500/10 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:text-primary-400 dark:focus-visible:ring-offset-surface-800 dark:hover:bg-primary-500/15"
+                  className="text-primary-ink hover:bg-primary-500/10 focus-visible:ring-primary-ink dark:text-primary-400 dark:focus-visible:ring-offset-surface-800 dark:hover:bg-primary-500/15 inline-flex h-5.75 w-6 shrink-0 items-center justify-center rounded-md outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                 </button>
@@ -219,12 +219,12 @@ export const ShortcutsSettingsRow = ({
                   ? `Edit shortcut for ${shortcut.description}`
                   : `Set shortcut for ${shortcut.description}`
               }
-              className="-m-1 inline-flex h-7.75 shrink-0 items-center rounded-md p-1 outline-hidden transition-colors hover:bg-surface-100 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:hover:bg-surface-700/60"
+              className="hover:bg-surface-100 focus-visible:ring-primary-ink dark:hover:bg-surface-700/60 -m-1 inline-flex h-7.75 shrink-0 items-center rounded-md p-1 outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset"
             >
               {shortcut.key ? (
                 <ShortcutKeycaps shortcut={shortcut} />
               ) : (
-                <kbd className="inline-flex items-center rounded-sm border border-surface-300 border-dashed px-2 py-0.5 text-surface-500 text-xs leading-none dark:border-surface-600 dark:text-surface-400">
+                <kbd className="border-surface-300 text-surface-500 dark:border-surface-600 dark:text-surface-400 inline-flex items-center rounded-sm border border-dashed px-2 py-0.5 text-xs leading-none">
                   Set shortcut
                 </kbd>
               )}

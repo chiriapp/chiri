@@ -44,7 +44,7 @@ export const FilterPresetModal = ({
             <section key={category.id} aria-labelledby={`filter-category-${category.id}`}>
               <h3
                 id={`filter-category-${category.id}`}
-                className="px-3 pb-1 font-semibold text-surface-500 text-xs uppercase tracking-wide dark:text-surface-400"
+                className="text-surface-500 dark:text-surface-400 px-3 pb-1 text-xs font-semibold tracking-wide uppercase"
               >
                 {category.label}
               </h3>
@@ -62,7 +62,7 @@ export const FilterPresetModal = ({
                       onCreatePreset(preset);
                       onClose();
                     }}
-                    className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-surface-700 outline-hidden transition-colors hover:bg-surface-100 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset disabled:cursor-not-allowed disabled:text-surface-400 disabled:hover:bg-transparent dark:text-surface-300 dark:disabled:text-surface-500 dark:hover:bg-surface-700 dark:disabled:hover:bg-transparent"
+                    className="text-surface-700 hover:bg-surface-100 focus-visible:ring-primary-ink disabled:text-surface-400 dark:text-surface-300 dark:disabled:text-surface-500 dark:hover:bg-surface-700 flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset disabled:cursor-not-allowed disabled:hover:bg-transparent dark:disabled:hover:bg-transparent"
                   >
                     <PresetIcon className="size-4 shrink-0" style={{ color: accentColor }} />
                     <span className="min-w-0 flex-1 truncate">{preset.name}</span>

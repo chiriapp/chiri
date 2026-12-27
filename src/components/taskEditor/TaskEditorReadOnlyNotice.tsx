@@ -21,8 +21,8 @@ export const TaskEditorReadOnlyNotice = ({ task }: TaskEditorReadOnlyNoticeProps
   );
 
   return (
-    <div className="flex items-start gap-2 rounded-lg border border-semantic-info/30 bg-semantic-info/10 px-3 py-2 text-sm text-surface-700 dark:text-surface-300">
-      <Info className="mt-0.5 size-4 shrink-0 text-semantic-info" />
+    <div className="border-semantic-info/30 bg-semantic-info/10 text-surface-700 dark:text-surface-300 flex items-start gap-2 rounded-lg border px-3 py-2 text-sm">
+      <Info className="text-semantic-info mt-0.5 size-4 shrink-0" />
       <p>
         {task.parentUid ? 'This subtask is read-only.' : 'This task is read-only.'} Restore it to
         make changes.

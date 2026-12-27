@@ -1,22 +1,22 @@
-name: 'Setup Nix and Cachix'
-description: 'Install Nix and configure the Chiri Cachix cache.'
+name: "Setup Nix and Cachix"
+description: "Install Nix and configure the Chiri Cachix cache."
 
 inputs:
   cache-name:
-    description: 'Cachix cache name.'
+    description: "Cachix cache name."
     required: false
-    default: 'chiri'
+    default: "chiri"
   auth-token:
-    description: 'Cachix auth token.'
+    description: "Cachix auth token."
     required: false
-    default: ''
+    default: ""
   skip-push:
-    description: 'Whether Cachix should skip pushing new paths.'
+    description: "Whether Cachix should skip pushing new paths."
     required: false
-    default: 'false'
+    default: "false"
 
 runs:
-  using: 'composite'
+  using: "composite"
   steps:
     - name: Install Nix
       uses: cachix/install-nix-action@6004951b182f8860210c8d6f0d808ec5b1a33d28 # v25

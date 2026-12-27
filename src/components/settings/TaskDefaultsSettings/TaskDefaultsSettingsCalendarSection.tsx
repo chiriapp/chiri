@@ -35,12 +35,12 @@ export const TaskDefaultsSettingsCalendarSection = () => {
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between">
-        <h4 className="font-semibold text-sm text-surface-700 dark:text-surface-300">Calendar</h4>
+        <h4 className="text-surface-700 dark:text-surface-300 text-sm font-semibold">Calendar</h4>
         {hasChanged && (
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1 text-surface-500 text-xs outline-hidden transition-colors hover:text-surface-700 dark:text-surface-400 dark:hover:text-surface-200"
+            className="text-surface-500 hover:text-surface-700 dark:text-surface-400 dark:hover:text-surface-200 inline-flex items-center gap-1 text-xs outline-hidden transition-colors"
           >
             <RotateCcw className="h-3 w-3" />
             Reset
@@ -48,13 +48,13 @@ export const TaskDefaultsSettingsCalendarSection = () => {
         )}
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+      <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
         <div className="flex items-center justify-between gap-4 p-4">
           <div>
-            <p className="text-sm text-surface-700 dark:text-surface-300">
+            <p className="text-surface-700 dark:text-surface-300 text-sm">
               Default calendar for new tasks
             </p>
-            <p className="text-surface-500 text-xs dark:text-surface-400">
+            <p className="text-surface-500 dark:text-surface-400 text-xs">
               Applied when creating a new task
             </p>
           </div>
@@ -62,7 +62,7 @@ export const TaskDefaultsSettingsCalendarSection = () => {
             value={defaultCalendarId || ''}
             onChange={(e) => setDefaultCalendarId(e.target.value || null)}
             disabled={accountsWithCalendars.length === 0}
-            className="max-w-50 shrink-0 rounded-lg border border-transparent bg-surface-100 text-sm text-surface-800 outline-hidden transition-colors focus:border-primary-ink focus:bg-white disabled:cursor-not-allowed disabled:opacity-50 dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800"
+            className="bg-surface-100 text-surface-800 focus:border-primary-ink dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 max-w-50 shrink-0 rounded-lg border border-transparent text-sm outline-hidden transition-colors focus:bg-white disabled:cursor-not-allowed disabled:opacity-50"
           >
             {accountsWithCalendars.length === 0 ? (
               <option value="">No accounts available</option>
@@ -85,11 +85,11 @@ export const TaskDefaultsSettingsCalendarSection = () => {
 
         {!defaultCalendarId && (
           <div className="px-4 pb-4">
-            <div className="border-surface-300 border-l-2 pl-4 dark:border-surface-600">
+            <div className="border-surface-300 dark:border-surface-600 border-l-2 pl-4">
               <label className="flex cursor-pointer items-center justify-between gap-4">
                 <div>
-                  <p className="text-sm text-surface-700 dark:text-surface-300">Prefer CalDAV</p>
-                  <p className="text-surface-500 text-xs dark:text-surface-400">
+                  <p className="text-surface-700 dark:text-surface-300 text-sm">Prefer CalDAV</p>
+                  <p className="text-surface-500 dark:text-surface-400 text-xs">
                     When an account is added, prefer using the first remote calendar instead of
                     local
                   </p>
@@ -98,14 +98,14 @@ export const TaskDefaultsSettingsCalendarSection = () => {
                   type="checkbox"
                   checked={preferCalDAVCalendarForNewTasks}
                   onChange={(e) => setPreferCalDAVCalendarForNewTasks(e.target.checked)}
-                  className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2"
+                  className="border-surface-300 focus-visible:ring-primary-ink shrink-0 rounded-sm outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2"
                 />
               </label>
             </div>
           </div>
         )}
 
-        <div className="border-surface-300 border-t dark:border-surface-700" />
+        <div className="border-surface-300 dark:border-surface-700 border-t" />
 
         <TaskDefaultsSettingsColorPicker
           label="Default calendar color"

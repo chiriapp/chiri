@@ -52,18 +52,18 @@ export const StepIndicator = ({ currentStep, hasFile, hasDestination }: StepIndi
             )}
             <div className="flex items-center gap-1.5">
               <div
-                className={`flex h-6 w-6 items-center justify-center rounded-full font-medium text-xs transition-all ${
+                className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-medium transition-all ${
                   status === 'completed'
                     ? 'bg-primary-500/15 text-primary-ink dark:text-primary-300'
                     : status === 'active'
                       ? 'bg-primary-500 text-primary-contrast'
-                      : 'border border-surface-300 text-surface-500 dark:border-surface-600 dark:text-surface-400'
+                      : 'border-surface-300 text-surface-500 dark:border-surface-600 dark:text-surface-400 border'
                 }`}
               >
                 {status === 'completed' ? <Check className="h-3.5 w-3.5" /> : index + 1}
               </div>
               <span
-                className={`hidden font-medium text-xs transition-colors sm:inline ${
+                className={`hidden text-xs font-medium transition-colors sm:inline ${
                   status === 'active'
                     ? 'text-surface-900 dark:text-surface-100'
                     : status === 'completed'

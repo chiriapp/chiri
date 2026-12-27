@@ -156,12 +156,12 @@ export const EditorSettings = () => {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="font-semibold text-base text-surface-800 dark:text-surface-200">Editor</h3>
+        <h3 className="text-surface-800 dark:text-surface-200 text-base font-semibold">Editor</h3>
         {hasChanged && (
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1 text-surface-500 text-xs outline-hidden transition-colors hover:text-surface-700 dark:text-surface-400 dark:hover:text-surface-200"
+            className="text-surface-500 hover:text-surface-700 dark:text-surface-400 dark:hover:text-surface-200 inline-flex items-center gap-1 text-xs outline-hidden transition-colors"
           >
             <RotateCcw className="h-3 w-3" />
             Reset
@@ -171,7 +171,7 @@ export const EditorSettings = () => {
 
       <div
         ref={editorFieldsDragBoundsRef}
-        className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800"
+        className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white"
       >
         <DndContext
           sensors={sensors}

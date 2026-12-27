@@ -65,7 +65,7 @@ export const TaskBatchActionMenus = ({
             <Icon className="h-4 w-4 shrink-0" />
             <span className="flex-1 text-left">{label}</span>
             {selectedTasks.every((task) => task.status === value) && (
-              <Check className="h-3.5 w-3.5 shrink-0 text-primary-ink" />
+              <Check className="text-primary-ink h-3.5 w-3.5 shrink-0" />
             )}
           </button>
         ))}
@@ -89,7 +89,7 @@ export const TaskBatchActionMenus = ({
           >
             <span className={`flex-1 text-left ${priority.color}`}>{priority.label}</span>
             {selectedTasks.every((task) => task.priority === priority.value) && (
-              <Check className="h-3.5 w-3.5 shrink-0 text-primary-ink" />
+              <Check className="text-primary-ink h-3.5 w-3.5 shrink-0" />
             )}
           </button>
         ))}

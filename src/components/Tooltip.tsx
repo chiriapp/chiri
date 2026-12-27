@@ -395,7 +395,7 @@ export const Tooltip = ({
             id={tooltipId}
             ref={tooltipRef}
             role="tooltip"
-            className={`pointer-events-none fixed z-100 w-max max-w-[calc(100vw-1rem)] rounded-sm bg-surface-900 px-2 py-1 font-medium text-white text-xs shadow-lg dark:bg-surface-700 ${isVisible ? 'tooltip-anim animate-tooltip-in' : 'invisible'} ${className}`}
+            className={`bg-surface-900 dark:bg-surface-700 pointer-events-none fixed z-100 w-max max-w-[calc(100vw-1rem)] rounded-sm px-2 py-1 text-xs font-medium text-white shadow-lg ${isVisible ? 'tooltip-anim animate-tooltip-in' : 'invisible'} ${className}`}
             style={
               {
                 left: coords.x,
@@ -407,7 +407,7 @@ export const Tooltip = ({
           >
             {content}
             <div
-              className={`absolute h-2 w-2 rotate-45 bg-surface-900 dark:bg-surface-700 ${
+              className={`bg-surface-900 dark:bg-surface-700 absolute h-2 w-2 rotate-45 ${
                 position === 'top'
                   ? 'bottom-0 -translate-x-1/2 translate-y-1/2'
                   : position === 'bottom'

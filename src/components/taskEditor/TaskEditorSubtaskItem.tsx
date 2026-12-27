@@ -71,7 +71,7 @@ const getTitleClassName = (task: Task, isInteractive: boolean) => {
 
 const SubtaskTitleContent = ({ task }: { task: Task }) =>
   task.title || (
-    <span className="text-surface-500 italic dark:text-surface-500">Untitled subtask</span>
+    <span className="text-surface-500 dark:text-surface-500 italic">Untitled subtask</span>
   );
 
 interface TaskEditorSubtaskItemProps {
@@ -198,7 +198,7 @@ export const TaskEditorSubtaskItem = ({
           <button
             type="button"
             onClick={handleToggleExpanded}
-            className="flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-sm text-surface-500 outline-hidden transition-colors hover:bg-surface-200 hover:text-surface-600 focus-visible:ring-2 focus-visible:ring-primary-ink dark:text-surface-400 dark:hover:bg-surface-700 dark:hover:text-surface-300"
+            className="text-surface-500 hover:bg-surface-200 hover:text-surface-600 focus-visible:ring-primary-ink dark:text-surface-400 dark:hover:bg-surface-700 dark:hover:text-surface-300 flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-sm outline-hidden transition-colors focus-visible:ring-2"
             aria-label={isExpanded ? 'Collapse subtasks' : 'Expand subtasks'}
           >
             {isExpanded ? (
@@ -236,10 +236,10 @@ export const TaskEditorSubtaskItem = ({
             />
           )}
           {task.status === 'cancelled' && (
-            <X className="h-2.5 w-2.5 text-primary-contrast" strokeWidth={3} />
+            <X className="text-primary-contrast h-2.5 w-2.5" strokeWidth={3} />
           )}
           {task.status === 'in-process' && (
-            <Minus className="h-2.5 w-2.5 dark:text-primary-contrast" strokeWidth={3} />
+            <Minus className="dark:text-primary-contrast h-2.5 w-2.5" strokeWidth={3} />
           )}
         </button>
 
@@ -251,7 +251,7 @@ export const TaskEditorSubtaskItem = ({
             onChange={(e) => setEditValue(e.target.value)}
             onKeyDown={handleEditKeyDown}
             onBlur={handleCommitEdit}
-            className="min-w-0 flex-1 bg-transparent pl-0.5 text-sm text-surface-700 outline-hidden dark:text-surface-300"
+            className="text-surface-700 dark:text-surface-300 min-w-0 flex-1 bg-transparent pl-0.5 text-sm outline-hidden"
           />
         ) : (
           <span
@@ -267,7 +267,7 @@ export const TaskEditorSubtaskItem = ({
             onClick={async () => {
               await moveTaskToRecentlyDeleted(task.id);
             }}
-            className="shrink-0 cursor-pointer rounded-sm p-0.5 text-surface-500 opacity-0 outline-hidden transition-all hover:bg-semantic-error/10 hover:text-semantic-error focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-semantic-error group-hover/row:opacity-100 dark:text-surface-400"
+            className="text-surface-500 hover:bg-semantic-error/10 hover:text-semantic-error focus-visible:ring-semantic-error dark:text-surface-400 shrink-0 cursor-pointer rounded-sm p-0.5 opacity-0 outline-hidden transition-all group-hover/row:opacity-100 focus-visible:opacity-100 focus-visible:ring-2"
           >
             <X className="h-3.5 w-3.5" />
           </button>

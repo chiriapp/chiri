@@ -31,7 +31,7 @@ export const RepeatPresetMenu = ({
     dropdownClassName="z-70 min-w-60 overflow-hidden py-2"
   >
     <div role="menu" aria-label="Repeat presets">
-      <div className="px-3 pb-1 font-medium text-sm text-surface-500 dark:text-surface-400">
+      <div className="text-surface-500 dark:text-surface-400 px-3 pb-1 text-sm font-medium">
         Repeat
       </div>
       <div className="space-y-1 px-1">
@@ -46,9 +46,9 @@ export const RepeatPresetMenu = ({
             <span className="min-w-0 flex-1 truncate">{preset.label}</span>
           </button>
         ))}
-        <div className="mx-2 border-surface-300 border-t dark:border-surface-700" />
+        <div className="border-surface-300 dark:border-surface-700 mx-2 border-t" />
         <button type="button" role="menuitem" onClick={onCustom} className={menuItemClass}>
-          <SlidersHorizontal className="h-4 w-4 shrink-0 text-surface-500 dark:text-surface-400" />
+          <SlidersHorizontal className="text-surface-500 dark:text-surface-400 h-4 w-4 shrink-0" />
           <span>Custom…</span>
         </button>
       </div>

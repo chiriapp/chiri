@@ -71,12 +71,12 @@ export const TaskDefaultsSettingsTimeSection = () => {
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between">
-        <h4 className="font-semibold text-sm text-surface-700 dark:text-surface-300">Time</h4>
+        <h4 className="text-surface-700 dark:text-surface-300 text-sm font-semibold">Time</h4>
         {hasChanged && (
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1 text-surface-500 text-xs outline-hidden transition-colors hover:text-surface-700 dark:text-surface-400 dark:hover:text-surface-200"
+            className="text-surface-500 hover:text-surface-700 dark:text-surface-400 dark:hover:text-surface-200 inline-flex items-center gap-1 text-xs outline-hidden transition-colors"
           >
             <RotateCcw className="h-3 w-3" />
             Reset
@@ -84,18 +84,18 @@ export const TaskDefaultsSettingsTimeSection = () => {
         )}
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+      <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
         <div className="flex items-center justify-between gap-4 p-4">
           <div>
             <p
               id="default-start-time-label"
-              className="text-sm text-surface-700 dark:text-surface-300"
+              className="text-surface-700 dark:text-surface-300 text-sm"
             >
               Default start time
             </p>
             <p
               id="default-start-time-description"
-              className="text-surface-500 text-xs dark:text-surface-400"
+              className="text-surface-500 dark:text-surface-400 text-xs"
             >
               {startTimeUnavailableReason ?? 'Applied to new tasks with a default start date'}
             </p>
@@ -106,7 +106,7 @@ export const TaskDefaultsSettingsTimeSection = () => {
             disabled={startTimeUnavailableReason !== null}
             aria-labelledby="default-start-time-label"
             aria-describedby="default-start-time-description"
-            className="shrink-0 rounded-lg border border-transparent bg-surface-100 px-3 py-1 text-sm text-surface-800 outline-hidden transition-colors hover:bg-surface-200 focus:border-primary-ink focus:bg-white disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:bg-surface-100 dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 dark:hover:bg-surface-600 dark:disabled:hover:bg-surface-700"
+            className="bg-surface-100 text-surface-800 hover:bg-surface-200 focus:border-primary-ink disabled:hover:bg-surface-100 dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 dark:hover:bg-surface-600 dark:disabled:hover:bg-surface-700 shrink-0 rounded-lg border border-transparent px-3 py-1 text-sm outline-hidden transition-colors focus:bg-white disabled:cursor-not-allowed disabled:opacity-70"
           >
             {startTimeUnavailableReason && defaultStartTime === null
               ? startTimeUnavailableReason
@@ -114,19 +114,19 @@ export const TaskDefaultsSettingsTimeSection = () => {
           </button>
         </div>
 
-        <div className="border-surface-300 border-t dark:border-surface-700" />
+        <div className="border-surface-300 dark:border-surface-700 border-t" />
 
         <div className="flex items-center justify-between gap-4 p-4">
           <div>
             <p
               id="default-due-time-label"
-              className="text-sm text-surface-700 dark:text-surface-300"
+              className="text-surface-700 dark:text-surface-300 text-sm"
             >
               Default due time
             </p>
             <p
               id="default-due-time-description"
-              className="text-surface-500 text-xs dark:text-surface-400"
+              className="text-surface-500 dark:text-surface-400 text-xs"
             >
               {dueTimeUnavailableReason ?? 'Applied to new tasks with a default due date'}
             </p>
@@ -137,7 +137,7 @@ export const TaskDefaultsSettingsTimeSection = () => {
             disabled={dueTimeUnavailableReason !== null}
             aria-labelledby="default-due-time-label"
             aria-describedby="default-due-time-description"
-            className="shrink-0 rounded-lg border border-transparent bg-surface-100 px-3 py-1 text-sm text-surface-800 outline-hidden transition-colors hover:bg-surface-200 focus:border-primary-ink focus:bg-white disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:bg-surface-100 dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 dark:hover:bg-surface-600"
+            className="bg-surface-100 text-surface-800 hover:bg-surface-200 focus:border-primary-ink disabled:hover:bg-surface-100 dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 dark:hover:bg-surface-600 shrink-0 rounded-lg border border-transparent px-3 py-1 text-sm outline-hidden transition-colors focus:bg-white disabled:cursor-not-allowed disabled:opacity-70"
           >
             {dueTimeUnavailableReason && defaultDueTime === null
               ? dueTimeUnavailableReason

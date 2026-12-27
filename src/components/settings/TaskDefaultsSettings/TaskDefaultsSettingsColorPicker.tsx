@@ -31,7 +31,7 @@ export const TaskDefaultsSettingsColorPicker = ({
 
   return (
     <div className="p-4">
-      <p className="mb-2 font-medium text-surface-500 text-xs dark:text-surface-400">{label}</p>
+      <p className="text-surface-500 dark:text-surface-400 mb-2 text-xs font-medium">{label}</p>
 
       <div className="flex w-full gap-2">
         <button

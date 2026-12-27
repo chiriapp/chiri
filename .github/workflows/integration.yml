@@ -1,47 +1,47 @@
-name: 'Integration'
+name: "Integration"
 
 on:
   workflow_dispatch:
   pull_request:
     paths:
-      - 'flake.lock'
-      - 'flake.nix'
-      - 'nix/**'
-      - 'package.json'
-      - 'pnpm-lock.yaml'
-      - 'pnpm-workspace.yaml'
-      - 'scripts/test-integration-all.sh'
-      - 'src/lib/auth/**'
-      - 'src/lib/caldav/**'
-      - 'src/lib/ical/**'
-      - 'src/lib/push/**'
-      - 'src/lib/store/**'
-      - 'src/tests/integration/**'
-      - 'vitest.config.ts'
-      - '.github/actions/setup-nix-cachix/**'
-      - '.github/workflows/integration.yml'
+      - "flake.lock"
+      - "flake.nix"
+      - "nix/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "scripts/test-integration-all.sh"
+      - "src/lib/auth/**"
+      - "src/lib/caldav/**"
+      - "src/lib/ical/**"
+      - "src/lib/push/**"
+      - "src/lib/store/**"
+      - "src/tests/integration/**"
+      - "vitest.config.ts"
+      - ".github/actions/setup-nix-cachix/**"
+      - ".github/workflows/integration.yml"
   push:
     branches:
       - main
       - master
       - develop
     paths:
-      - 'flake.lock'
-      - 'flake.nix'
-      - 'nix/**'
-      - 'package.json'
-      - 'pnpm-lock.yaml'
-      - 'pnpm-workspace.yaml'
-      - 'scripts/test-integration-all.sh'
-      - 'src/lib/auth/**'
-      - 'src/lib/caldav/**'
-      - 'src/lib/ical/**'
-      - 'src/lib/push/**'
-      - 'src/lib/store/**'
-      - 'src/tests/integration/**'
-      - 'vitest.config.ts'
-      - '.github/actions/setup-nix-cachix/**'
-      - '.github/workflows/integration.yml'
+      - "flake.lock"
+      - "flake.nix"
+      - "nix/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "scripts/test-integration-all.sh"
+      - "src/lib/auth/**"
+      - "src/lib/caldav/**"
+      - "src/lib/ical/**"
+      - "src/lib/push/**"
+      - "src/lib/store/**"
+      - "src/tests/integration/**"
+      - "vitest.config.ts"
+      - ".github/actions/setup-nix-cachix/**"
+      - ".github/workflows/integration.yml"
 
 permissions:
   contents: read

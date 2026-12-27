@@ -37,11 +37,11 @@ export const AppearanceSettings = () => {
 
   return (
     <div className="space-y-4">
-      <h3 className="font-semibold text-base text-surface-800 dark:text-surface-200">Appearance</h3>
+      <h3 className="text-surface-800 dark:text-surface-200 text-base font-semibold">Appearance</h3>
 
-      <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+      <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
         <div className="p-4">
-          <p className="mb-2 font-medium text-surface-500 text-xs dark:text-surface-400">Theme</p>
+          <p className="text-surface-500 dark:text-surface-400 mb-2 text-xs font-medium">Theme</p>
           <div className="flex gap-2">
             {THEME_OPTIONS.map((option) => (
               <button
@@ -58,9 +58,9 @@ export const AppearanceSettings = () => {
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+      <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
         <div className="p-4">
-          <p className="mb-2 font-medium text-surface-500 text-xs dark:text-surface-400">
+          <p className="text-surface-500 dark:text-surface-400 mb-2 text-xs font-medium">
             Color scheme
           </p>
           <ColorSchemeSelect
@@ -71,10 +71,10 @@ export const AppearanceSettings = () => {
           />
         </div>
 
-        <div className="border-surface-300 border-t dark:border-surface-700" />
+        <div className="border-surface-300 dark:border-surface-700 border-t" />
 
         <div className="p-4">
-          <p className="mb-2 font-medium text-surface-500 text-xs dark:text-surface-400">
+          <p className="text-surface-500 dark:text-surface-400 mb-2 text-xs font-medium">
             Accent color
           </p>
 
@@ -89,13 +89,13 @@ export const AppearanceSettings = () => {
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+      <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
         <label className="flex cursor-pointer items-center justify-between gap-4 p-4">
           <div>
-            <p className="text-sm text-surface-700 dark:text-surface-300">
+            <p className="text-surface-700 dark:text-surface-300 text-sm">
               Use accent color for completed task checkboxes
             </p>
-            <p className="text-surface-500 text-xs dark:text-surface-400">
+            <p className="text-surface-500 dark:text-surface-400 text-xs">
               Completed tasks use your selected accent
             </p>
           </div>
@@ -103,18 +103,18 @@ export const AppearanceSettings = () => {
             type="checkbox"
             checked={useAccentColorForCheckboxes}
             onChange={(e) => setUseAccentColorForCheckboxes(e.target.checked)}
-            className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2"
+            className="border-surface-300 focus-visible:ring-primary-ink shrink-0 rounded-sm outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2"
           />
         </label>
 
-        <div className="border-surface-300 border-t dark:border-surface-700" />
+        <div className="border-surface-300 dark:border-surface-700 border-t" />
 
         <label className="flex cursor-pointer items-center justify-between gap-4 p-4">
           <div>
-            <p className="text-sm text-surface-700 dark:text-surface-300">
+            <p className="text-surface-700 dark:text-surface-300 text-sm">
               Show pointer cursor on interactive controls
             </p>
-            <p className="text-surface-500 text-xs dark:text-surface-400">
+            <p className="text-surface-500 dark:text-surface-400 text-xs">
               Buttons, links, menus, and toggles use the hand cursor
             </p>
           </div>
@@ -122,7 +122,7 @@ export const AppearanceSettings = () => {
             type="checkbox"
             checked={showCursorPointers}
             onChange={(e) => setShowCursorPointers(e.target.checked)}
-            className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2"
+            className="border-surface-300 focus-visible:ring-primary-ink shrink-0 rounded-sm outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2"
           />
         </label>
       </div>

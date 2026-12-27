@@ -14,8 +14,8 @@ export const TrayHostWarningBanner = () => {
   }
 
   return (
-    <div className="flex gap-2 rounded-lg border border-semantic-warning/30 bg-semantic-warning/10 p-3">
-      <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-semantic-warning" />
+    <div className="border-semantic-warning/30 bg-semantic-warning/10 flex gap-2 rounded-lg border p-3">
+      <AlertTriangle className="text-semantic-warning mt-0.5 h-4 w-4 shrink-0" />
       <p className="text-semantic-warning text-xs">
         <span className="font-semibold">No system tray host detected.</span> Closing the window will
         quit Chiri instead of hiding it in the background.

@@ -110,14 +110,14 @@ export const ThirdPartyLicensesModal = ({ onClose }: ThirdPartyLicensesModalProp
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h3 className="font-mono font-semibold text-lg text-surface-900 dark:text-surface-100">
+                <h3 className="text-surface-900 dark:text-surface-100 font-mono text-lg font-semibold">
                   {selectedLicense.name}
                 </h3>
-                <span className="text-surface-500 text-xs dark:text-surface-400">
+                <span className="text-surface-500 dark:text-surface-400 text-xs">
                   ({selectedLicense.ecosystem})
                 </span>
               </div>
-              <p className="mt-1 text-sm text-surface-500 dark:text-surface-400">
+              <p className="text-surface-500 dark:text-surface-400 mt-1 text-sm">
                 v{selectedLicense.version} · {selectedLicense.license}
               </p>
             </div>
@@ -132,56 +132,56 @@ export const ThirdPartyLicensesModal = ({ onClose }: ThirdPartyLicensesModalProp
           </div>
 
           {selectedLicenseText ? (
-            <pre className="min-h-0 flex-1 overflow-auto whitespace-pre-wrap rounded-lg bg-surface-100 p-4 font-mono text-surface-700 text-xs dark:bg-surface-900 dark:text-surface-300">
+            <pre className="bg-surface-100 text-surface-700 dark:bg-surface-900 dark:text-surface-300 min-h-0 flex-1 overflow-auto rounded-lg p-4 font-mono text-xs whitespace-pre-wrap">
               {selectedLicenseText}
             </pre>
           ) : (
-            <p className="rounded-lg bg-surface-100 p-4 text-sm text-surface-600 dark:bg-surface-900 dark:text-surface-400">
+            <p className="bg-surface-100 text-surface-600 dark:bg-surface-900 dark:text-surface-400 rounded-lg p-4 text-sm">
               This package declares {selectedLicense.license}, but does not include the full license
               text. Open the upstream project for its license and notices.
             </p>
           )}
         </div>
       ) : !manifest ? (
-        <div className="flex items-center justify-center gap-2 py-12 text-sm text-surface-500 dark:text-surface-400">
+        <div className="text-surface-500 dark:text-surface-400 flex items-center justify-center gap-2 py-12 text-sm">
           <LoadingSpinner className="h-4 w-4" />
           Loading license manifest…
         </div>
       ) : (
         <>
           <div className="relative">
-            <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-surface-500 dark:text-surface-400" />
+            <Search className="text-surface-500 dark:text-surface-400 absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
               placeholder="Search dependencies..."
               aria-label="Search dependencies"
-              className="w-full rounded-lg border border-transparent bg-surface-100 py-2 pr-9 pl-9 text-sm text-surface-800 transition-colors focus:border-primary-ink focus:bg-white focus:outline-hidden dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800"
+              className="bg-surface-100 text-surface-800 focus:border-primary-ink dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 w-full rounded-lg border border-transparent py-2 pr-9 pl-9 text-sm transition-colors focus:bg-white focus:outline-hidden"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
                 aria-label="Clear search"
-                className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-sm p-0.5 text-surface-500 transition-colors hover:text-surface-600 dark:text-surface-400 dark:hover:text-surface-300"
+                className="text-surface-500 hover:text-surface-600 dark:text-surface-400 dark:hover:text-surface-300 absolute top-1/2 right-2.5 -translate-y-1/2 rounded-sm p-0.5 transition-colors"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
             )}
           </div>
 
-          <label className="flex items-center gap-2 text-sm text-surface-700 dark:text-surface-300">
+          <label className="text-surface-700 dark:text-surface-300 flex items-center gap-2 text-sm">
             <input
               type="checkbox"
               checked={onlyDirect}
               onChange={(event) => setOnlyDirect(event.target.checked)}
-              className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2"
+              className="border-surface-300 focus-visible:ring-primary-ink shrink-0 rounded-sm outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2"
             />
             Show direct dependencies only
           </label>
 
-          <div className="divide-y divide-surface-100 overflow-hidden rounded-lg border border-surface-300 dark:divide-surface-700 dark:border-surface-700">
+          <div className="divide-surface-100 border-surface-300 dark:divide-surface-700 dark:border-surface-700 divide-y overflow-hidden rounded-lg border">
             {filteredLicenses.length > 0 ? (
               filteredLicenses.map((license) => (
                 <button
@@ -191,29 +191,29 @@ export const ThirdPartyLicensesModal = ({ onClose }: ThirdPartyLicensesModalProp
                     listScrollTopRef.current = contentRef.current?.scrollTop ?? 0;
                     setSelectedLicense(license);
                   }}
-                  className="group flex w-full items-center gap-2 px-4 py-3 text-left outline-hidden transition-colors hover:bg-surface-100 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:hover:bg-surface-700/60"
+                  className="group hover:bg-surface-100 focus-visible:ring-primary-ink dark:hover:bg-surface-700/60 flex w-full items-center gap-2 px-4 py-3 text-left outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex min-w-0 items-center gap-1">
-                      <p className="truncate font-mono text-sm text-surface-800 dark:text-surface-200">
+                      <p className="text-surface-800 dark:text-surface-200 truncate font-mono text-sm">
                         {license.name}
                       </p>
-                      <span className="shrink-0 text-surface-500 text-xs dark:text-surface-400">
+                      <span className="text-surface-500 dark:text-surface-400 shrink-0 text-xs">
                         ({license.ecosystem})
                       </span>
                     </div>
-                    <p className="mt-0.5 text-surface-500 text-xs dark:text-surface-400">
+                    <p className="text-surface-500 dark:text-surface-400 mt-0.5 text-xs">
                       v{license.version} · {license.license}
                     </p>
                   </div>
                   <ChevronRight
                     aria-hidden="true"
-                    className="h-4 w-4 shrink-0 text-surface-500 dark:text-surface-400"
+                    className="text-surface-500 dark:text-surface-400 h-4 w-4 shrink-0"
                   />
                 </button>
               ))
             ) : (
-              <p className="px-4 py-8 text-center text-sm text-surface-500 dark:text-surface-400">
+              <p className="text-surface-500 dark:text-surface-400 px-4 py-8 text-center text-sm">
                 No dependencies match “{searchQuery}”.
               </p>
             )}

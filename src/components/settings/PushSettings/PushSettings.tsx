@@ -165,11 +165,11 @@ export const PushSettings = () => {
 
   return (
     <div className="space-y-4">
-      <h3 className="font-semibold text-base text-surface-800 dark:text-surface-200">
+      <h3 className="text-surface-800 dark:text-surface-200 text-base font-semibold">
         WebDAV Push
       </h3>
-      <div className="flex gap-2 rounded-lg border border-semantic-info/30 bg-semantic-info/10 px-3 py-2 text-surface-700 text-xs dark:text-surface-300">
-        <Info className="mt-px size-3.5 shrink-0 text-semantic-info" />
+      <div className="border-semantic-info/30 bg-semantic-info/10 text-surface-700 dark:text-surface-300 flex gap-2 rounded-lg border px-3 py-2 text-xs">
+        <Info className="text-semantic-info mt-px size-3.5 shrink-0" />
         <div className="space-y-1">
           <p>
             WebDAV Push allows for near-real-time sync for task updates. There are, however, some
@@ -178,22 +178,22 @@ export const PushSettings = () => {
           <button
             type="button"
             onClick={() => openUrl(WEBDAV_PUSH_DOCS_URL)}
-            className="inline-flex items-center gap-1 font-medium text-semantic-info outline-hidden hover:underline focus-visible:underline"
+            className="text-semantic-info inline-flex items-center gap-1 font-medium outline-hidden hover:underline focus-visible:underline"
           >
             Read WebDAV Push docs
             <ExternalLink className="size-3" />
           </button>
         </div>
       </div>
-      <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+      <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
         <label
           className={`flex items-center justify-between p-4 ${pushGated ? 'cursor-not-allowed opacity-50' : ''}`}
         >
           <div>
-            <p className="text-sm text-surface-700 dark:text-surface-300">
+            <p className="text-surface-700 dark:text-surface-300 text-sm">
               Enable WebDAV Push (experimental)
             </p>
-            <p className="text-surface-500 text-xs dark:text-surface-400">
+            <p className="text-surface-500 dark:text-surface-400 text-xs">
               Use WebDAV Push when a CalDAV server supports it
             </p>
           </div>
@@ -202,34 +202,34 @@ export const PushSettings = () => {
             checked={enablePush}
             disabled={pushGated}
             onChange={(e) => setEnablePush(e.target.checked)}
-            className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2 disabled:cursor-not-allowed"
+            className="border-surface-300 focus-visible:ring-primary-ink shrink-0 rounded-sm outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed"
           />
         </label>
 
         {pushGated && (
-          <div className="mx-4 mb-4 flex gap-2 rounded-lg border border-semantic-warning/30 bg-semantic-warning/10 px-3 py-2 text-surface-700 text-xs dark:text-surface-300">
-            <TriangleAlert className="mt-px size-3.5 shrink-0 text-semantic-warning" />
+          <div className="border-semantic-warning/30 bg-semantic-warning/10 text-surface-700 dark:text-surface-300 mx-4 mb-4 flex gap-2 rounded-lg border px-3 py-2 text-xs">
+            <TriangleAlert className="text-semantic-warning mt-px size-3.5 shrink-0" />
             <span>Add a CalDAV account first to use WebDAV Push.</span>
           </div>
         )}
 
         {enablePush && !pushGated && (
           <>
-            <div className="border-surface-300 border-t dark:border-surface-700" />
+            <div className="border-surface-300 dark:border-surface-700 border-t" />
 
             <div className="flex items-center justify-between p-4">
               <div>
-                <p className="text-sm text-surface-700 dark:text-surface-300">
+                <p className="text-surface-700 dark:text-surface-300 text-sm">
                   Receive push messages via
                 </p>
-                <p className="text-surface-500 text-xs dark:text-surface-400">
+                <p className="text-surface-500 dark:text-surface-400 text-xs">
                   Local receiver for Web Push callbacks
                 </p>
               </div>
               <Select
                 value={pushProvider}
                 onChange={(e) => setPushProvider(e.target.value as PushProviderId)}
-                className="shrink-0 rounded-lg border border-transparent bg-surface-100 text-sm text-surface-800 outline-hidden transition-colors focus:border-primary-ink focus:bg-white dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800"
+                className="bg-surface-100 text-surface-800 focus:border-primary-ink dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 shrink-0 rounded-lg border border-transparent text-sm outline-hidden transition-colors focus:bg-white"
               >
                 <option value={NTFY_DIRECT_PROVIDER_ID}>ntfy</option>
                 <option value={MOZILLA_AUTOPUSH_PROVIDER_ID}>Mozilla Autopush</option>
@@ -241,14 +241,14 @@ export const PushSettings = () => {
 
             {pushProviderConfig.providerId === NTFY_DIRECT_PROVIDER_ID && (
               <>
-                <div className="border-surface-300 border-t dark:border-surface-700" />
+                <div className="border-surface-300 dark:border-surface-700 border-t" />
 
                 <div className="space-y-2 p-4">
                   <div>
-                    <p className="text-sm text-surface-700 dark:text-surface-300">
+                    <p className="text-surface-700 dark:text-surface-300 text-sm">
                       ntfy server URL
                     </p>
-                    <p className="text-surface-500 text-xs dark:text-surface-400">
+                    <p className="text-surface-500 dark:text-surface-400 text-xs">
                       Leave blank to use ntfy.sh
                     </p>
                   </div>
@@ -258,7 +258,7 @@ export const PushSettings = () => {
                     onBlur={commitDraftNtfyServerUrl}
                     onChange={(e) => setDraftNtfyServerUrl(e.target.value)}
                     placeholder={DEFAULT_NTFY_SERVER_URL}
-                    className="w-full rounded-lg border border-transparent bg-surface-100 px-3 py-1.5 text-sm text-surface-800 outline-hidden transition-colors focus:border-primary-ink focus:bg-white dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800"
+                    className="bg-surface-100 text-surface-800 focus:border-primary-ink dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 w-full rounded-lg border border-transparent px-3 py-1.5 text-sm outline-hidden transition-colors focus:bg-white"
                   />
                 </div>
               </>
@@ -266,15 +266,15 @@ export const PushSettings = () => {
 
             {pushProviderConfig.providerId === MOZILLA_AUTOPUSH_PROVIDER_ID && (
               <>
-                <div className="border-surface-300 border-t dark:border-surface-700" />
+                <div className="border-surface-300 dark:border-surface-700 border-t" />
 
                 <div className="space-y-4 p-4">
                   <div className="space-y-2">
                     <div>
-                      <p className="text-sm text-surface-700 dark:text-surface-300">
+                      <p className="text-surface-700 dark:text-surface-300 text-sm">
                         WebSocket URL
                       </p>
-                      <p className="text-surface-500 text-xs dark:text-surface-400">
+                      <p className="text-surface-500 dark:text-surface-400 text-xs">
                         Leave blank to use Mozilla production
                       </p>
                     </div>
@@ -284,14 +284,14 @@ export const PushSettings = () => {
                       onBlur={commitDraftMozillaAutopushWebsocketUrl}
                       onChange={(e) => setDraftMozillaAutopushWebsocketUrl(e.target.value)}
                       placeholder={DEFAULT_MOZILLA_AUTOPUSH_WEBSOCKET_URL}
-                      className="w-full rounded-lg border border-transparent bg-surface-100 px-3 py-1.5 text-sm text-surface-800 outline-hidden transition-colors focus:border-primary-ink focus:bg-white dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800"
+                      className="bg-surface-100 text-surface-800 focus:border-primary-ink dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 w-full rounded-lg border border-transparent px-3 py-1.5 text-sm outline-hidden transition-colors focus:bg-white"
                     />
                   </div>
 
                   <div className="space-y-2">
                     <div>
-                      <p className="text-sm text-surface-700 dark:text-surface-300">Endpoint URL</p>
-                      <p className="text-surface-500 text-xs dark:text-surface-400">
+                      <p className="text-surface-700 dark:text-surface-300 text-sm">Endpoint URL</p>
+                      <p className="text-surface-500 dark:text-surface-400 text-xs">
                         Leave blank to use Mozilla production
                       </p>
                     </div>
@@ -301,7 +301,7 @@ export const PushSettings = () => {
                       onBlur={commitDraftMozillaAutopushEndpointUrl}
                       onChange={(e) => setDraftMozillaAutopushEndpointUrl(e.target.value)}
                       placeholder={DEFAULT_MOZILLA_AUTOPUSH_ENDPOINT_URL}
-                      className="w-full rounded-lg border border-transparent bg-surface-100 px-3 py-1.5 text-sm text-surface-800 outline-hidden transition-colors focus:border-primary-ink focus:bg-white dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800"
+                      className="bg-surface-100 text-surface-800 focus:border-primary-ink dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 w-full rounded-lg border border-transparent px-3 py-1.5 text-sm outline-hidden transition-colors focus:bg-white"
                     />
                   </div>
                 </div>
@@ -312,11 +312,11 @@ export const PushSettings = () => {
       </div>
 
       {enablePush && (
-        <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+        <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
           <div className="flex items-center justify-between gap-4 p-4">
             <div className="min-w-0">
-              <p className="text-sm text-surface-700 dark:text-surface-300">Provider test</p>
-              <p className="text-surface-500 text-xs dark:text-surface-400">
+              <p className="text-surface-700 dark:text-surface-300 text-sm">Provider test</p>
+              <p className="text-surface-500 dark:text-surface-400 text-xs">
                 Check whether Chiri can reach the selected push provider.
               </p>
             </div>
@@ -324,7 +324,7 @@ export const PushSettings = () => {
               type="button"
               onClick={handleTestProvider}
               disabled={providerAvailability.isFetching || isResolvingKUnifiedPush}
-              className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-surface-100 px-3 py-1.5 text-sm text-surface-700 outline-hidden transition-colors hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60 dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600"
+              className="bg-surface-100 text-surface-700 hover:bg-surface-200 focus-visible:ring-primary-ink dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600 inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-1.5 text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60"
             >
               {providerAvailability.isFetching ? (
                 <LoadingSpinner className="h-4 w-4" />
@@ -336,17 +336,17 @@ export const PushSettings = () => {
           </div>
 
           {showProviderResult && (
-            <div className="border-surface-300 border-t px-4 py-3 text-xs dark:border-surface-700">
+            <div className="border-surface-300 dark:border-surface-700 border-t px-4 py-3 text-xs">
               <div className="flex gap-2">
                 {providerChecking ? (
-                  <LoadingSpinner className="mt-px h-4 w-4 text-semantic-info" />
+                  <LoadingSpinner className="text-semantic-info mt-px h-4 w-4" />
                 ) : providerAvailable ? (
-                  <CheckCircle2 className="mt-px size-4 shrink-0 text-semantic-success" />
+                  <CheckCircle2 className="text-semantic-success mt-px size-4 shrink-0" />
                 ) : (
-                  <XCircle className="mt-px size-4 shrink-0 text-semantic-error" />
+                  <XCircle className="text-semantic-error mt-px size-4 shrink-0" />
                 )}
                 <div className="min-w-0 space-y-1">
-                  <p className="font-medium text-surface-700 dark:text-surface-200">
+                  <p className="text-surface-700 dark:text-surface-200 font-medium">
                     {providerStatusLabel} · {providerName}
                   </p>
                   <p className="text-surface-500 dark:text-surface-400">
@@ -373,13 +373,13 @@ export const PushSettings = () => {
       )}
 
       {enablePush && (
-        <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+        <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
           <label className="flex items-center justify-between p-4">
             <div>
-              <p className="text-sm text-surface-700 dark:text-surface-300">
+              <p className="text-surface-700 dark:text-surface-300 text-sm">
                 Require VAPID public key
               </p>
-              <p className="text-surface-500 text-xs dark:text-surface-400">
+              <p className="text-surface-500 dark:text-surface-400 text-xs">
                 Only use WebDAV Push when the server provides a VAPID key
               </p>
             </div>
@@ -387,12 +387,12 @@ export const PushSettings = () => {
               type="checkbox"
               checked={enforceVapid}
               onChange={(e) => setEnforceVapid(e.target.checked)}
-              className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2"
+              className="border-surface-300 focus-visible:ring-primary-ink shrink-0 rounded-sm outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2"
             />
           </label>
 
-          <div className="mx-4 mb-4 flex gap-2 rounded-lg border border-semantic-warning/30 bg-semantic-warning/10 px-3 py-2 text-surface-700 text-xs dark:text-surface-300">
-            <TriangleAlert className="mt-px size-3.5 shrink-0 text-semantic-warning" />
+          <div className="border-semantic-warning/30 bg-semantic-warning/10 text-surface-700 dark:text-surface-300 mx-4 mb-4 flex gap-2 rounded-lg border px-3 py-2 text-xs">
+            <TriangleAlert className="text-semantic-warning mt-px size-3.5 shrink-0" />
             <div className="min-w-0 space-y-1">
               <p>
                 VAPID binds push subscriptions to a specific server, so only that server can send

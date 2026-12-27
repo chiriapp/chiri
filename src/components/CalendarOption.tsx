@@ -34,11 +34,11 @@ export const CalendarOption = ({ cal, isSelected = false, onSelect }: CalendarOp
           <CalIcon className="h-4 w-4 shrink-0" style={{ color: calendarColor }} />
         )}
         <div className="min-w-0 flex-1 text-left">
-          <div className="truncate font-medium text-surface-700 dark:text-surface-300">
+          <div className="text-surface-700 dark:text-surface-300 truncate font-medium">
             {cal.displayName || 'Calendar'}
           </div>
         </div>
-        {isSelected && <Check className="h-4 w-4 shrink-0 text-primary-ink" />}
+        {isSelected && <Check className="text-primary-ink h-4 w-4 shrink-0" />}
       </span>
     </button>
   );

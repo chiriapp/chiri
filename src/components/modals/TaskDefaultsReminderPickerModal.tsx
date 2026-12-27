@@ -32,13 +32,13 @@ export const TaskDefaultsReminderPickerModal = ({
               onSelect(opt.value);
               onClose();
             }}
-            className={`flex w-full items-center gap-3 px-4 py-2.5 text-sm outline-hidden transition-colors focus-visible:bg-surface-50 dark:focus-visible:bg-surface-700 ${
+            className={`focus-visible:bg-surface-50 dark:focus-visible:bg-surface-700 flex w-full items-center gap-3 px-4 py-2.5 text-sm outline-hidden transition-colors ${
               opt.value === editing
-                ? 'bg-surface-100 font-medium text-surface-800 dark:bg-surface-700 dark:text-surface-200'
+                ? 'bg-surface-100 text-surface-800 dark:bg-surface-700 dark:text-surface-200 font-medium'
                 : 'text-surface-700 hover:bg-surface-50 dark:text-surface-300 dark:hover:bg-surface-700'
             }`}
           >
-            <BellRing className="h-4 w-4 shrink-0 text-surface-500 dark:text-surface-400" />
+            <BellRing className="text-surface-500 dark:text-surface-400 h-4 w-4 shrink-0" />
             {opt.label}
           </button>
         ))}

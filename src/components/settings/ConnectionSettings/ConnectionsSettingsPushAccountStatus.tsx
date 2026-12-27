@@ -127,7 +127,7 @@ export const ConnectionsSettingsPushAccountStatus = ({
             onClick={() => setDetailsOpen((open) => !open)}
             aria-haspopup="dialog"
             aria-expanded={detailsOpen}
-            className={`-ml-1.5 inline-flex items-center rounded-md px-1.5 py-0.5 outline-hidden transition-colors hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:hover:bg-surface-700 ${detailsOpen ? 'bg-surface-200 dark:bg-surface-700' : ''} ${toneClass}`}
+            className={`hover:bg-surface-200 focus-visible:ring-primary-ink dark:hover:bg-surface-700 -ml-1.5 inline-flex items-center rounded-md px-1.5 py-0.5 outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset ${detailsOpen ? 'bg-surface-200 dark:bg-surface-700' : ''} ${toneClass}`}
           >
             <span className="inline-flex items-center gap-1.5">
               <WebDAVPushStatusIcon icon={status.icon} />
@@ -156,7 +156,7 @@ export const ConnectionsSettingsPushAccountStatus = ({
                     className="grid grid-cols-[minmax(4.5rem,auto)_1fr] gap-3 rounded-md px-2 py-1.5"
                   >
                     <span className="text-surface-500 dark:text-surface-400">{detail.label}</span>
-                    <span className="min-w-0 text-right text-surface-700 dark:text-surface-200">
+                    <span className="text-surface-700 dark:text-surface-200 min-w-0 text-right">
                       {detail.value}
                     </span>
                   </div>

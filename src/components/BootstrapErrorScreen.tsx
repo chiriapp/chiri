@@ -67,9 +67,9 @@ const ActionCard = ({ title, description, children }: ActionCardProps) => {
   return (
     <section className={`${cardClasses} space-y-3 p-5`}>
       <div className="space-y-2">
-        <h2 className="font-semibold text-surface-900 text-xl dark:text-surface-50">{title}</h2>
+        <h2 className="text-surface-900 dark:text-surface-50 text-xl font-semibold">{title}</h2>
         {descriptionLines.map((line) => (
-          <p key={line} className="text-sm text-surface-600 dark:text-surface-400">
+          <p key={line} className="text-surface-600 dark:text-surface-400 text-sm">
             {line}
           </p>
         ))}
@@ -147,11 +147,11 @@ export const BootstrapErrorScreen = ({
   };
 
   return (
-    <div className="min-h-screen overflow-y-auto bg-white p-6 dark:bg-surface-900">
+    <div className="dark:bg-surface-900 min-h-screen overflow-y-auto bg-white p-6">
       <main className="mx-auto flex min-h-[calc(100vh-3rem)] w-full max-w-2xl flex-col justify-center gap-6 py-10">
         <section className={`${cardClasses} space-y-6 p-6`}>
           <div className="space-y-2">
-            <h1 className="font-bold text-3xl text-surface-900 dark:text-surface-50">
+            <h1 className="text-surface-900 dark:text-surface-50 text-3xl font-bold">
               Something went wrong :(
             </h1>
             <p className="text-surface-600 dark:text-surface-400">
@@ -160,11 +160,11 @@ export const BootstrapErrorScreen = ({
           </div>
 
           <div className="space-y-2">
-            <h2 className="font-semibold text-lg text-surface-900 dark:text-surface-50">
+            <h2 className="text-surface-900 dark:text-surface-50 text-lg font-semibold">
               Error details:
             </h2>
-            <div className="max-h-48 overflow-auto rounded-md border border-surface-200 bg-surface-100 p-4 font-mono text-sm dark:border-surface-700 dark:bg-surface-900">
-              <p className="selectable whitespace-pre-line text-semantic-error">{errorMessage}</p>
+            <div className="border-surface-200 bg-surface-100 dark:border-surface-700 dark:bg-surface-900 max-h-48 overflow-auto rounded-md border p-4 font-mono text-sm">
+              <p className="selectable text-semantic-error whitespace-pre-line">{errorMessage}</p>
             </div>
           </div>
         </section>
@@ -180,17 +180,17 @@ export const BootstrapErrorScreen = ({
         </ActionCard>
 
         <ActionCard title="Recovery">
-          <div className="divide-y divide-surface-200 dark:divide-surface-700">
+          <div className="divide-surface-200 dark:divide-surface-700 divide-y">
             <section className="space-y-3 pb-5">
               <div className="space-y-1.5">
-                <h3 className="font-semibold text-base text-surface-900 dark:text-surface-50">
+                <h3 className="text-surface-900 dark:text-surface-50 text-base font-semibold">
                   Reset Preferences
                 </h3>
                 <p
                   className={
                     confirmResetPrefs
-                      ? 'font-semibold text-semantic-warning text-sm'
-                      : 'text-sm text-surface-600 dark:text-surface-400'
+                      ? 'text-semantic-warning text-sm font-semibold'
+                      : 'text-surface-600 dark:text-surface-400 text-sm'
                   }
                 >
                   {confirmResetPrefs
@@ -246,14 +246,14 @@ export const BootstrapErrorScreen = ({
 
             <section className="space-y-3 pt-5">
               <div className="space-y-1.5">
-                <h3 className="font-semibold text-base text-surface-900 dark:text-surface-50">
+                <h3 className="text-surface-900 dark:text-surface-50 text-base font-semibold">
                   Reset Database
                 </h3>
                 <p
                   className={
                     confirmResetDatabase
-                      ? 'font-semibold text-semantic-error text-sm'
-                      : 'text-sm text-surface-600 dark:text-surface-400'
+                      ? 'text-semantic-error text-sm font-semibold'
+                      : 'text-surface-600 dark:text-surface-400 text-sm'
                   }
                 >
                   {confirmResetDatabase

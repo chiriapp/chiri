@@ -40,15 +40,15 @@ export const TaskGroupHeader = ({
         type="button"
         onClick={onToggleCollapsed}
         aria-expanded={!isCollapsed}
-        className="flex min-w-0 flex-1 items-center gap-2 rounded px-1 text-left outline-hidden hover:text-surface-900 focus-visible:ring-2 focus-visible:ring-primary-ink dark:hover:text-surface-100"
+        className="hover:text-surface-900 focus-visible:ring-primary-ink dark:hover:text-surface-100 flex min-w-0 flex-1 items-center gap-2 rounded px-1 text-left outline-hidden focus-visible:ring-2"
       >
         <ChevronDown
-          className={`h-4 w-4 shrink-0 text-surface-500 transition-transform dark:text-surface-400 ${isCollapsed ? '-rotate-90' : ''}`}
+          className={`text-surface-500 dark:text-surface-400 h-4 w-4 shrink-0 transition-transform ${isCollapsed ? '-rotate-90' : ''}`}
         />
-        <span className="truncate font-medium text-sm text-surface-600 dark:text-surface-400">
+        <span className="text-surface-600 dark:text-surface-400 truncate text-sm font-medium">
           {group.label}
         </span>
-        <span className="shrink-0 text-surface-500 text-xs dark:text-surface-500">
+        <span className="text-surface-500 dark:text-surface-500 shrink-0 text-xs">
           {taskCount} {pluralize(taskCount, 'task')}
         </span>
       </button>
@@ -58,7 +58,7 @@ export const TaskGroupHeader = ({
             type="button"
             onClick={handleCalendarFilterClick}
             aria-label={`Go to ${group.label}`}
-            className="flex size-7 shrink-0 items-center justify-center rounded text-surface-500 opacity-0 outline-hidden transition-opacity hover:bg-surface-100 hover:text-surface-700 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset group-hover:opacity-100 dark:text-surface-400 dark:hover:bg-surface-700 dark:hover:text-surface-200"
+            className="text-surface-500 hover:bg-surface-100 hover:text-surface-700 focus-visible:ring-primary-ink dark:text-surface-400 dark:hover:bg-surface-700 dark:hover:text-surface-200 flex size-7 shrink-0 items-center justify-center rounded opacity-0 outline-hidden transition-opacity group-hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-inset"
           >
             <CalendarSearch className="h-3.5 w-3.5" />
           </button>

@@ -87,7 +87,7 @@ export const TaskEditorTitle = ({
     <div>
       <label
         htmlFor={readOnly ? undefined : 'task-title'}
-        className="mb-2 flex items-center gap-2 font-medium text-sm text-surface-600 dark:text-surface-400"
+        className="text-surface-600 dark:text-surface-400 mb-2 flex items-center gap-2 text-sm font-medium"
       >
         <Type className="h-4 w-4" />
         Title
@@ -105,10 +105,10 @@ export const TaskEditorTitle = ({
             titleRef.current.focus();
           }
         }}
-        className={`flex items-start gap-3 rounded-lg border border-transparent bg-surface-100 px-3 py-3 transition-colors dark:bg-surface-800 ${
+        className={`bg-surface-100 dark:bg-surface-800 flex items-start gap-3 rounded-lg border border-transparent px-3 py-3 transition-colors ${
           readOnly
             ? 'cursor-not-allowed'
-            : 'cursor-text focus-within:border-primary-ink focus-within:bg-white dark:focus-within:bg-surface-800'
+            : 'focus-within:border-primary-ink dark:focus-within:bg-surface-800 cursor-text focus-within:bg-white'
         }`}
       >
         <button
@@ -116,7 +116,7 @@ export const TaskEditorTitle = ({
           onClick={handleCheckboxClick}
           disabled={readOnly}
           aria-label={getCheckboxAriaLabel(task, readOnly)}
-          className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 outline-hidden transition-all focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2 disabled:cursor-not-allowed dark:ring-offset-surface-800 ${checkboxStateClass}
+          className={`focus-visible:ring-primary-ink dark:ring-offset-surface-800 flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 outline-hidden transition-all focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed ${checkboxStateClass}
           `}
         >
           {task.status === 'completed' && (
@@ -127,14 +127,14 @@ export const TaskEditorTitle = ({
             />
           )}
           {task.status === 'cancelled' && (
-            <X className="h-4 w-4 text-primary-contrast" strokeWidth={3} />
+            <X className="text-primary-contrast h-4 w-4" strokeWidth={3} />
           )}
           {task.status === 'in-process' && (
-            <Minus className="h-4 w-4 dark:text-primary-contrast" strokeWidth={3} />
+            <Minus className="dark:text-primary-contrast h-4 w-4" strokeWidth={3} />
           )}
         </button>
         {readOnly ? (
-          <div className="selectable flex-1 cursor-not-allowed whitespace-pre-wrap font-medium text-sm text-surface-700 dark:text-surface-300">
+          <div className="selectable text-surface-700 dark:text-surface-300 flex-1 cursor-not-allowed text-sm font-medium whitespace-pre-wrap">
             {pendingTitle || (
               <span className="text-surface-500 dark:text-surface-500">
                 {task.parentUid ? 'Untitled subtask' : 'Untitled task'}
@@ -149,7 +149,7 @@ export const TaskEditorTitle = ({
             onChange={handleTitleChange}
             placeholder={task.parentUid ? 'Subtask title...' : 'Task title...'}
             rows={1}
-            className="w-full flex-1 resize-none overflow-hidden border-0 bg-transparent p-0 font-medium text-sm text-surface-700 focus:outline-hidden focus:ring-0 dark:text-surface-300"
+            className="text-surface-700 dark:text-surface-300 w-full flex-1 resize-none overflow-hidden border-0 bg-transparent p-0 text-sm font-medium focus:ring-0 focus:outline-hidden"
           />
         )}
       </div>

@@ -79,10 +79,10 @@ export const ServerTypePickerStep = ({ onSelect }: ServerTypePickerStepProps) =>
               {category.icon}
             </div>
             <div>
-              <h3 className="font-semibold text-sm text-surface-800 leading-tight dark:text-surface-200">
+              <h3 className="text-surface-800 dark:text-surface-200 text-sm leading-tight font-semibold">
                 {category.title}
               </h3>
-              <p className="text-surface-700 text-xs leading-tight dark:text-surface-400">
+              <p className="text-surface-700 dark:text-surface-400 text-xs leading-tight">
                 {category.subtitle}
               </p>
             </div>
@@ -94,14 +94,14 @@ export const ServerTypePickerStep = ({ onSelect }: ServerTypePickerStepProps) =>
                 key={server.value}
                 type="button"
                 onClick={() => onSelect(server.value)}
-                className="group flex items-center justify-between gap-2 rounded-lg border border-surface-200 bg-surface-50 px-3 py-2.5 text-left outline-none transition-colors hover:border-surface-300 hover:bg-surface-100 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:border-surface-600 dark:bg-surface-700/50 dark:hover:border-surface-500 dark:hover:bg-surface-700"
+                className="group border-surface-200 bg-surface-50 hover:border-surface-300 hover:bg-surface-100 focus-visible:ring-primary-ink dark:border-surface-600 dark:bg-surface-700/50 dark:hover:border-surface-500 dark:hover:bg-surface-700 flex items-center justify-between gap-2 rounded-lg border px-3 py-2.5 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset"
               >
                 <div className="min-w-0">
-                  <div className="truncate font-medium text-sm text-surface-800 dark:text-surface-200">
+                  <div className="text-surface-800 dark:text-surface-200 truncate text-sm font-medium">
                     {server.label}
                   </div>
                 </div>
-                <ArrowRight className="size-3.5 shrink-0 text-surface-300 transition-colors group-hover:text-primary-ink dark:text-surface-500 dark:group-hover:text-primary-400" />
+                <ArrowRight className="text-surface-300 group-hover:text-primary-ink dark:text-surface-500 dark:group-hover:text-primary-400 size-3.5 shrink-0 transition-colors" />
               </button>
             ))}
           </div>

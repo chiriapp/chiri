@@ -24,8 +24,8 @@ export const TaskEditorHeader = ({
   onDeletePermanently,
 }: TaskEditorHeaderProps) => {
   return (
-    <div className="flex items-center justify-between border-surface-200 border-b p-4 dark:border-surface-700">
-      <h2 className="font-semibold text-lg text-surface-800 dark:text-surface-200">
+    <div className="border-surface-200 dark:border-surface-700 flex items-center justify-between border-b p-4">
+      <h2 className="text-surface-800 dark:text-surface-200 text-lg font-semibold">
         {isDeleted ? 'Recently deleted' : isSubtask ? 'Edit subtask' : 'Edit task'}
       </h2>
       <div className="flex items-center gap-2">
@@ -33,7 +33,7 @@ export const TaskEditorHeader = ({
           <button
             type="button"
             onClick={onExport}
-            className="rounded-lg p-2 text-surface-500 outline-hidden transition-colors hover:bg-surface-100 hover:text-surface-700 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:hover:bg-surface-800 dark:hover:text-surface-300"
+            className="text-surface-500 hover:bg-surface-100 hover:text-surface-700 focus-visible:ring-primary-ink dark:hover:bg-surface-800 dark:hover:text-surface-300 rounded-lg p-2 outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset"
             aria-label="Export task"
           >
             <Share2 className="h-5 w-5" />
@@ -46,7 +46,7 @@ export const TaskEditorHeader = ({
               <button
                 type="button"
                 onClick={onRestore}
-                className="rounded-lg p-2 text-surface-500 outline-hidden transition-colors hover:bg-surface-100 hover:text-surface-700 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:hover:bg-surface-800 dark:hover:text-surface-300"
+                className="text-surface-500 hover:bg-surface-100 hover:text-surface-700 focus-visible:ring-primary-ink dark:hover:bg-surface-800 dark:hover:text-surface-300 rounded-lg p-2 outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset"
                 aria-label="Restore task"
               >
                 <RotateCcw className="h-5 w-5" />
@@ -57,7 +57,7 @@ export const TaskEditorHeader = ({
               <button
                 type="button"
                 onClick={onDeletePermanently}
-                className="rounded-lg p-2 text-surface-500 outline-hidden transition-colors hover:bg-semantic-error/10 hover:text-semantic-error focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset"
+                className="text-surface-500 hover:bg-semantic-error/10 hover:text-semantic-error focus-visible:ring-primary-ink rounded-lg p-2 outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset"
                 aria-label="Delete task permanently"
               >
                 <Trash2 className="h-5 w-5" />
@@ -69,7 +69,7 @@ export const TaskEditorHeader = ({
             <button
               type="button"
               onClick={onDelete}
-              className="rounded-lg p-2 text-surface-500 outline-hidden transition-colors hover:bg-semantic-error/10 hover:text-semantic-error focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset"
+              className="text-surface-500 hover:bg-semantic-error/10 hover:text-semantic-error focus-visible:ring-primary-ink rounded-lg p-2 outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset"
               aria-label="Delete task"
             >
               <Trash2 className="h-5 w-5" />
@@ -81,7 +81,7 @@ export const TaskEditorHeader = ({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-2 text-surface-500 outline-hidden transition-colors hover:bg-surface-100 hover:text-surface-700 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:hover:bg-surface-800 dark:hover:text-surface-300"
+            className="text-surface-500 hover:bg-surface-100 hover:text-surface-700 focus-visible:ring-primary-ink dark:hover:bg-surface-800 dark:hover:text-surface-300 rounded-lg p-2 outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset"
             aria-label="Close editor"
           >
             <X className="h-5 w-5" />

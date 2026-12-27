@@ -41,7 +41,7 @@ export const TaskEditorURL = ({ task, readOnly = false }: URLProps) => {
       <div className="mb-2 flex items-center justify-between">
         <label
           htmlFor={readOnly ? undefined : 'task-url'}
-          className="flex items-center gap-2 font-medium text-sm text-surface-600 dark:text-surface-400"
+          className="text-surface-600 dark:text-surface-400 flex items-center gap-2 text-sm font-medium"
         >
           <Link className="h-4 w-4" />
           URL
@@ -50,7 +50,7 @@ export const TaskEditorURL = ({ task, readOnly = false }: URLProps) => {
           <button
             type="button"
             onClick={() => openUrl(pendingUrl)}
-            className="flex items-center gap-1 rounded-sm text-primary-ink text-xs outline-hidden transition-colors hover:text-primary-ink focus-visible:ring-2 focus-visible:ring-primary-ink dark:hover:text-primary-300"
+            className="text-primary-ink hover:text-primary-ink focus-visible:ring-primary-ink dark:hover:text-primary-300 flex items-center gap-1 rounded-sm text-xs outline-hidden transition-colors focus-visible:ring-2"
             aria-label="Open URL in browser"
           >
             <ExternalLink className="h-3.5 w-3.5" />
@@ -60,7 +60,7 @@ export const TaskEditorURL = ({ task, readOnly = false }: URLProps) => {
       </div>
       {readOnly ? (
         pendingUrl ? (
-          <div className="wrap-break-word selectable w-full cursor-not-allowed whitespace-pre-wrap rounded-lg border border-transparent bg-surface-100 px-3 py-2.5 text-sm text-surface-700 dark:bg-surface-800 dark:text-surface-300">
+          <div className="selectable bg-surface-100 text-surface-700 dark:bg-surface-800 dark:text-surface-300 w-full cursor-not-allowed rounded-lg border border-transparent px-3 py-2.5 text-sm wrap-break-word whitespace-pre-wrap">
             {pendingUrl}
           </div>
         ) : (
@@ -76,7 +76,7 @@ export const TaskEditorURL = ({ task, readOnly = false }: URLProps) => {
           onChange={handleUrlChange}
           placeholder="https://example.com"
           rows={1}
-          className="max-h-24 w-full resize-none overflow-hidden rounded-lg border border-transparent bg-surface-100 px-3 py-2.5 text-sm text-surface-700 transition-colors focus:border-primary-ink focus:bg-white focus:outline-hidden dark:bg-surface-800 dark:text-surface-300 dark:focus:bg-surface-800"
+          className="bg-surface-100 text-surface-700 focus:border-primary-ink dark:bg-surface-800 dark:text-surface-300 dark:focus:bg-surface-800 max-h-24 w-full resize-none overflow-hidden rounded-lg border border-transparent px-3 py-2.5 text-sm transition-colors focus:bg-white focus:outline-hidden"
         />
       )}
     </div>

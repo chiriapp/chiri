@@ -128,13 +128,13 @@ export const NotificationSettingsSortableAction = ({
   };
 
   return (
-    <div ref={setNodeRef} style={style} className="bg-white dark:bg-surface-800">
-      {showBorder && <div className="border-surface-300 border-t dark:border-surface-700" />}
+    <div ref={setNodeRef} style={style} className="dark:bg-surface-800 bg-white">
+      {showBorder && <div className="border-surface-300 dark:border-surface-700 border-t" />}
       <div className="flex items-center justify-between gap-4 p-4">
         <button
           type="button"
           disabled={disabled}
-          className={`shrink-0 rounded-sm text-surface-500 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink dark:text-surface-500 ${disabled ? 'cursor-not-allowed' : 'cursor-grab active:cursor-grabbing'}`}
+          className={`text-surface-500 focus-visible:ring-primary-ink dark:text-surface-500 shrink-0 rounded-sm outline-hidden focus-visible:ring-2 ${disabled ? 'cursor-not-allowed' : 'cursor-grab active:cursor-grabbing'}`}
           aria-label={`Reorder ${action.label}`}
           {...attributes}
           {...listeners}
@@ -145,10 +145,10 @@ export const NotificationSettingsSortableAction = ({
           htmlFor={toggleId}
           className={`flex min-w-0 flex-1 items-center gap-3 ${disabled ? 'cursor-not-allowed' : 'cursor-pointer'}`}
         >
-          <span className="shrink-0 text-surface-500 dark:text-surface-500">{action.icon}</span>
+          <span className="text-surface-500 dark:text-surface-500 shrink-0">{action.icon}</span>
           <div className="min-w-0">
-            <p className="text-sm text-surface-700 dark:text-surface-300">{action.label}</p>
-            <p className="text-surface-500 text-xs dark:text-surface-400">{action.description}</p>
+            <p className="text-surface-700 dark:text-surface-300 text-sm">{action.label}</p>
+            <p className="text-surface-500 dark:text-surface-400 text-xs">{action.description}</p>
           </div>
         </label>
         <input
@@ -157,24 +157,24 @@ export const NotificationSettingsSortableAction = ({
           checked={checked}
           onChange={(e) => onToggle(action.key, e.target.checked)}
           disabled={disabled}
-          className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2 disabled:cursor-not-allowed"
+          className="border-surface-300 focus-visible:ring-primary-ink shrink-0 rounded-sm outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed"
         />
       </div>
       {isSnooze && checked && !isOverlay && (
         <div className="px-4 pb-3">
-          <div className="border-surface-300 border-l-2 pl-4 dark:border-surface-600">
+          <div className="border-surface-300 dark:border-surface-600 border-l-2 pl-4">
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <div className="min-w-0">
-                  <p className="text-sm text-surface-700 dark:text-surface-300">Snooze durations</p>
-                  <p className="text-surface-500 text-xs dark:text-surface-400">
+                  <p className="text-surface-700 dark:text-surface-300 text-sm">Snooze durations</p>
+                  <p className="text-surface-500 dark:text-surface-400 text-xs">
                     Remind again after each duration. Each duration can be up to 1 year.
                   </p>
                 </div>
               </div>
               {snoozeDurations?.length === 0 && (
-                <div className="flex gap-2 rounded-lg border border-semantic-warning/30 bg-semantic-warning/10 px-3 py-2 text-surface-700 text-xs dark:text-surface-300">
-                  <TriangleAlert className="mt-px size-3.5 shrink-0 text-semantic-warning" />
+                <div className="border-semantic-warning/30 bg-semantic-warning/10 text-surface-700 dark:text-surface-300 flex gap-2 rounded-lg border px-3 py-2 text-xs">
+                  <TriangleAlert className="text-semantic-warning mt-px size-3.5 shrink-0" />
                   <span>
                     Snooze is disabled as a notification action until you add at least one duration.
                   </span>
@@ -207,7 +207,7 @@ export const NotificationSettingsSortableAction = ({
                 type="button"
                 onClick={addSnoozeDuration}
                 disabled={disabled || !canAddSnoozeDuration}
-                className="text-primary-ink text-sm hover:text-primary-ink disabled:cursor-not-allowed dark:text-primary-400 dark:hover:text-primary-300"
+                className="text-primary-ink hover:text-primary-ink dark:text-primary-400 dark:hover:text-primary-300 text-sm disabled:cursor-not-allowed"
               >
                 + Add duration
               </button>

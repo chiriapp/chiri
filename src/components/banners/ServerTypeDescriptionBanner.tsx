@@ -11,8 +11,8 @@ export const ServerTypeDescriptionBanner = ({ serverType }: ServerTypeDescriptio
   if (!option?.description) return null;
 
   return (
-    <div className="flex items-start gap-2 rounded-lg border border-semantic-info/30 bg-semantic-info/10 p-3 text-surface-700 text-xs dark:text-surface-300">
-      <Info className="mt-px size-3.5 shrink-0 text-semantic-info" />
+    <div className="border-semantic-info/30 bg-semantic-info/10 text-surface-700 dark:text-surface-300 flex items-start gap-2 rounded-lg border p-3 text-xs">
+      <Info className="text-semantic-info mt-px size-3.5 shrink-0" />
       <div className="min-w-0">
         <span className="block">{option.description}</span>
         {option.homepageUrl && (

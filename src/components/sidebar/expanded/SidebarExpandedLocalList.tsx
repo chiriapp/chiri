@@ -66,7 +66,7 @@ export const SidebarExpandedLocalList = ({
                 onClick={() => {
                   setShowSortMenu((v) => !v);
                 }}
-                className={`flex h-9 w-8 shrink-0 items-center justify-center rounded-lg outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset ${
+                className={`focus-visible:ring-primary-ink flex h-9 w-8 shrink-0 items-center justify-center rounded-lg outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset ${
                   showSortMenu
                     ? 'bg-surface-300 text-surface-700 dark:bg-surface-600 dark:text-surface-200'
                     : `text-surface-500 dark:text-surface-400 ${!isAnyModalOpen ? 'hover:bg-surface-300 hover:text-surface-700 dark:hover:bg-surface-600 dark:hover:text-surface-300' : ''}`
@@ -82,7 +82,7 @@ export const SidebarExpandedLocalList = ({
                 onClick={() => {
                   onAddCalendar();
                 }}
-                className={`flex h-9 w-8 shrink-0 items-center justify-center rounded-lg ${!isAnyModalOpen ? 'hover:bg-surface-300 hover:text-surface-700 dark:hover:bg-surface-600 dark:hover:text-surface-300' : ''} text-surface-500 outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:text-surface-400`}
+                className={`flex h-9 w-8 shrink-0 items-center justify-center rounded-lg ${!isAnyModalOpen ? 'hover:bg-surface-300 hover:text-surface-700 dark:hover:bg-surface-600 dark:hover:text-surface-300' : ''} text-surface-500 focus-visible:ring-primary-ink dark:text-surface-400 outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset`}
               >
                 <Plus className="h-4 w-4" />
               </button>

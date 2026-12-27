@@ -45,13 +45,13 @@ export const TaskEditorCalendar = ({
       <div>
         <div
           id="task-calendar-label"
-          className="mb-2 flex items-center gap-2 font-medium text-sm text-surface-600 dark:text-surface-400"
+          className="text-surface-600 dark:text-surface-400 mb-2 flex items-center gap-2 text-sm font-medium"
         >
           <FolderSync className="h-4 w-4" />
           Calendar
         </div>
         {accountLabel || calendarLabel ? (
-          <div className="flex w-full cursor-not-allowed items-center gap-3 rounded-lg border border-transparent bg-surface-100 px-3 py-2 text-left text-sm dark:bg-surface-800">
+          <div className="bg-surface-100 dark:bg-surface-800 flex w-full cursor-not-allowed items-center gap-3 rounded-lg border border-transparent px-3 py-2 text-left text-sm">
             {currentCalendar?.emoji ? (
               <span
                 className="shrink-0 text-lg leading-none opacity-60"
@@ -66,11 +66,11 @@ export const TaskEditorCalendar = ({
               />
             )}
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-surface-700 dark:text-surface-300">
+              <span className="text-surface-700 dark:text-surface-300 block truncate">
                 {calendarLabel || accountLabel}
               </span>
               {calendarLabel && accountLabel && (
-                <span className="block truncate text-surface-500 text-xs dark:text-surface-400">
+                <span className="text-surface-500 dark:text-surface-400 block truncate text-xs">
                   {accountLabel}
                 </span>
               )}
@@ -88,7 +88,7 @@ export const TaskEditorCalendar = ({
   return (
     <div>
       <div
-        className="mb-2 flex items-center gap-2 font-medium text-sm text-surface-600 dark:text-surface-400"
+        className="text-surface-600 dark:text-surface-400 mb-2 flex items-center gap-2 text-sm font-medium"
         id="task-calendar-label"
       >
         <FolderSync className="h-4 w-4" />
@@ -101,7 +101,7 @@ export const TaskEditorCalendar = ({
             type="button"
             onClick={onOpenMoveCalendar}
             aria-labelledby="task-calendar-label"
-            className="flex w-full items-center gap-3 rounded-lg border border-transparent bg-surface-100 px-3 py-2 text-left text-sm transition-colors hover:border-surface-300 focus:border-primary-ink focus:bg-white focus:outline-hidden dark:bg-surface-800 dark:focus:bg-surface-800 dark:hover:border-surface-500"
+            className="bg-surface-100 hover:border-surface-300 focus:border-primary-ink dark:bg-surface-800 dark:focus:bg-surface-800 dark:hover:border-surface-500 flex w-full items-center gap-3 rounded-lg border border-transparent px-3 py-2 text-left text-sm transition-colors focus:bg-white focus:outline-hidden"
           >
             {currentCalendar?.emoji ? (
               <span
@@ -117,19 +117,19 @@ export const TaskEditorCalendar = ({
               />
             )}
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-surface-700 dark:text-surface-300">
+              <span className="text-surface-700 dark:text-surface-300 block truncate">
                 {calendarLabel || 'Select a calendar...'}
               </span>
               {accountLabel && (
-                <span className="block truncate text-surface-500 text-xs dark:text-surface-400">
+                <span className="text-surface-500 dark:text-surface-400 block truncate text-xs">
                   {accountLabel}
                 </span>
               )}
             </span>
           </button>
           {task.parentUid && (
-            <div className="mt-3 flex items-start gap-2 rounded-lg border border-semantic-warning/30 bg-semantic-warning/10 px-3 py-2 text-sm text-surface-700 dark:text-surface-300">
-              <AlertTriangle className="mt-0.5 size-4 shrink-0 text-semantic-warning" />
+            <div className="border-semantic-warning/30 bg-semantic-warning/10 text-surface-700 dark:text-surface-300 mt-3 flex items-start gap-2 rounded-lg border px-3 py-2 text-sm">
+              <AlertTriangle className="text-semantic-warning mt-0.5 size-4 shrink-0" />
               <span>Changing the calendar will convert this subtask to a regular task.</span>
             </div>
           )}

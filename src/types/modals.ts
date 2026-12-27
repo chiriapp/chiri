@@ -57,8 +57,7 @@ export interface AppModalActions {
 export type AppModals = AppModalState & AppModalActions;
 
 export type SidebarExportTarget =
-  | { type: 'calendar'; calendarId: string }
-  | { type: 'account'; accountId: string };
+  { type: 'calendar'; calendarId: string } | { type: 'account'; accountId: string };
 
 export interface SidebarModalState {
   showAccountModal: boolean;

@@ -93,8 +93,8 @@ export const openMacNotificationSettings = async () => {
 };
 
 export const MacNotificationTemporaryTip = () => (
-  <div className="flex items-start gap-2 rounded-lg border border-semantic-info/30 bg-semantic-info/10 px-3 py-2 text-surface-700 text-xs dark:text-surface-300">
-    <Info className="mt-px size-3.5 shrink-0 text-semantic-info" aria-hidden="true" />
+  <div className="border-semantic-info/30 bg-semantic-info/10 text-surface-700 dark:text-surface-300 flex items-start gap-2 rounded-lg border px-3 py-2 text-xs">
+    <Info className="text-semantic-info mt-px size-3.5 shrink-0" aria-hidden="true" />
     <p>
       Tip: Chiri's macOS alert style is set to Temporary. For task reminders, consider choosing{' '}
       <span className="font-medium">Persistent</span> so they stay visible until dismissed.

@@ -101,7 +101,7 @@ export const ColorSwatchPicker = ({
       })}
 
       <div className="flex h-8 shrink-0 items-center gap-3">
-        {options.length > 0 && <div className="h-8 w-px bg-surface-200 dark:bg-surface-700" />}
+        {options.length > 0 && <div className="bg-surface-200 dark:bg-surface-700 h-8 w-px" />}
 
         <label title="Custom color" className="relative size-8 shrink-0 cursor-pointer">
           <input

@@ -26,9 +26,9 @@ export const SidebarExpandedAccountItemDisconnectedIndicator = ({
     <Tooltip content={label} position="top">
       <span className="flex h-4 w-4 shrink-0 items-center justify-center">
         {status === 'disconnected' ? (
-          <CloudOff className="h-3.5 w-3.5 text-semantic-warning" />
+          <CloudOff className="text-semantic-warning h-3.5 w-3.5" />
         ) : (
-          <LoadingSpinner className="h-3.5 w-3.5 text-surface-400" />
+          <LoadingSpinner className="text-surface-400 h-3.5 w-3.5" />
         )}
       </span>
     </Tooltip>

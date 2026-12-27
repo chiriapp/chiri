@@ -1,14 +1,7 @@
 import type { DateFormat, StartOfWeek, TimeFormat } from '$types/settings/categories/region';
 
 export type InstallType =
-  | 'appimage'
-  | 'nix'
-  | 'aur'
-  | 'copr'
-  | 'flatpak'
-  | 'homebrew'
-  | 'scoop'
-  | 'standard';
+  'appimage' | 'nix' | 'aur' | 'copr' | 'flatpak' | 'homebrew' | 'scoop' | 'standard';
 
 export interface SystemRegionPreferences {
   locale: string | null;

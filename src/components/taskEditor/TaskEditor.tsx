@@ -115,7 +115,7 @@ export const TaskEditor = ({ task, onOpenNotificationSettings }: TaskEditorProps
 
   return (
     <>
-      <div className="flex h-full flex-col bg-white dark:bg-surface-900" ref={editorContainerRef}>
+      <div className="dark:bg-surface-900 flex h-full flex-col bg-white" ref={editorContainerRef}>
         <TaskEditorHeader
           onExport={modals.openExportModal}
           onDelete={actions.handleDelete}

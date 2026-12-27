@@ -30,7 +30,7 @@ export const StartupWindowStep = ({
   onEnableSystemTrayChange,
 }: StartupWindowStepProps) => (
   <div className="flex flex-col gap-5">
-    <section className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+    <section className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
       <ToggleRow
         icon={<PanelTop className="h-4 w-4" />}
         label="Enable system tray"
@@ -38,7 +38,7 @@ export const StartupWindowStep = ({
         checked={enableSystemTray}
         onChange={onEnableSystemTrayChange}
       />
-      <div className="border-surface-300 border-t dark:border-surface-700" />
+      <div className="border-surface-300 dark:border-surface-700 border-t" />
       <ToggleRow
         icon={
           autostartEnabled === null || autostartPending ? (
@@ -55,7 +55,7 @@ export const StartupWindowStep = ({
       />
       {autostartEnabled === true && (
         <div className="px-4 pb-4">
-          <div className="border-surface-300 border-l-2 pl-4 dark:border-surface-600">
+          <div className="border-surface-300 dark:border-surface-600 border-l-2 pl-4">
             <ToggleRow
               nested
               icon={<LogIn className="h-4 w-4" />}
@@ -71,8 +71,8 @@ export const StartupWindowStep = ({
     </section>
 
     {autostartError && (
-      <div className="flex gap-2 rounded-lg border border-semantic-error/30 bg-semantic-error/10 px-3 py-2 text-xs">
-        <AlertTriangle className="mt-px size-3.5 shrink-0 text-semantic-error" />
+      <div className="border-semantic-error/30 bg-semantic-error/10 flex gap-2 rounded-lg border px-3 py-2 text-xs">
+        <AlertTriangle className="text-semantic-error mt-px size-3.5 shrink-0" />
         <p className="text-semantic-error">{autostartError}</p>
       </div>
     )}

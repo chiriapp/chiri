@@ -25,12 +25,12 @@ export const ToggleRow = ({
         disabled ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'
       }`}
     >
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-100 text-surface-700 dark:bg-surface-700 dark:text-surface-200">
+      <span className="bg-surface-100 text-surface-700 dark:bg-surface-700 dark:text-surface-200 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg">
         {icon}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-sm text-surface-700 dark:text-surface-300">{label}</span>
-        <span className="mt-0.5 block text-surface-500 text-xs leading-4 dark:text-surface-400">
+        <span className="text-surface-700 dark:text-surface-300 block text-sm">{label}</span>
+        <span className="text-surface-500 dark:text-surface-400 mt-0.5 block text-xs leading-4">
           {description}
         </span>
       </span>
@@ -39,7 +39,7 @@ export const ToggleRow = ({
         checked={checked}
         disabled={disabled}
         onChange={(event) => onChange(event.target.checked)}
-        className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+        className="border-surface-300 focus-visible:ring-primary-ink shrink-0 rounded-sm outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
       />
     </label>
   );

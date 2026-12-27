@@ -27,7 +27,7 @@ const SyncEmptyState = ({ hasCalDAVAccounts }: { hasCalDAVAccounts: boolean }) =
         }`}
       />
       <div className="min-w-0 space-y-1">
-        <p className="font-medium text-surface-700 dark:text-surface-200">
+        <p className="text-surface-700 dark:text-surface-200 font-medium">
           {hasCalDAVAccounts ? 'Not synced yet' : 'Sync unavailable'}
         </p>
         <p className="text-surface-500 dark:text-surface-400">
@@ -78,15 +78,15 @@ export const SyncSettings = () => {
 
   return (
     <div className="space-y-4">
-      <h3 className="font-semibold text-base text-surface-800 dark:text-surface-200">Sync</h3>
+      <h3 className="text-surface-800 dark:text-surface-200 text-base font-semibold">Sync</h3>
 
       <section className="space-y-2">
-        <h4 className="font-semibold text-sm text-surface-700 dark:text-surface-300">Status</h4>
-        <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+        <h4 className="text-surface-700 dark:text-surface-300 text-sm font-semibold">Status</h4>
+        <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
           <div className="flex items-center justify-between gap-4 p-4">
             <div className="min-w-0">
-              <p className="text-sm text-surface-700 dark:text-surface-300">Sync status</p>
-              <p className="text-surface-500 text-xs dark:text-surface-400">
+              <p className="text-surface-700 dark:text-surface-300 text-sm">Sync status</p>
+              <p className="text-surface-500 dark:text-surface-400 text-xs">
                 {hasCalDAVAccounts
                   ? `${caldavAccounts.length} ${pluralize(caldavAccounts.length, 'CalDAV account')} configured`
                   : 'No CalDAV accounts configured'}
@@ -96,7 +96,7 @@ export const SyncSettings = () => {
               type="button"
               onClick={requestSync}
               disabled={!hasCalDAVAccounts || isSyncInProgress}
-              className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-surface-100 px-3 py-1.5 text-sm text-surface-700 outline-hidden transition-colors hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60 dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600"
+              className="bg-surface-100 text-surface-700 hover:bg-surface-200 focus-visible:ring-primary-ink dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600 inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-1.5 text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSyncInProgress ? (
                 <RefreshCw className="size-4 animate-spin" />
@@ -108,12 +108,12 @@ export const SyncSettings = () => {
             </button>
           </div>
 
-          <div className="border-surface-300 border-t px-4 py-3 text-xs dark:border-surface-700">
+          <div className="border-surface-300 dark:border-surface-700 border-t px-4 py-3 text-xs">
             {isSyncInProgress ? (
               <div className="flex gap-2">
-                <LoadingSpinner className="mt-px size-4 text-semantic-info" />
+                <LoadingSpinner className="text-semantic-info mt-px size-4" />
                 <div className="min-w-0 space-y-1">
-                  <p className="font-medium text-surface-700 dark:text-surface-200">
+                  <p className="text-surface-700 dark:text-surface-200 font-medium">
                     {syncingCalendarName ? `Syncing ${syncingCalendarName}` : 'Syncing'}
                   </p>
                   <p className="text-surface-500 dark:text-surface-400">
@@ -126,21 +126,21 @@ export const SyncSettings = () => {
               </div>
             ) : lastSyncError ? (
               <div className="flex gap-2">
-                <XCircle className="mt-px size-4 shrink-0 text-semantic-error" />
+                <XCircle className="text-semantic-error mt-px size-4 shrink-0" />
                 <div className="min-w-0 space-y-1">
-                  <p className="font-medium text-surface-700 dark:text-surface-200">
+                  <p className="text-surface-700 dark:text-surface-200 font-medium">
                     Last sync failed
                   </p>
-                  <p className="wrap-break-word text-surface-500 dark:text-surface-400">
+                  <p className="text-surface-500 dark:text-surface-400 wrap-break-word">
                     {lastSyncError}
                   </p>
                 </div>
               </div>
             ) : lastSyncTime ? (
               <div className="flex gap-2">
-                <CheckCircle2 className="mt-px size-4 shrink-0 text-semantic-success" />
+                <CheckCircle2 className="text-semantic-success mt-px size-4 shrink-0" />
                 <div className="min-w-0 space-y-1">
-                  <p className="font-medium text-surface-700 dark:text-surface-200">
+                  <p className="text-surface-700 dark:text-surface-200 font-medium">
                     Last synced{lastSyncSourceLabel ? ` ${lastSyncSourceLabel}` : ''}
                   </p>
                   <p className="text-surface-500 dark:text-surface-400">
@@ -156,12 +156,12 @@ export const SyncSettings = () => {
       </section>
 
       <section className="space-y-2">
-        <h4 className="font-semibold text-sm text-surface-700 dark:text-surface-300">Schedule</h4>
-        <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+        <h4 className="text-surface-700 dark:text-surface-300 text-sm font-semibold">Schedule</h4>
+        <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
           <label className="flex items-center justify-between gap-4 p-4">
             <div className="min-w-0">
-              <p className="text-sm text-surface-700 dark:text-surface-300">Scheduled sync</p>
-              <p className="text-surface-500 text-xs dark:text-surface-400">
+              <p className="text-surface-700 dark:text-surface-300 text-sm">Scheduled sync</p>
+              <p className="text-surface-500 dark:text-surface-400 text-xs">
                 Check CalDAV servers on a timer
               </p>
             </div>
@@ -169,16 +169,16 @@ export const SyncSettings = () => {
               type="checkbox"
               checked={autoSync}
               onChange={(event) => setAutoSync(event.target.checked)}
-              className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2"
+              className="border-surface-300 focus-visible:ring-primary-ink shrink-0 rounded-sm outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2"
             />
           </label>
 
-          <div className="border-surface-300 border-t dark:border-surface-700" />
+          <div className="border-surface-300 dark:border-surface-700 border-t" />
 
           <div className="flex items-center justify-between gap-4 p-4">
             <div className="min-w-0">
-              <p className="text-sm text-surface-700 dark:text-surface-300">Check interval</p>
-              <p className="text-surface-500 text-xs dark:text-surface-400">
+              <p className="text-surface-700 dark:text-surface-300 text-sm">Check interval</p>
+              <p className="text-surface-500 dark:text-surface-400 text-xs">
                 How often Chiri checks for remote changes
               </p>
             </div>
@@ -187,7 +187,7 @@ export const SyncSettings = () => {
               value={syncInterval.toString()}
               onChange={(event) => setSyncInterval(Number(event.target.value))}
               disabled={!autoSync}
-              className="shrink-0 rounded-lg border border-transparent bg-surface-100 text-sm text-surface-800 outline-hidden transition-colors focus:border-primary-ink focus:bg-white disabled:cursor-not-allowed disabled:opacity-60 dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800"
+              className="bg-surface-100 text-surface-800 focus:border-primary-ink dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 shrink-0 rounded-lg border border-transparent text-sm outline-hidden transition-colors focus:bg-white disabled:cursor-not-allowed disabled:opacity-60"
             >
               {SYNC_INTERVAL_OPTIONS.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -200,12 +200,12 @@ export const SyncSettings = () => {
       </section>
 
       <section className="space-y-2">
-        <h4 className="font-semibold text-sm text-surface-700 dark:text-surface-300">Triggers</h4>
-        <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+        <h4 className="text-surface-700 dark:text-surface-300 text-sm font-semibold">Triggers</h4>
+        <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
           <label className="flex items-center justify-between gap-4 p-4">
             <div className="min-w-0">
-              <p className="text-sm text-surface-700 dark:text-surface-300">Sync on startup</p>
-              <p className="text-surface-500 text-xs dark:text-surface-400">
+              <p className="text-surface-700 dark:text-surface-300 text-sm">Sync on startup</p>
+              <p className="text-surface-500 dark:text-surface-400 text-xs">
                 Sync when Chiri opens
               </p>
             </div>
@@ -213,16 +213,16 @@ export const SyncSettings = () => {
               type="checkbox"
               checked={syncOnStartup}
               onChange={(event) => setSyncOnStartup(event.target.checked)}
-              className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2"
+              className="border-surface-300 focus-visible:ring-primary-ink shrink-0 rounded-sm outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2"
             />
           </label>
 
-          <div className="border-surface-300 border-t dark:border-surface-700" />
+          <div className="border-surface-300 dark:border-surface-700 border-t" />
 
           <label className="flex items-center justify-between gap-4 p-4">
             <div className="min-w-0">
-              <p className="text-sm text-surface-700 dark:text-surface-300">Sync on reconnect</p>
-              <p className="text-surface-500 text-xs dark:text-surface-400">
+              <p className="text-surface-700 dark:text-surface-300 text-sm">Sync on reconnect</p>
+              <p className="text-surface-500 dark:text-surface-400 text-xs">
                 Sync after the network comes back
               </p>
             </div>
@@ -230,7 +230,7 @@ export const SyncSettings = () => {
               type="checkbox"
               checked={syncOnReconnect}
               onChange={(event) => setSyncOnReconnect(event.target.checked)}
-              className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2"
+              className="border-surface-300 focus-visible:ring-primary-ink shrink-0 rounded-sm outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2"
             />
           </label>
         </div>

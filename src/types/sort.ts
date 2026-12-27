@@ -15,14 +15,7 @@ export interface SortConfig {
 }
 
 export type TaskGroupMode =
-  | 'none'
-  | 'status'
-  | 'priority'
-  | 'calendar'
-  | 'due-date'
-  | 'start-date'
-  | 'created'
-  | 'modified';
+  'none' | 'status' | 'priority' | 'calendar' | 'due-date' | 'start-date' | 'created' | 'modified';
 
 export interface TaskGroupConfig {
   mode: TaskGroupMode;

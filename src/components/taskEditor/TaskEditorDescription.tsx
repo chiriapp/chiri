@@ -46,14 +46,14 @@ export const TaskEditorDescription = ({ task, readOnly = false }: DescriptionPro
     <div>
       <label
         htmlFor={readOnly ? undefined : 'task-description'}
-        className="mb-2 flex items-center gap-2 font-medium text-sm text-surface-600 dark:text-surface-400"
+        className="text-surface-600 dark:text-surface-400 mb-2 flex items-center gap-2 text-sm font-medium"
       >
         <AlignLeft className="h-4 w-4" />
         Description
       </label>
       {readOnly ? (
         description ? (
-          <div className="selectable min-h-24 w-full cursor-not-allowed whitespace-pre-wrap rounded-lg border border-transparent bg-surface-100 px-3 py-2 text-sm text-surface-700 dark:bg-surface-800 dark:text-surface-300">
+          <div className="selectable bg-surface-100 text-surface-700 dark:bg-surface-800 dark:text-surface-300 min-h-24 w-full cursor-not-allowed rounded-lg border border-transparent px-3 py-2 text-sm whitespace-pre-wrap">
             {description}
           </div>
         ) : (
@@ -69,7 +69,7 @@ export const TaskEditorDescription = ({ task, readOnly = false }: DescriptionPro
           onChange={handleDescriptionChange}
           placeholder="Add a description..."
           rows={4}
-          className="w-full resize-none overflow-hidden rounded-lg border border-transparent bg-surface-100 px-3 py-2 text-sm text-surface-700 transition-colors focus:border-primary-ink focus:bg-white focus:outline-hidden dark:bg-surface-800 dark:text-surface-300 dark:focus:bg-surface-800"
+          className="bg-surface-100 text-surface-700 focus:border-primary-ink dark:bg-surface-800 dark:text-surface-300 dark:focus:bg-surface-800 w-full resize-none overflow-hidden rounded-lg border border-transparent px-3 py-2 text-sm transition-colors focus:bg-white focus:outline-hidden"
         />
       )}
     </div>

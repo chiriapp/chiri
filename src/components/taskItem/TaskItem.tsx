@@ -423,7 +423,7 @@ export const TaskItem = ({
               status={task.status}
               isUnstarted={isUnstarted}
               isSubtask={!!task.parentUid}
-              className={`min-w-0 flex-1 ${titleClassName} font-medium text-sm leading-5`}
+              className={`min-w-0 flex-1 ${titleClassName} text-sm leading-5 font-medium`}
             />
           </div>
 
@@ -443,7 +443,7 @@ export const TaskItem = ({
               type="button"
               onClick={handleAddSubtask}
               aria-label="Add subtask"
-              className="shrink-0 cursor-pointer rounded text-surface-500 opacity-0 outline-hidden transition-[color,opacity] hover:text-surface-700 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset group-hover:opacity-100 dark:text-surface-400 dark:hover:text-surface-200"
+              className="text-surface-500 hover:text-surface-700 focus-visible:ring-primary-ink dark:text-surface-400 dark:hover:text-surface-200 shrink-0 cursor-pointer rounded opacity-0 outline-hidden transition-[color,opacity] group-hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-inset"
             >
               <Plus className="size-5" />
             </button>

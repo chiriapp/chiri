@@ -18,9 +18,9 @@ export const SidebarCollapsedSectionButton = ({
 }: SidebarCollapsedSectionButtonProps) => (
   <Tooltip
     content={
-      <span className="flex flex-col whitespace-nowrap leading-tight">
+      <span className="flex flex-col leading-tight whitespace-nowrap">
         <span>{label}</span>
-        <span className="font-normal text-[10px] text-white/65">
+        <span className="text-[10px] font-normal text-white/65">
           Click to {collapsed ? 'expand' : 'collapse'} section
         </span>
       </span>
@@ -33,7 +33,7 @@ export const SidebarCollapsedSectionButton = ({
       aria-label={`${collapsed ? 'Expand' : 'Collapse'} ${label} section`}
       aria-expanded={!collapsed}
       onClick={onToggle}
-      className={`flex size-9 shrink-0 items-center justify-center rounded-xl bg-surface-200/50 outline-hidden transition-colors hover:bg-surface-300/70 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:bg-surface-800/50 dark:hover:bg-surface-700/70 ${
+      className={`bg-surface-200/50 hover:bg-surface-300/70 focus-visible:ring-primary-ink dark:bg-surface-800/50 dark:hover:bg-surface-700/70 flex size-9 shrink-0 items-center justify-center rounded-xl outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset ${
         collapsed
           ? 'text-surface-500 dark:text-surface-400'
           : 'text-surface-900 dark:text-surface-100'

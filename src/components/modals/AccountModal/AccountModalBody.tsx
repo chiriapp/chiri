@@ -107,16 +107,16 @@ export const AccountModalBody = ({
           <button
             type="button"
             onClick={onSelectBrowserLogin}
-            className="group flex w-full items-center gap-4 rounded-xl border border-surface-200 bg-surface-50 px-4 py-4 text-left outline-none transition-colors hover:border-surface-300 hover:bg-surface-100 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:border-surface-600 dark:bg-surface-700/50 dark:hover:border-surface-500 dark:hover:bg-surface-700"
+            className="group border-surface-200 bg-surface-50 hover:border-surface-300 hover:bg-surface-100 focus-visible:ring-primary-ink dark:border-surface-600 dark:bg-surface-700/50 dark:hover:border-surface-500 dark:hover:bg-surface-700 flex w-full items-center gap-4 rounded-xl border px-4 py-4 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset"
           >
-            <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface-200 text-surface-600 dark:bg-surface-600 dark:text-surface-300">
+            <div className="bg-surface-200 text-surface-600 dark:bg-surface-600 dark:text-surface-300 flex size-9 shrink-0 items-center justify-center rounded-lg">
               <Cloud className="size-5" />
             </div>
             <div className="min-w-0">
-              <div className="font-semibold text-sm text-surface-800 dark:text-surface-200">
+              <div className="text-surface-800 dark:text-surface-200 text-sm font-semibold">
                 Log in with your browser
               </div>
-              <div className="mt-0.5 text-surface-500 text-xs dark:text-surface-400">
+              <div className="text-surface-500 dark:text-surface-400 mt-0.5 text-xs">
                 {browserLoginDescription}
               </div>
             </div>
@@ -125,16 +125,16 @@ export const AccountModalBody = ({
           <button
             type="button"
             onClick={onSelectCredentials}
-            className="group flex w-full items-center gap-4 rounded-xl border border-surface-200 bg-surface-50 px-4 py-4 text-left outline-none transition-colors hover:border-surface-300 hover:bg-surface-100 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:border-surface-600 dark:bg-surface-700/50 dark:hover:border-surface-500 dark:hover:bg-surface-700"
+            className="group border-surface-200 bg-surface-50 hover:border-surface-300 hover:bg-surface-100 focus-visible:ring-primary-ink dark:border-surface-600 dark:bg-surface-700/50 dark:hover:border-surface-500 dark:hover:bg-surface-700 flex w-full items-center gap-4 rounded-xl border px-4 py-4 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset"
           >
-            <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface-200 text-surface-600 dark:bg-surface-600 dark:text-surface-300">
+            <div className="bg-surface-200 text-surface-600 dark:bg-surface-600 dark:text-surface-300 flex size-9 shrink-0 items-center justify-center rounded-lg">
               <KeyRound className="size-5" />
             </div>
             <div className="min-w-0">
-              <div className="font-semibold text-sm text-surface-800 dark:text-surface-200">
+              <div className="text-surface-800 dark:text-surface-200 text-sm font-semibold">
                 Manually add credentials
               </div>
-              <div className="mt-0.5 text-surface-500 text-xs dark:text-surface-400">
+              <div className="text-surface-500 dark:text-surface-400 mt-0.5 text-xs">
                 {credentialsDescription}
               </div>
             </div>

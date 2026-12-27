@@ -30,7 +30,7 @@ export const ImportModalFooter = ({
 }: ImportModalFooterProps) => {
   if (placement === 'left') {
     return (
-      <div className="text-sm text-surface-500 dark:text-surface-400">
+      <div className="text-surface-500 dark:text-surface-400 text-sm">
         {taskCount > 0 && step !== 'review' && (
           <span>
             {taskCount} {pluralize(taskCount, 'task')} found

@@ -280,7 +280,7 @@ export const CredentialsFormStep = ({
       <div>
         <label
           htmlFor="account-name"
-          className="mb-1 block font-medium text-sm text-surface-700 dark:text-surface-300"
+          className="text-surface-700 dark:text-surface-300 mb-1 block text-sm font-medium"
         >
           Account Display Name
         </label>
@@ -299,7 +299,7 @@ export const CredentialsFormStep = ({
             onChange={onNameChange}
             placeholder="My CalDAV Account"
             required
-            className="flex-1 rounded-lg border border-transparent bg-surface-100 px-3 py-2 text-sm text-surface-800 transition-colors focus:border-primary-ink focus:bg-white focus:outline-hidden dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800"
+            className="bg-surface-100 text-surface-800 focus:border-primary-ink dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 flex-1 rounded-lg border border-transparent px-3 py-2 text-sm transition-colors focus:bg-white focus:outline-hidden"
           />
         </div>
       </div>
@@ -308,7 +308,7 @@ export const CredentialsFormStep = ({
         <div>
           <label
             htmlFor="server-url"
-            className="mb-1 flex items-center gap-1.5 font-medium text-sm text-surface-700 dark:text-surface-300"
+            className="text-surface-700 dark:text-surface-300 mb-1 flex items-center gap-1.5 text-sm font-medium"
           >
             <span>Server URL</span>
             {serverType === 'generic' && (
@@ -320,7 +320,7 @@ export const CredentialsFormStep = ({
                 <button
                   type="button"
                   aria-label="Server URL help"
-                  className="inline-flex rounded-sm text-surface-400 outline-none transition-colors hover:text-surface-600 focus-visible:ring-2 focus-visible:ring-primary-ink dark:hover:text-surface-300"
+                  className="text-surface-400 hover:text-surface-600 focus-visible:ring-primary-ink dark:hover:text-surface-300 inline-flex rounded-sm transition-colors outline-none focus-visible:ring-2"
                 >
                   <Info className="h-3.5 w-3.5" />
                 </button>
@@ -334,7 +334,7 @@ export const CredentialsFormStep = ({
             onChange={onServerUrlChange}
             placeholder="https://caldav.example.com"
             required
-            className="w-full rounded-lg border border-transparent bg-surface-100 px-3 py-2 text-sm text-surface-800 transition-colors focus:border-primary-ink focus:bg-white focus:outline-hidden dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800"
+            className="bg-surface-100 text-surface-800 focus:border-primary-ink dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 w-full rounded-lg border border-transparent px-3 py-2 text-sm transition-colors focus:bg-white focus:outline-hidden"
           />
         </div>
       )}
@@ -342,7 +342,7 @@ export const CredentialsFormStep = ({
       <div>
         <label
           htmlFor="username"
-          className="mb-1 block font-medium text-sm text-surface-700 dark:text-surface-300"
+          className="text-surface-700 dark:text-surface-300 mb-1 block text-sm font-medium"
         >
           {USERNAME_LABELS[serverType] ?? 'Username'}
         </label>
@@ -353,14 +353,14 @@ export const CredentialsFormStep = ({
           onChange={onUsernameChange}
           placeholder={USERNAME_PLACEHOLDERS[serverType] ?? 'Enter username'}
           required
-          className="w-full rounded-lg border border-transparent bg-surface-100 px-3 py-2 text-sm text-surface-800 transition-colors focus:border-primary-ink focus:bg-white focus:outline-hidden dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800"
+          className="bg-surface-100 text-surface-800 focus:border-primary-ink dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 w-full rounded-lg border border-transparent px-3 py-2 text-sm transition-colors focus:bg-white focus:outline-hidden"
         />
       </div>
 
       <div>
         <label
           htmlFor="password"
-          className="mb-1 block font-medium text-sm text-surface-700 dark:text-surface-300"
+          className="text-surface-700 dark:text-surface-300 mb-1 block text-sm font-medium"
         >
           {PASSWORD_LABELS[serverType] ?? 'Password'}
         </label>
@@ -373,11 +373,11 @@ export const CredentialsFormStep = ({
             account ? '(unchanged)' : (PASSWORD_PLACEHOLDERS[serverType] ?? 'Enter password')
           }
           required={!account}
-          className="w-full rounded-lg border border-transparent bg-surface-100 px-3 py-2 text-sm text-surface-800 transition-colors focus:border-primary-ink focus:bg-white focus:outline-hidden dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800"
+          className="bg-surface-100 text-surface-800 focus:border-primary-ink dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 w-full rounded-lg border border-transparent px-3 py-2 text-sm transition-colors focus:bg-white focus:outline-hidden"
         />
         {hint && (
-          <div className="mt-3 flex gap-2 rounded-lg border border-semantic-warning/30 bg-semantic-warning/10 px-3 py-2 text-surface-700 text-xs dark:text-surface-300">
-            <AlertTriangle className="mt-px size-3.5 shrink-0 text-semantic-warning" />
+          <div className="border-semantic-warning/30 bg-semantic-warning/10 text-surface-700 dark:text-surface-300 mt-3 flex gap-2 rounded-lg border px-3 py-2 text-xs">
+            <AlertTriangle className="text-semantic-warning mt-px size-3.5 shrink-0" />
             <span>{hint.text}</span>
           </div>
         )}

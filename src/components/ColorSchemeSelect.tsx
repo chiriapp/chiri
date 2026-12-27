@@ -116,7 +116,7 @@ const OptionContent = ({
     <span className="flex min-w-0 items-center gap-3">
       <MiniAppSwatch flavor={option.flavor} />
       <span className="min-w-0 flex-1">
-        <span className="block truncate font-medium text-sm">{option.name}</span>
+        <span className="block truncate text-sm font-medium">{option.name}</span>
         <span className="mt-0.5 block truncate text-xs" style={{ color: palette.muted }}>
           {option.detail}
         </span>
@@ -279,7 +279,7 @@ export const ColorSchemeSelect = ({ label, value, options, onChange }: ColorSche
           }
         }}
         onKeyDown={handleTriggerKeyDown}
-        className={`flex w-full items-center gap-3 rounded-lg border p-2 text-left outline-hidden transition-colors hover:border-surface-300 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:hover:border-surface-600 ${
+        className={`hover:border-surface-300 focus-visible:ring-primary-ink dark:hover:border-surface-600 flex w-full items-center gap-3 rounded-lg border p-2 text-left outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset ${
           isOpen
             ? 'border-surface-300 dark:border-surface-600'
             : 'border-surface-300 dark:border-surface-700'
@@ -329,7 +329,7 @@ export const ColorSchemeSelect = ({ label, value, options, onChange }: ColorSche
                     selectOption(option);
                   }}
                   onFocus={() => setActiveIndex(index)}
-                  className="w-full rounded-md border p-2 text-left outline-hidden transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset"
+                  className="focus-visible:ring-primary-ink w-full rounded-md border p-2 text-left outline-hidden transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-inset"
                   style={getRowStyle(option, isSelected, isActive)}
                 >
                   <OptionContent option={option} isSelected={isSelected} />

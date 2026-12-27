@@ -12,8 +12,8 @@ export const ViewMenuCheckbox = ({
   <label
     className={`flex w-full items-center justify-between gap-2.5 rounded-sm py-1.5 text-sm ${
       disabled
-        ? 'cursor-not-allowed text-surface-500 dark:text-surface-500'
-        : 'cursor-pointer text-surface-700 hover:text-surface-900 dark:text-surface-300 dark:hover:text-surface-100'
+        ? 'text-surface-500 dark:text-surface-500 cursor-not-allowed'
+        : 'text-surface-700 hover:text-surface-900 dark:text-surface-300 dark:hover:text-surface-100 cursor-pointer'
     }`}
   >
     <span>{label}</span>
@@ -22,7 +22,7 @@ export const ViewMenuCheckbox = ({
       checked={checked}
       disabled={disabled}
       onChange={onClick}
-      className="shrink-0 rounded-sm border-surface-300 outline-hidden focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:border-surface-600"
+      className="border-surface-300 focus-visible:ring-primary-ink dark:border-surface-600 shrink-0 rounded-sm outline-hidden focus-visible:ring-2 focus-visible:ring-inset"
     />
   </label>
 );

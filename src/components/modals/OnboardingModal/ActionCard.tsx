@@ -26,10 +26,10 @@ export const ActionCard = ({
       type="button"
       onClick={onClick}
       aria-pressed={selected}
-      className={`group flex min-h-48 flex-col rounded-lg border p-4 text-left outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset ${
+      className={`group focus-visible:ring-primary-ink flex min-h-48 flex-col rounded-lg border p-4 text-left outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset ${
         isPrimary
           ? 'border-primary-ink bg-primary-500/10 hover:bg-primary-500/15 dark:bg-primary-500/15'
-          : 'border-surface-300 bg-white hover:bg-surface-50 dark:border-surface-700 dark:bg-surface-800 dark:hover:bg-surface-700/60'
+          : 'border-surface-300 hover:bg-surface-50 dark:border-surface-700 dark:bg-surface-800 dark:hover:bg-surface-700/60 bg-white'
       }`}
     >
       <div
@@ -42,15 +42,15 @@ export const ActionCard = ({
         {icon}
       </div>
 
-      <span className="font-semibold text-base text-surface-900 dark:text-surface-100">
+      <span className="text-surface-900 dark:text-surface-100 text-base font-semibold">
         {title}
       </span>
-      <span className="mt-2 text-sm text-surface-500 leading-5 dark:text-surface-400">
+      <span className="text-surface-500 dark:text-surface-400 mt-2 text-sm leading-5">
         {description}
       </span>
       {actionLabel && (
         <span
-          className={`mt-auto pt-4 font-medium text-sm ${
+          className={`mt-auto pt-4 text-sm font-medium ${
             isPrimary
               ? 'text-primary-ink dark:text-primary-300'
               : 'text-surface-700 dark:text-surface-300'

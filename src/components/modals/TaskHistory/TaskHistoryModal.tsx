@@ -58,14 +58,14 @@ export const TaskHistoryModal = ({
       className="h-120 max-h-[80vh] max-w-md"
     >
       {isLoading ? (
-        <p className="text-sm text-surface-500 dark:text-surface-400">Loading...</p>
+        <p className="text-surface-500 dark:text-surface-400 text-sm">Loading...</p>
       ) : !history || history.length === 0 ? (
-        <p className="text-sm text-surface-500 dark:text-surface-400">No history yet.</p>
+        <p className="text-surface-500 dark:text-surface-400 text-sm">No history yet.</p>
       ) : (
         <div className="space-y-4">
           {groupHistoryByDate(history).map((entries) => (
             <section key={format(entries[0].changedAt, 'yyyy-MM-dd')}>
-              <h3 className="mb-2 font-semibold text-sm text-surface-600 dark:text-surface-400">
+              <h3 className="text-surface-600 dark:text-surface-400 mb-2 text-sm font-semibold">
                 {formatHistoryDate(entries[0].changedAt)}
               </h3>
               <div>

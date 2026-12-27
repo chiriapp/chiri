@@ -98,9 +98,9 @@ export const BadgesSettingsPreview = () => {
     <div
       inert
       aria-hidden="true"
-      className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800"
+      className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white"
     >
-      <div className="bg-surface-50 px-4 py-2 font-medium text-surface-600 text-xs dark:bg-surface-900/40 dark:text-surface-400">
+      <div className="bg-surface-50 text-surface-600 dark:bg-surface-900/40 dark:text-surface-400 px-4 py-2 text-xs font-medium">
         Preview
       </div>
       <div className="flex items-start gap-3 p-4">
@@ -119,10 +119,10 @@ export const BadgesSettingsPreview = () => {
             title="Plan weekend errands"
             status="needs-action"
             isUnstarted={false}
-            className="min-w-0 flex-1 font-medium text-sm leading-5"
+            className="min-w-0 flex-1 text-sm leading-5 font-medium"
           />
           {showTaskDescriptions && (
-            <div className="mt-1 line-clamp-1 text-surface-500 text-xs dark:text-surface-400">
+            <div className="text-surface-500 dark:text-surface-400 mt-1 line-clamp-1 text-xs">
               Groceries, pharmacy, and library pickup
             </div>
           )}

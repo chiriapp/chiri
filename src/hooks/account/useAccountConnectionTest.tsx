@@ -59,7 +59,7 @@ export const useAccountConnectionTest = ({
               Connecting to a server with an untrusted certificate could allow attackers to
               intercept your data if you're on an untrusted network.
             </p>
-            <p className="font-bold text-surface-800 dark:text-surface-200">
+            <p className="text-surface-800 dark:text-surface-200 font-bold">
               Do you want to proceed anyway?
             </p>
           </div>

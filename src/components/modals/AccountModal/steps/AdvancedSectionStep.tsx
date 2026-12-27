@@ -32,7 +32,7 @@ export const AdvancedSectionStep = ({
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-1 rounded text-surface-500 text-xs outline-none transition-colors hover:text-surface-700 focus-visible:ring-2 focus-visible:ring-primary-ink dark:text-surface-400 dark:hover:text-surface-200"
+        className="text-surface-500 hover:text-surface-700 focus-visible:ring-primary-ink dark:text-surface-400 dark:hover:text-surface-200 flex items-center gap-1 rounded text-xs transition-colors outline-none focus-visible:ring-2"
       >
         <ChevronDown
           className={`h-3.5 w-3.5 motion-safe:transition-transform ${open ? '' : '-rotate-90'}`}
@@ -44,7 +44,7 @@ export const AdvancedSectionStep = ({
           <div>
             <label
               htmlFor="principal-url"
-              className="mb-1 flex items-center gap-1.5 font-medium text-sm text-surface-700 dark:text-surface-300"
+              className="text-surface-700 dark:text-surface-300 mb-1 flex items-center gap-1.5 text-sm font-medium"
             >
               <span>Principal URL</span>
               <Tooltip
@@ -55,7 +55,7 @@ export const AdvancedSectionStep = ({
                 <button
                   type="button"
                   aria-label="Principal URL help"
-                  className="inline-flex rounded-sm text-surface-400 outline-none transition-colors hover:text-surface-600 focus-visible:ring-2 focus-visible:ring-primary-ink dark:hover:text-surface-300"
+                  className="text-surface-400 hover:text-surface-600 focus-visible:ring-primary-ink dark:hover:text-surface-300 inline-flex rounded-sm transition-colors outline-none focus-visible:ring-2"
                 >
                   <Info className="h-3.5 w-3.5" />
                 </button>
@@ -67,13 +67,13 @@ export const AdvancedSectionStep = ({
               value={principalUrl}
               onChange={onPrincipalUrlChange}
               placeholder="/principals/user/ or https://caldav.example.com/principals/user/"
-              className="w-full rounded-lg border border-transparent bg-surface-100 px-3 py-2 text-sm text-surface-800 transition-colors focus:border-primary-ink focus:bg-white focus:outline-hidden dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800"
+              className="bg-surface-100 text-surface-800 focus:border-primary-ink dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 w-full rounded-lg border border-transparent px-3 py-2 text-sm transition-colors focus:bg-white focus:outline-hidden"
             />
           </div>
           <div>
             <label
               htmlFor="calendar-home-url"
-              className="mb-1 flex items-center gap-1.5 font-medium text-sm text-surface-700 dark:text-surface-300"
+              className="text-surface-700 dark:text-surface-300 mb-1 flex items-center gap-1.5 text-sm font-medium"
             >
               <span>Calendar Home URL</span>
               <Tooltip
@@ -84,7 +84,7 @@ export const AdvancedSectionStep = ({
                 <button
                   type="button"
                   aria-label="Calendar Home URL help"
-                  className="inline-flex rounded-sm text-surface-400 outline-none transition-colors hover:text-surface-600 focus-visible:ring-2 focus-visible:ring-primary-ink dark:hover:text-surface-300"
+                  className="text-surface-400 hover:text-surface-600 focus-visible:ring-primary-ink dark:hover:text-surface-300 inline-flex rounded-sm transition-colors outline-none focus-visible:ring-2"
                 >
                   <Info className="h-3.5 w-3.5" />
                 </button>
@@ -96,7 +96,7 @@ export const AdvancedSectionStep = ({
               value={calendarHomeUrl}
               onChange={onCalendarHomeUrlChange}
               placeholder="https://caldav.example.com/calendars/user/"
-              className="w-full rounded-lg border border-transparent bg-surface-100 px-3 py-2 text-sm text-surface-800 transition-colors focus:border-primary-ink focus:bg-white focus:outline-hidden dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800"
+              className="bg-surface-100 text-surface-800 focus:border-primary-ink dark:bg-surface-700 dark:text-surface-200 dark:focus:bg-surface-800 w-full rounded-lg border border-transparent px-3 py-2 text-sm transition-colors focus:bg-white focus:outline-hidden"
             />
           </div>
         </div>

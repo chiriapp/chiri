@@ -53,7 +53,7 @@ body:
     id: caldav_server_other
     attributes:
       label: CalDAV server version / other details
-      placeholder: "e.g. Nextcloud 29.0.3, or \"self-hosted Baikal 0.9.4\""
+      placeholder: 'e.g. Nextcloud 29.0.3, or "self-hosted Baikal 0.9.4"'
 
   - type: textarea
     id: description

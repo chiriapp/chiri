@@ -49,7 +49,7 @@ const renderSubscriptionContent = (
 ) => {
   if (isLoading) {
     return (
-      <div className="flex items-center gap-2 p-4 text-sm text-surface-500 dark:text-surface-400">
+      <div className="text-surface-500 dark:text-surface-400 flex items-center gap-2 p-4 text-sm">
         <LoadingSpinner className="size-4" />
         Loading subscriptions
       </div>
@@ -58,7 +58,7 @@ const renderSubscriptionContent = (
 
   if (!subscriptions?.length) {
     return (
-      <p className="p-4 text-sm text-surface-500 dark:text-surface-400">
+      <p className="text-surface-500 dark:text-surface-400 p-4 text-sm">
         No active push subscriptions.
       </p>
     );
@@ -106,7 +106,7 @@ const renderSubscriptionContent = (
   }
 
   return (
-    <div className="border-surface-300 border-t dark:border-surface-700">
+    <div className="border-surface-300 dark:border-surface-700 border-t">
       {groups.map((group) => {
         const accountId = group.subscriptions[0].accountId;
         const account = accountMap[accountId];
@@ -114,7 +114,7 @@ const renderSubscriptionContent = (
         const headerContent = account?.emoji ? (
           <span className="shrink-0 text-center text-xs leading-none">{account.emoji}</span>
         ) : (
-          <AccountIcon className="size-4 shrink-0 text-surface-500 dark:text-surface-400" />
+          <AccountIcon className="text-surface-500 dark:text-surface-400 size-4 shrink-0" />
         );
         const status = account
           ? getWebDAVPushStatus(
@@ -128,9 +128,9 @@ const renderSubscriptionContent = (
         return (
           <div
             key={accountMap[accountId] ? accountId : 'unknown'}
-            className="border-surface-300 border-b dark:border-surface-700"
+            className="border-surface-300 dark:border-surface-700 border-b"
           >
-            <div className="flex items-center justify-between gap-2 bg-surface-50 px-4 py-2 font-medium text-surface-600 text-xs dark:bg-surface-900/40 dark:text-surface-400">
+            <div className="bg-surface-50 text-surface-600 dark:bg-surface-900/40 dark:text-surface-400 flex items-center justify-between gap-2 px-4 py-2 text-xs font-medium">
               <div className="flex min-w-0 items-center gap-2">
                 {headerContent}
                 <span className="truncate">{group.name}</span>
@@ -143,7 +143,7 @@ const renderSubscriptionContent = (
                 </Tooltip>
               )}
             </div>
-            <div className="divide-y divide-surface-300 dark:divide-surface-700">
+            <div className="divide-surface-300 dark:divide-surface-700 divide-y">
               {group.subscriptions.map((subscription) => (
                 <div key={subscription.id} className="flex items-center justify-between gap-4 p-4">
                   <div className="flex min-w-0 items-center gap-3">
@@ -168,11 +168,11 @@ const renderSubscriptionContent = (
                       );
                     })()}
                     <div className="min-w-0">
-                      <p className="truncate text-sm text-surface-700 dark:text-surface-300">
+                      <p className="text-surface-700 dark:text-surface-300 truncate text-sm">
                         {calendarMap[subscription.calendarId]?.displayName ??
                           subscription.calendarId}
                       </p>
-                      <p className="text-surface-500 text-xs dark:text-surface-400">
+                      <p className="text-surface-500 dark:text-surface-400 text-xs">
                         Expires {formatRelativeDate(subscription.expiresAt)}
                       </p>
                     </div>
@@ -284,11 +284,11 @@ export const PushSettingsOperationalControls = ({
   };
 
   return (
-    <div className="overflow-hidden rounded-lg border border-surface-300 bg-white dark:border-surface-700 dark:bg-surface-800">
+    <div className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 overflow-hidden rounded-lg border bg-white">
       <div className="flex items-center justify-between gap-4 p-4">
         <div>
-          <p className="text-sm text-surface-700 dark:text-surface-300">Active subscriptions</p>
-          <p className="text-surface-500 text-xs dark:text-surface-400">
+          <p className="text-surface-700 dark:text-surface-300 text-sm">Active subscriptions</p>
+          <p className="text-surface-500 dark:text-surface-400 text-xs">
             Current local WebDAV Push registrations
           </p>
         </div>
@@ -301,7 +301,7 @@ export const PushSettingsOperationalControls = ({
             supportedPushCalendars.length === 0 ||
             isResolvingProvider
           }
-          className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-surface-100 px-3 py-1.5 text-sm text-surface-700 outline-hidden transition-colors hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60 dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600"
+          className="bg-surface-100 text-surface-700 hover:bg-surface-200 focus-visible:ring-primary-ink dark:bg-surface-700 dark:text-surface-300 dark:hover:bg-surface-600 inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-1.5 text-sm outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isResubscribing ? (
             <LoadingSpinner className="size-4" />
@@ -312,22 +312,22 @@ export const PushSettingsOperationalControls = ({
         </button>
       </div>
       {resubscribeError && (
-        <div className="border-surface-300 border-t px-4 py-3 text-xs dark:border-surface-700">
+        <div className="border-surface-300 dark:border-surface-700 border-t px-4 py-3 text-xs">
           <div className="flex items-center gap-2">
-            <CircleAlert className="mt-px size-4 shrink-0 text-semantic-error" />
-            <p className="flex-1 text-semantic-error">{resubscribeError}</p>
+            <CircleAlert className="text-semantic-error mt-px size-4 shrink-0" />
+            <p className="text-semantic-error flex-1">{resubscribeError}</p>
             <button
               type="button"
               onClick={handleDismissResubscribeError}
               aria-label="Dismiss resubscribe error"
-              className="-mr-1 rounded-sm p-1 text-surface-600 outline-hidden transition-colors hover:bg-surface-200 focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-inset dark:text-surface-400 dark:hover:bg-surface-600"
+              className="text-surface-600 hover:bg-surface-200 focus-visible:ring-primary-ink dark:text-surface-400 dark:hover:bg-surface-600 -mr-1 rounded-sm p-1 outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset"
             >
               <X className="size-4" />
             </button>
           </div>
         </div>
       )}
-      <div className="border-surface-300 border-t dark:border-surface-700" />
+      <div className="border-surface-300 dark:border-surface-700 border-t" />
       {renderSubscriptionContent(
         activeSubscriptions.isLoading,
         activeSubscriptions.data,
