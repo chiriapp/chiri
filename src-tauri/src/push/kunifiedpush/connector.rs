@@ -75,9 +75,8 @@ pub(super) fn register_connector(
         .ok_or_else(|| "UnifiedPush connector interface metadata is missing".to_string())?;
 
     connection
-        .register_object(
-            CONNECTOR_PATH,
-            &interface_info,
+        .register_object(CONNECTOR_PATH, &interface_info)
+        .method_call(
             move |_connection,
                   _sender,
                   _object_path,
@@ -93,11 +92,16 @@ pub(super) fn register_connector(
                     invocation,
                 );
             },
+        )
+        .property(
             |_connection, _sender, _object_path, _interface_name, _property_name| {
                 glib::Variant::from(())
             },
+        )
+        .set_property(
             |_connection, _sender, _object_path, _interface_name, _property_name, _value| false,
         )
+        .build()
         .map_err(|e| e.to_string())
 }
 
