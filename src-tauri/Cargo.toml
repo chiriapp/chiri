@@ -57,7 +57,7 @@ tauri = { workspace = true, features = ["tray-icon", "image-png"] }
 tauri-plugin-http = { version = "2", default-features = false, features = ["native-tls"] }
 reqwest = { version = "0.12", features = ["native-tls", "socks"] }
 winrt-toast-reborn = "0.3.8"
-windows = { version = "0.61", features = [
+windows = { version = "0.62", features = [
     "Win32_Foundation",
     "Win32_Graphics_Gdi",
     "Win32_System_LibraryLoader",
@@ -80,7 +80,7 @@ block2 = "0.6"
 tauri = { workspace = true, features = ["image-png"] }
 tauri-plugin-http = { version = "2", default-features = false, features = ["rustls-tls-native-roots"] }
 reqwest = { version = "0.12", features = ["rustls-tls-native-roots", "socks"] }
-gtk = "0.18"
+gtk = "0.19"
 ksni = { version = "0.3.6", default-features = false, features = ["tokio"] }
 notify-rust = "4"
 zbus = { version = "5.15.0", default-features = false, features = ["tokio"] }
