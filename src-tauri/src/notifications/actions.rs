@@ -1,4 +1,4 @@
-use tauri::{AppHandle, Emitter, Manager};
+use tauri::{AppHandle, Emitter};
 
 use super::types::NotificationActionEvent;
 
@@ -138,16 +138,6 @@ pub fn macos_action_name(action_id: &str) -> Option<String> {
         Some(canonical.to_string())
     } else {
         None
-    }
-}
-
-pub fn show_main_window<R: tauri::Runtime>(app: &AppHandle<R>) {
-    if let Some(window) = app.get_webview_window("main") {
-        let _ = window.show();
-        let _ = window.set_focus();
-
-        #[cfg(target_os = "macos")]
-        crate::window::show_dock_icon(app);
     }
 }
 

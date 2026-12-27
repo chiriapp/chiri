@@ -33,7 +33,7 @@ pub fn run() {
             #[cfg(any(windows, target_os = "linux"))]
             app.deep_link().handle_cli_arguments(_args.iter());
 
-            setup::focus_main_window(app);
+            window::show_main_window(app);
         }))
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_opener::init())

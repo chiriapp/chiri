@@ -102,7 +102,7 @@ pub fn send_notification(
                 },
                 // body click with no button arg → bring the window forward and highlight the task.
                 None => {
-                    actions::show_main_window(&app);
+                    crate::window::show_main_window(&app);
                     actions::emit_action(
                         &app,
                         actions::HIGHLIGHT,

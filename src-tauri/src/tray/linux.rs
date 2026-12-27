@@ -1,5 +1,5 @@
 use ksni::{menu::MenuItem, menu::StandardItem, ToolTip, Tray};
-use tauri::{image::Image, AppHandle, Emitter, Manager};
+use tauri::{image::Image, AppHandle, Emitter};
 
 use super::{sync_label, AppRuntime};
 use crate::app::events::request_frontend_quit;
@@ -38,10 +38,7 @@ impl LinuxTray {
     }
 
     fn show_window(&self) {
-        if let Some(window) = self.app_handle.get_webview_window("main") {
-            let _ = window.show();
-            let _ = window.set_focus();
-        }
+        crate::window::show_main_window(&self.app_handle);
     }
 }
 

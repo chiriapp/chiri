@@ -14,17 +14,6 @@ pub(super) fn configure_process_environment() {
     }
 }
 
-pub(super) fn focus_main_window(app: &tauri::AppHandle<AppRuntime>) {
-    if let Some(window) = app.get_webview_window("main") {
-        let _ = window.show();
-        let _ = window.set_focus();
-        let _ = window.unminimize();
-
-        #[cfg(target_os = "macos")]
-        crate::window::show_dock_icon(app);
-    }
-}
-
 pub(super) fn setup_app(
     app: &mut tauri::App<AppRuntime>,
 ) -> Result<(), Box<dyn std::error::Error>> {

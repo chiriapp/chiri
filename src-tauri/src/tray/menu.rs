@@ -23,18 +23,6 @@ use crate::app::events::request_frontend_quit;
 use crate::macos::quit::is_keyboard_shortcut;
 
 #[cfg(not(target_os = "linux"))]
-fn show_main_window(app: &tauri::AppHandle<AppRuntime>) {
-    if let Some(window) = app.get_webview_window("main") {
-        let _ = window.unminimize();
-        let _ = window.show();
-        let _ = window.set_focus();
-
-        #[cfg(target_os = "macos")]
-        crate::window::show_dock_icon(app);
-    }
-}
-
-#[cfg(not(target_os = "linux"))]
 pub(in crate::tray) fn initialize(
     app_handle: tauri::AppHandle<AppRuntime>,
     state: &TrayState,
@@ -128,10 +116,10 @@ pub(in crate::tray) fn initialize(
     let _tray = tray_builder
         .on_menu_event(|app, event| match event.id.as_ref() {
             "show" => {
-                show_main_window(app);
+                crate::window::show_main_window(app);
             }
             "tray-settings" => {
-                show_main_window(app);
+                crate::window::show_main_window(app);
                 if let Some(window) = app.get_webview_window("main") {
                     let _ = window.emit("tray-settings", ());
                 }
@@ -146,7 +134,7 @@ pub(in crate::tray) fn initialize(
                         let _ = window.emit("tray-sync", ());
                     }
                 } else {
-                    show_main_window(app);
+                    crate::window::show_main_window(app);
                     if let Some(window) = app.get_webview_window("main") {
                         let _ = window.emit("tray-add-account", ());
                     }
@@ -182,7 +170,7 @@ pub(in crate::tray) fn initialize(
                 | TrayIconEvent::DoubleClick {
                     button: MouseButton::Left,
                     ..
-                } => show_main_window(&tray_app_handle),
+                } => crate::window::show_main_window(&tray_app_handle),
                 _ => {}
             }
 

@@ -108,8 +108,7 @@ pub async fn send_notification(
 
 use super::{
     actions::{
-        self, emit_action, macos_action_name, show_main_window, HIGHLIGHT, MACOS_COMPLETE,
-        MAX_NOTIFICATION_ACTIONS,
+        self, emit_action, macos_action_name, HIGHLIGHT, MACOS_COMPLETE, MAX_NOTIFICATION_ACTIONS,
     },
     state::NotificationManagerState,
     types::{
@@ -278,7 +277,7 @@ async fn handle_response(app: &AppHandle<impl tauri::Runtime>, response: Notific
     match response.action {
         NotificationResponseAction::Default => {
             // body click on macOS: bring the window forward and highlight the task.
-            show_main_window(app);
+            crate::window::show_main_window(app);
             emit_action(app, HIGHLIGHT, task_id, notification_type);
         }
         NotificationResponseAction::Dismiss => {

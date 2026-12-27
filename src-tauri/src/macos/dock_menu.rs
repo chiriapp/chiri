@@ -8,7 +8,7 @@ use std::{
 };
 
 use serde::Deserialize;
-use tauri::{Emitter, Manager};
+use tauri::Emitter;
 
 static APP_HANDLE: OnceLock<tauri::AppHandle<tauri::Wry>> = OnceLock::new();
 static DOCK_SYNC_ENABLED: AtomicBool = AtomicBool::new(false);
@@ -90,15 +90,6 @@ pub fn update_macos_dock_menu(
     .map_err(|error| error.to_string())
 }
 
-fn focus_main_window(app: &tauri::AppHandle<tauri::Wry>) {
-    if let Some(window) = app.get_webview_window("main") {
-        let _ = window.show();
-        let _ = window.unminimize();
-        let _ = window.set_focus();
-        crate::window::show_dock_icon(app);
-    }
-}
-
 #[no_mangle]
 pub extern "C" fn chiri_macos_dock_sync_enabled() -> c_int {
     i32::from(DOCK_SYNC_ENABLED.load(Ordering::Relaxed))
@@ -120,7 +111,7 @@ pub extern "C" fn chiri_macos_dock_menu_item_selected(action: *const c_char) {
 
     match action {
         "new-task" => {
-            focus_main_window(app);
+            crate::window::show_main_window(app);
             let _ = app.emit(MENU_NEW_TASK, ());
         }
         "sync" => {
@@ -131,16 +122,16 @@ pub extern "C" fn chiri_macos_dock_menu_item_selected(action: *const c_char) {
             let _ = app.emit(MENU_SYNC, ());
         }
         "all-tasks" => {
-            focus_main_window(app);
+            crate::window::show_main_window(app);
             let _ = app.emit(MENU_ALL_TASKS, ());
         }
         "recently-deleted" => {
-            focus_main_window(app);
+            crate::window::show_main_window(app);
             let _ = app.emit(MENU_RECENTLY_DELETED, ());
         }
         action if action.starts_with("filter:") => {
             let filter_id = &action["filter:".len()..];
-            focus_main_window(app);
+            crate::window::show_main_window(app);
             let _ = app.emit(MENU_SELECT_FILTER, SelectFilterPayload { filter_id });
         }
         _ => {}

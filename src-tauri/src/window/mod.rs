@@ -17,6 +17,21 @@ pub fn show_dock_icon<R: tauri::Runtime>(app_handle: &tauri::AppHandle<R>) {
     let _ = app_handle.set_activation_policy(tauri::ActivationPolicy::Regular);
 }
 
+/// bring the main window to the front, restoring it first if it is hidden or
+/// minimized (tao's set_focus is a no-op while the window is minimized)
+pub fn show_main_window<R: tauri::Runtime>(app: &tauri::AppHandle<R>) {
+    let Some(window) = app.get_webview_window("main") else {
+        return;
+    };
+
+    let _ = window.unminimize();
+    let _ = window.show();
+    let _ = window.set_focus();
+
+    #[cfg(target_os = "macos")]
+    show_dock_icon(app);
+}
+
 /// hide the dock icon on macOS when the window is hidden
 #[cfg(target_os = "macos")]
 fn hide_dock_icon<R: tauri::Runtime>(app_handle: &tauri::AppHandle<R>) {

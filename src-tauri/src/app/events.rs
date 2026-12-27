@@ -3,7 +3,7 @@ use std::time::Duration;
 use tauri::Emitter;
 
 #[cfg(target_os = "macos")]
-use tauri::{Manager, RunEvent};
+use tauri::RunEvent;
 
 /// asks the frontend to flush transient writes before exiting, with a fallback
 /// so a failed or unresponsive webview can never prevent the app from quitting
@@ -29,11 +29,7 @@ pub(super) fn handle_run_event(app_handle: &tauri::AppHandle<AppRuntime>, event:
 
         // handle app reactivation (e.g., from Spotlight, Dock, Cmd+Tab)
         RunEvent::Reopen { .. } => {
-            if let Some(window) = app_handle.get_webview_window("main") {
-                let _ = window.show();
-                let _ = window.set_focus();
-                crate::window::show_dock_icon(app_handle);
-            }
+            crate::window::show_main_window(app_handle);
         }
 
         _ => {}
