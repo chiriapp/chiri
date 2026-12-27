@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.7/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -9,6 +9,9 @@
     "parser": {
       "tailwindDirectives": true
     }
+  },
+  "tailwind": {
+    "stylesheet": "src/styles/index.css"
   },
   "files": {
     "ignoreUnknown": false,
@@ -67,10 +70,8 @@
         "useExhaustiveDependencies": "warn"
       },
       "nursery": {
-        "useSortedClasses": {
-          "level": "warn",
-          "fix": "safe"
-        }
+        "useTailwindSortedClasses": { "level": "warn", "fix": "safe" },
+        "useTailwindVariablesShorthand": "warn"
       },
       "style": {
         "noNonNullAssertion": "off",
