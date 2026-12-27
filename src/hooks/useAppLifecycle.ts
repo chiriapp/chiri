@@ -17,6 +17,7 @@ type SyncQuery = ReturnType<typeof useSyncQuery>;
 
 interface UseAppLifecycleOptions {
   isSyncInProgress: boolean;
+  isOnboardingActive: boolean;
   lastSyncTime: Date | null;
   onSyncCalendar: SyncQuery['syncCalendar'];
   onTraySync: () => void;
@@ -30,6 +31,7 @@ interface UseAppLifecycleOptions {
 
 export const useAppLifecycle = ({
   isSyncInProgress,
+  isOnboardingActive,
   lastSyncTime,
   onSyncCalendar,
   onTraySync,
@@ -55,7 +57,7 @@ export const useAppLifecycle = ({
   useRefreshStaleCursorAfterPointerMutation();
   useConfirmQuit();
   useDeepLink();
-  useNotifications();
+  useNotifications({ isOnboardingActive });
   useRecentlyDeletedCleanup();
   useAppBadge();
 

@@ -98,6 +98,7 @@ const App = () => {
 
   useAppLifecycle({
     isSyncInProgress,
+    isOnboardingActive: showOnboarding,
     lastSyncTime,
     onKeyboardSync: syncFromKeyboard,
     onOpenImport: () => openImport(),

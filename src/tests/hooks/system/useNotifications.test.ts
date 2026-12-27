@@ -104,8 +104,8 @@ vi.mock('$context/taskSelectionContext', () => ({
   globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT?: boolean }
 ).IS_REACT_ACT_ENVIRONMENT = true;
 
-const Harness = () => {
-  useNotifications();
+const Harness = ({ isOnboardingActive = false }: { isOnboardingActive?: boolean }) => {
+  useNotifications({ isOnboardingActive });
   return null;
 };
 
@@ -134,9 +134,9 @@ describe('useNotifications notification-action listener', () => {
     container.remove();
   });
 
-  const renderHarness = async () => {
+  const renderHarness = async (isOnboardingActive = false) => {
     await act(async () => {
-      root.render(createElement(Harness));
+      root.render(createElement(Harness, { isOnboardingActive }));
     });
   };
 
@@ -225,5 +225,54 @@ describe('useNotifications notification-action listener', () => {
     expect(taskSelectionMocks.clearSelection).toHaveBeenCalledOnce();
     expect(taskHighlightMocks.highlightTask).toHaveBeenCalledOnce();
     expect(taskHighlightMocks.highlightTask).toHaveBeenCalledWith('task-2');
+  });
+
+  it('defers overdue notifications while onboarding is active', async () => {
+    taskMocks.tasks = [
+      makeTask({
+        title: 'Test task',
+        status: 'needs-action',
+        dueDate: new Date(Date.now() - 60_000),
+        reminders: [],
+      }),
+    ];
+
+    await renderHarness(true);
+    expect(notificationMocks.sendNotification).not.toHaveBeenCalled();
+
+    await renderHarness(false);
+    await vi.waitFor(() =>
+      expect(notificationMocks.sendNotification).toHaveBeenCalledWith({
+        title: 'Task Overdue',
+        body: 'Test task',
+        taskId: 'task-1',
+        notificationType: 'overdue',
+      }),
+    );
+  });
+
+  it('defers reminders that fall due while onboarding is active', async () => {
+    await renderHarness(true);
+
+    taskMocks.tasks = [
+      makeTask({
+        title: 'Test task',
+        status: 'needs-action',
+        dueDate: undefined,
+        reminders: [{ id: 'reminder-1', trigger: new Date() }],
+      }),
+    ];
+    await renderHarness(true);
+    expect(notificationMocks.sendNotification).not.toHaveBeenCalled();
+
+    await renderHarness(false);
+    await vi.waitFor(() =>
+      expect(notificationMocks.sendNotification).toHaveBeenCalledWith({
+        title: 'Task Reminder',
+        body: 'Test task',
+        taskId: 'task-1',
+        notificationType: 'reminder',
+      }),
+    );
   });
 });

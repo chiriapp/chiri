@@ -77,6 +77,7 @@ const processTaskReminders = (
   now: Date,
   justUnsnoozed: boolean,
   notifiedReminders: Set<string>,
+  reminderLookbackStart: number | null,
 ): boolean => {
   if (!task.reminders || task.reminders.length === 0) return justUnsnoozed;
 
@@ -92,9 +93,13 @@ const processTaskReminders = (
     const secondsUntilReminder = differenceInSeconds(reminderDate, now);
 
     // fire reminder when the time has arrived (0 or past, within 60 second window to avoid missing)
+    // OR if it fell due while notification checks were paused
     // OR if the task was just unsnoozed
     const shouldNotify =
-      (secondsUntilReminder <= 0 && secondsUntilReminder >= -60) || stillJustUnsnoozed;
+      (secondsUntilReminder <= 0 &&
+        (secondsUntilReminder >= -60 ||
+          (reminderLookbackStart !== null && reminderDate.getTime() >= reminderLookbackStart))) ||
+      stillJustUnsnoozed;
 
     if (shouldNotify) {
       showNotification({
@@ -190,10 +195,14 @@ const clearSnoozeKeys = (
   }
 };
 
+interface UseNotificationsOptions {
+  isOnboardingActive: boolean;
+}
+
 /**
  * hook that monitors tasks and shows notifications for due tasks and reminders
  */
-export const useNotifications = () => {
+export const useNotifications = ({ isOnboardingActive }: UseNotificationsOptions) => {
   const { data: tasks = [] } = useTasks();
   const {
     notifications,
@@ -210,6 +219,26 @@ export const useNotifications = () => {
   const notifiedTasksRef = useRef<Set<string>>(new Set());
   const notifiedRemindersRef = useRef<Set<string>>(new Set());
   const checkIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const onboardingPausedAtRef = useRef<number | null>(null);
+  const reminderLookbackStartRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (isOnboardingActive) {
+      onboardingPausedAtRef.current ??= Date.now();
+      return;
+    }
+
+    const pausedAt = onboardingPausedAtRef.current;
+    onboardingPausedAtRef.current = null;
+    if (pausedAt === null) return;
+
+    // keep the regular 60 second catch-up window from just before the pause
+    const lookbackStart = pausedAt - 60_000;
+    reminderLookbackStartRef.current =
+      reminderLookbackStartRef.current === null
+        ? lookbackStart
+        : Math.min(reminderLookbackStartRef.current, lookbackStart);
+  }, [isOnboardingActive]);
 
   // helper function to handle snoozing a task
   const handleSnoozeTask = useCallback((taskId: string, durationMinutes: number) => {
@@ -236,7 +265,7 @@ export const useNotifications = () => {
   }, [notificationActions]);
 
   useEffect(() => {
-    if (!notifications) {
+    if (!notifications || isOnboardingActive) {
       if (checkIntervalRef.current) {
         clearInterval(checkIntervalRef.current);
         checkIntervalRef.current = null;
@@ -248,6 +277,7 @@ export const useNotifications = () => {
       if (isInQuietHours(quietHoursEnabled, quietHoursStart, quietHoursEnd)) return;
 
       const now = new Date();
+      const reminderLookbackStart = reminderLookbackStartRef.current;
 
       for (const task of tasks) {
         if (task.completed || task.status === 'cancelled') continue;
@@ -264,6 +294,7 @@ export const useNotifications = () => {
             now,
             justUnsnoozed,
             notifiedRemindersRef.current,
+            reminderLookbackStart,
           );
         }
 
@@ -272,6 +303,7 @@ export const useNotifications = () => {
         }
       }
 
+      reminderLookbackStartRef.current = null;
       cleanupNotificationRefs(notifiedTasksRef.current, notifiedRemindersRef.current);
     };
 
@@ -301,6 +333,7 @@ export const useNotifications = () => {
   }, [
     tasks,
     notifications,
+    isOnboardingActive,
     notifyReminders,
     notifyOverdue,
     quietHoursEnabled,
