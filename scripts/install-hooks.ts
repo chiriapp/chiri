@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, lstatSync, mkdirSync, symlinkSync } from 'node:fs';
+import { copyFileSync, lstatSync, mkdirSync, readFileSync, symlinkSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -26,7 +26,15 @@ try {
   hookAlreadyExists = false;
 }
 
-if (hookAlreadyExists) {
+if (hookAlreadyExists && process.platform === 'win32') {
+  // windows installs a copy, so it has to be refreshed when the source changes
+  if (readFileSync(hookDestination, 'utf8') === readFileSync(hookSource, 'utf8')) {
+    console.log('  ✓ pre-commit already up to date, skipping.');
+  } else {
+    copyFileSync(hookSource, hookDestination);
+    console.log('  ✓ Updated stale pre-commit');
+  }
+} else if (hookAlreadyExists) {
   console.log('  ✓ pre-commit already exists, skipping.');
 } else {
   if (process.platform === 'win32') {

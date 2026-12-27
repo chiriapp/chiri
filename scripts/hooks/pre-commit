@@ -64,18 +64,58 @@ if [ -n "$workflow_staged" ]; then
 fi
 
 # Nix hashes check
-lockfiles_staged=$(git diff --cached --name-only | grep -E '^(pnpm-lock\.yaml|src-tauri/Cargo\.lock)$' || true)
+# only packages with a `source` are vendored by nix, so edits to the root crate's
+# dependency list leave cargoHash untouched
+cargo_vendored_packages() {
+  awk '
+    /^\[\[package\]\]$/ {
+      if (block != "" && sourced) print block
+      block = $0
+      sourced = 0
+      next
+    }
+    {
+      block = block "\n" $0
+      if ($0 ~ /^source = /) sourced = 1
+    }
+    END {
+      if (block != "" && sourced) print block
+    }
+  '
+}
+
+hashes_stale=false
 nix_source_staged=$(git diff --cached --name-only | grep -E '^nix/packages/source\.nix$' || true)
 
-if [ -n "$lockfiles_staged" ] && [ -z "$nix_source_staged" ]; then
+if [ -z "$nix_source_staged" ]; then
+  if git diff --cached --name-only | grep -qE '^pnpm-lock\.yaml$'; then
+    hashes_stale=true
+  fi
+
+  if git diff --cached --name-only | grep -qE '^src-tauri/Cargo\.lock$'; then
+    if ! diff -q \
+      <(git show :src-tauri/Cargo.lock | cargo_vendored_packages) \
+      <(git show HEAD:src-tauri/Cargo.lock 2>/dev/null | cargo_vendored_packages) >/dev/null; then
+      hashes_stale=true
+    fi
+  fi
+fi
+
+if [ "$hashes_stale" = true ]; then
   echo ""
-  echo "⚠️ Lockfiles staged without updated Nix hashes. Running update-hashes.sh..."
-  if ./scripts/update-hashes.sh; then
-    git add nix/packages/source.nix
-    echo "✅ Hashes updated and staged automatically."
+  if command -v nix >/dev/null 2>&1; then
+    echo "⚠️ Lockfiles staged without updated Nix hashes. Running update-hashes.sh..."
+    if ./scripts/update-hashes.sh; then
+      git add nix/packages/source.nix
+      echo "✅ Hashes updated and staged automatically."
+    else
+      echo "❌ Failed to update hashes. Quitting."
+      exit_code=1
+    fi
   else
-    echo "❌ Failed to update hashes. Quitting."
-    exit_code=1
+    echo "⚠️  Lockfiles staged without updated Nix hashes, but nix is not on PATH."
+    echo "   Refresh nix/packages/source.nix on a machine with nix (e.g. 'just hash') and"
+    echo "   commit the result, or CI will fail to build the source package."
   fi
 fi
 
