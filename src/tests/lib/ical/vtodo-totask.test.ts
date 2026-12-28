@@ -246,6 +246,52 @@ describe('vtodoToTask', () => {
 });
 
 describe('Task ↔ VTODO round-trip via taskToVTodo + vtodoToTask', () => {
+  it('keeps a display alarm message separate from the task notes after an edit', () => {
+    const calendar = generateVCalendar([
+      [
+        'BEGIN:VTODO',
+        'UID:packing',
+        'SUMMARY:Pack',
+        'DESCRIPTION:Trip notes',
+        'BEGIN:VALARM',
+        'ACTION:DISPLAY',
+        'DESCRIPTION:Bring tickets\\, passport\\; check the gate\\nThen call home',
+        'TRIGGER;VALUE=DATE-TIME:20270102T090000Z',
+        'END:VALARM',
+        'END:VTODO',
+      ].join('\r\n'),
+    ]);
+
+    const task = vtodoToTask(calendar, 'acct', 'cal')!;
+    task.title = 'Pack bags';
+    const saved = taskToVTodo(task);
+    const restored = vtodoToTask(saved, 'acct', 'cal');
+
+    expect(restored?.description).toBe('Trip notes');
+    expect(saved).toContain(
+      'DESCRIPTION:Bring tickets\\, passport\\; check the gate\\nThen call home',
+    );
+    expect(restored?.reminders?.[0].trigger).toEqual(new Date('2027-01-02T09:00:00Z'));
+  });
+
+  it('folds a long alarm message without splitting the next property', () => {
+    const description = 'Bring the printed itinerary. '.repeat(4).trim();
+    const trigger = new Date('2027-01-02T09:00:00Z');
+    const task = makeTask({ reminders: [{ id: 'alarm', trigger, description }] });
+    const saved = taskToVTodo(task);
+    const restored = vtodoToTask(saved, 'acct', 'cal');
+
+    expect(restored?.reminders?.[0]).toMatchObject({ description, trigger });
+    expect(saved).toContain('\r\nTRIGGER;VALUE=DATE-TIME:20270102T090000Z\r\n');
+  });
+
+  it('uses the default description for a new reminder without a message', () => {
+    const task = makeTask({
+      reminders: [{ id: 'alarm', trigger: new Date('2027-01-02T09:00:00Z') }],
+    });
+    expect(taskToVTodo(task)).toContain('DESCRIPTION:Default Chiri description');
+  });
+
   it('preserves core fields through a full round-trip', () => {
     const original = makeTask({
       uid: 'roundtrip-uid',

@@ -514,7 +514,7 @@ const generateVAlarm = (reminder: Reminder) => {
 
   lines.push('BEGIN:VALARM');
   lines.push('ACTION:DISPLAY');
-  lines.push(`DESCRIPTION:${DEFAULT_VALARM_DESCRIPTION}`); // required by RFC 5545 §3.6.6 for ACTION:DISPLAY
+  lines.push(`DESCRIPTION:${escapeICalText(reminder.description || DEFAULT_VALARM_DESCRIPTION)}`);
 
   if (reminder.relativeOffset !== undefined) {
     const related = reminder.relatedTo === 'end' ? 'END' : 'START';
@@ -530,7 +530,7 @@ const generateVAlarm = (reminder: Reminder) => {
 
   lines.push('END:VALARM');
 
-  return lines.join('\r\n');
+  return lines;
 };
 
 /**
@@ -636,7 +636,7 @@ export const generateVTodo = (task: Task) => {
   // reminders as VALARMs
   if (task.reminders && task.reminders.length > 0) {
     for (const reminder of task.reminders) {
-      lines.push(generateVAlarm(reminder));
+      lines.push(...generateVAlarm(reminder));
     }
   }
 
@@ -685,6 +685,7 @@ export const parsedVTodoToTask = (
       .map((a) => ({
         id: crypto.randomUUID(),
         trigger: a.trigger!,
+        description: a.action === 'DISPLAY' ? a.description : undefined,
         relativeOffset: a.relativeOffset,
         relatedTo: a.relatedTo,
         repeat: a.repeat,
