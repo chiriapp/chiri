@@ -59,6 +59,7 @@ reqwest = { version = "0.12", features = ["native-tls", "socks"] }
 winrt-toast-reborn = "0.3.8"
 windows = { version = "0.62", features = [
     "Win32_Foundation",
+    "Win32_Graphics_Dwm",
     "Win32_Graphics_Gdi",
     "Win32_System_LibraryLoader",
     "Win32_UI_Controls",

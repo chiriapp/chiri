@@ -132,6 +132,12 @@ pub fn run() {
             tray::commands::set_tray_visible,
             tray::commands::update_tray_accounts,
             tray::commands::update_tray_sync_time,
+            #[cfg(windows)]
+            tray::windows::get_tray_menu_state,
+            #[cfg(windows)]
+            tray::windows::hide_tray_menu,
+            #[cfg(windows)]
+            tray::windows::tray_menu_action,
             utils::fs::read_file_bytes,
             utils::markdown::parse_and_sanitize_markdown,
             utils::mobileconfig::decode_mobile_config,

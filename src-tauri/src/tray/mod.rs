@@ -1,13 +1,22 @@
 pub mod commands;
 mod icon;
+#[cfg(target_os = "macos")]
 mod menu;
 mod state;
+
+#[cfg(not(target_os = "linux"))]
+mod actions;
 
 #[cfg(target_os = "linux")]
 mod linux;
 
+#[cfg(target_os = "windows")]
+pub(crate) mod windows;
+
+#[cfg(not(target_os = "windows"))]
+pub(crate) use state::sync_label;
 pub use state::TrayState;
-pub(crate) use state::{sync_label, LAST_SYNC_NEVER};
+pub(crate) use state::LAST_SYNC_NEVER;
 
 type AppRuntime = tauri::Wry;
 

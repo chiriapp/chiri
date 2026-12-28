@@ -54,6 +54,10 @@ export default defineConfig({
     minify: !process.env.TAURI_DEBUG,
     sourcemap: !!process.env.TAURI_DEBUG,
     rolldownOptions: {
+      input: {
+        main: path.resolve(import.meta.dirname, 'index.html'),
+        'tray-menu': path.resolve(import.meta.dirname, 'tray-menu.html'),
+      },
       output: {
         chunkFileNames: (chunk) =>
           [...Object.keys(namedChunks), 'tauri-plugins'].includes(chunk.name)

@@ -1,28 +1,23 @@
 use log::debug;
-#[cfg(not(target_os = "linux"))]
+#[cfg(target_os = "macos")]
 use log::error;
-#[cfg(windows)]
-use tauri::tray::{MouseButton, MouseButtonState, TrayIconEvent};
-#[cfg(not(target_os = "linux"))]
+#[cfg(target_os = "macos")]
 use tauri::{
     menu::{Menu, MenuItem, PredefinedMenuItem},
     tray::{TrayIconBuilder, TrayIconId},
-    Emitter, Manager,
+    Manager,
 };
 
 #[cfg(target_os = "linux")]
 use ksni::TrayMethods;
 
-#[cfg(not(target_os = "linux"))]
+#[cfg(target_os = "macos")]
+use super::actions;
+#[cfg(target_os = "macos")]
 use super::sync_label;
 use super::{icon, AppRuntime, TrayState, LAST_SYNC_NEVER};
-#[cfg(not(target_os = "linux"))]
-use crate::app::events::request_frontend_quit;
 
 #[cfg(target_os = "macos")]
-use crate::macos::quit::is_keyboard_shortcut;
-
-#[cfg(not(target_os = "linux"))]
 pub(in crate::tray) fn initialize(
     app_handle: tauri::AppHandle<AppRuntime>,
     state: &TrayState,
@@ -101,82 +96,12 @@ pub(in crate::tray) fn initialize(
         theme, icon_label
     );
 
-    let tray_builder = TrayIconBuilder::with_id("main")
+    let _tray = TrayIconBuilder::with_id("main")
         .icon(tray_icon)
         .menu(&menu)
-        .tooltip("Chiri");
-
-    #[cfg(target_os = "macos")]
-    let tray_builder = tray_builder.icon_as_template(true);
-
-    #[cfg(windows)]
-    let tray_builder = tray_builder.show_menu_on_left_click(false);
-
-    let tray_app_handle = app_handle.clone();
-    let _tray = tray_builder
-        .on_menu_event(|app, event| match event.id.as_ref() {
-            "show" => {
-                crate::window::show_main_window(app);
-            }
-            "tray-settings" => {
-                crate::window::show_main_window(app);
-                if let Some(window) = app.get_webview_window("main") {
-                    let _ = window.emit("tray-settings", ());
-                }
-            }
-            "sync" => {
-                if app
-                    .state::<TrayState>()
-                    .has_caldav_account()
-                    .unwrap_or(true)
-                {
-                    if let Some(window) = app.get_webview_window("main") {
-                        let _ = window.emit("tray-sync", ());
-                    }
-                } else {
-                    crate::window::show_main_window(app);
-                    if let Some(window) = app.get_webview_window("main") {
-                        let _ = window.emit("tray-add-account", ());
-                    }
-                }
-            }
-            "quit" => {
-                #[cfg(target_os = "macos")]
-                {
-                    if is_keyboard_shortcut() {
-                        app.exit(0);
-                    } else {
-                        request_frontend_quit(app);
-                    }
-                }
-                #[cfg(not(target_os = "macos"))]
-                {
-                    request_frontend_quit(app);
-                }
-            }
-            "tray-quit" => {
-                request_frontend_quit(app);
-            }
-            _ => {}
-        })
-        .on_tray_icon_event(move |_tray, event| {
-            #[cfg(windows)]
-            match event {
-                TrayIconEvent::Click {
-                    button: MouseButton::Left,
-                    button_state: MouseButtonState::Up,
-                    ..
-                }
-                | TrayIconEvent::DoubleClick {
-                    button: MouseButton::Left,
-                    ..
-                } => crate::window::show_main_window(&tray_app_handle),
-                _ => {}
-            }
-
-            #[cfg(not(windows))]
-            let _ = (event, &tray_app_handle);
-        })
+        .tooltip("Chiri")
+        .icon_as_template(true)
+        .on_menu_event(|app, event| actions::run(app, event.id.as_ref()))
         .build(&app_handle)
         .map_err(|e| {
             error!("[Tray] Failed to build tray: {}", e);

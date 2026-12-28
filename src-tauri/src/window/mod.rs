@@ -127,6 +127,24 @@ pub fn handle_focus_event<R: tauri::Runtime>(window: &tauri::Window<R>) {
 pub fn handle_focus_event<R: tauri::Runtime>(_window: &tauri::Window<R>) {}
 
 pub fn handle_window_event<R: tauri::Runtime>(window: &tauri::Window<R>, event: &WindowEvent) {
+    #[cfg(target_os = "windows")]
+    if window.label() == crate::tray::windows::WINDOW_LABEL {
+        match event {
+            WindowEvent::CloseRequested { api, .. } => {
+                api.prevent_close();
+                let _ = window.hide();
+            }
+            WindowEvent::Focused(false) => {
+                crate::tray::windows::hide_after_focus_loss(window.app_handle());
+            }
+            WindowEvent::ThemeChanged(theme) => {
+                crate::tray::windows::apply_theme(window, *theme);
+            }
+            _ => {}
+        }
+        return;
+    }
+
     match event {
         WindowEvent::CloseRequested { api, .. }
             if is_tray_enabled(window) && is_tray_host_available(window) =>

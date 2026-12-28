@@ -5,7 +5,11 @@ use tauri::State;
 #[cfg(not(target_os = "linux"))]
 use tauri::tray::TrayIconId;
 
-use super::{menu, AppRuntime, TrayState};
+#[cfg(any(target_os = "linux", target_os = "macos"))]
+use super::menu;
+#[cfg(target_os = "windows")]
+use super::windows;
+use super::{AppRuntime, TrayState};
 
 /// probe the session bus for a StatusNotifierItem host and cache the result so
 /// the window close handler can decide whether to hide or quit even when the
@@ -37,9 +41,14 @@ pub async fn initialize_tray(
         menu::initialize(app_handle, &state, enabled).await
     }
 
-    #[cfg(not(target_os = "linux"))]
+    #[cfg(target_os = "macos")]
     {
         menu::initialize(app_handle, &state, enabled)
+    }
+
+    #[cfg(target_os = "windows")]
+    {
+        windows::initialize(&app_handle, &state, enabled)
     }
 }
 
@@ -57,21 +66,31 @@ pub fn get_tray_host_available(state: State<'_, TrayState>) -> Result<bool, Stri
 
 #[tauri::command]
 pub async fn update_tray_sync_time(
-    _app_handle: tauri::AppHandle<AppRuntime>,
+    app_handle: tauri::AppHandle<AppRuntime>,
     state: State<'_, TrayState>,
     time_str: String,
 ) -> Result<(), String> {
-    state.update_sync_time(time_str)
+    state.update_sync_time(time_str)?;
+    #[cfg(target_os = "windows")]
+    windows::emit_state(&app_handle);
+    #[cfg(not(target_os = "windows"))]
+    let _ = app_handle;
+    Ok(())
 }
 
 /// point the tray sync entry at account setup while no account can sync
 #[tauri::command]
 pub async fn update_tray_accounts(
-    _app_handle: tauri::AppHandle<AppRuntime>,
+    app_handle: tauri::AppHandle<AppRuntime>,
     state: State<'_, TrayState>,
     has_caldav_account: bool,
 ) -> Result<(), String> {
-    state.update_accounts(has_caldav_account)
+    state.update_accounts(has_caldav_account)?;
+    #[cfg(target_os = "windows")]
+    windows::emit_state(&app_handle);
+    #[cfg(not(target_os = "windows"))]
+    let _ = app_handle;
+    Ok(())
 }
 
 /// set the system tray visibility
@@ -108,9 +127,16 @@ pub async fn set_tray_visible(
             })?;
             state.set_enabled(visible)?;
         } else if visible {
+            #[cfg(target_os = "macos")]
             menu::initialize(app_handle, &state, true)?;
+            #[cfg(target_os = "windows")]
+            windows::initialize(&app_handle, &state, true)?;
         } else {
             state.set_enabled(false)?;
+        }
+        #[cfg(target_os = "windows")]
+        if !visible {
+            windows::hide(&app_handle);
         }
         Ok(())
     }

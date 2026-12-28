@@ -1,17 +1,18 @@
 use std::sync::Mutex;
 
-#[cfg(not(target_os = "linux"))]
+#[cfg(target_os = "macos")]
 use tauri::menu::MenuItem;
 
-#[cfg(not(target_os = "linux"))]
+#[cfg(target_os = "macos")]
 use super::AppRuntime;
 
-#[cfg(not(target_os = "linux"))]
+#[cfg(target_os = "macos")]
 type MenuUpdater = Box<dyn Fn(String) + Send>;
 
 pub(crate) const LAST_SYNC_NEVER: &str = "Last sync: Never";
 
 /// label for the tray's sync entry; without a syncable account it points at account setup instead
+#[cfg(not(target_os = "windows"))]
 pub(crate) const fn sync_label(has_caldav_account: bool) -> &'static str {
     if has_caldav_account {
         "Sync Now"
@@ -21,9 +22,9 @@ pub(crate) const fn sync_label(has_caldav_account: bool) -> &'static str {
 }
 
 pub struct TrayState {
-    #[cfg(not(target_os = "linux"))]
+    #[cfg(target_os = "macos")]
     menu_updater: Mutex<Option<MenuUpdater>>,
-    #[cfg(not(target_os = "linux"))]
+    #[cfg(target_os = "macos")]
     sync_item: Mutex<Option<MenuItem<AppRuntime>>>,
     enabled: Mutex<bool>,
     /// whether any account can sync; decides what the tray's sync item offers
@@ -39,9 +40,9 @@ pub struct TrayState {
 impl Default for TrayState {
     fn default() -> Self {
         Self {
-            #[cfg(not(target_os = "linux"))]
+            #[cfg(target_os = "macos")]
             menu_updater: Mutex::new(None),
-            #[cfg(not(target_os = "linux"))]
+            #[cfg(target_os = "macos")]
             sync_item: Mutex::new(None),
             enabled: Mutex::new(true),
             has_caldav_account: Mutex::new(true),
@@ -102,7 +103,7 @@ impl TrayState {
         Ok(())
     }
 
-    #[cfg(not(target_os = "linux"))]
+    #[cfg(target_os = "macos")]
     pub(in crate::tray) fn set_menu_updater(&self, updater: MenuUpdater) -> Result<(), String> {
         *self
             .menu_updater
@@ -111,7 +112,7 @@ impl TrayState {
         Ok(())
     }
 
-    #[cfg(not(target_os = "linux"))]
+    #[cfg(target_os = "macos")]
     pub(in crate::tray) fn set_sync_item(
         &self,
         sync_item: MenuItem<AppRuntime>,
@@ -165,7 +166,7 @@ impl TrayState {
             });
         }
 
-        #[cfg(not(target_os = "linux"))]
+        #[cfg(target_os = "macos")]
         {
             if let Some(updater) = self
                 .menu_updater
@@ -200,7 +201,7 @@ impl TrayState {
             });
         }
 
-        #[cfg(not(target_os = "linux"))]
+        #[cfg(target_os = "macos")]
         {
             if let Some(sync_item) = self
                 .sync_item
