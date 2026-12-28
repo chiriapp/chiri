@@ -36,18 +36,18 @@ export const SyncSetupStep = ({
         </div>
       </div>
     ) : (
-      <div className="grid gap-3 md:grid-cols-2">
+      <div className="flex flex-col gap-3">
         <ActionCard
           icon={<Cloud className="h-6 w-6" />}
           title="CalDAV sync"
-          description="Sync tasks with CalDAV servers like Nextcloud, Fastmail, Radicale, and more."
+          description="Sync tasks with CalDAV servers like Nextcloud, Fastmail, or Radicale."
           selected={taskHome === 'caldav'}
           onClick={() => onTaskHomeChange('caldav')}
         />
         <ActionCard
           icon={<HardDrive className="h-6 w-6" />}
           title="Local-only"
-          description="Keep tasks on this device and add sync later from settings."
+          description="Keep tasks on this device. You can add sync later in settings."
           selected={taskHome === 'local'}
           onClick={() => onTaskHomeChange('local')}
         />

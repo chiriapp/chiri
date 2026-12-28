@@ -1,5 +1,7 @@
 import Check from 'lucide-react/icons/check';
+import SkipForward from 'lucide-react/icons/skip-forward';
 import AppIcon from '$components/AppIcon';
+import { ModalButton } from '$components/ModalButton';
 
 export interface OnboardingStep {
   id: string;
@@ -11,6 +13,7 @@ interface OnboardingStepNavProps {
   steps: readonly OnboardingStep[];
   reservesTitlebar: boolean;
   onStepSelect: (index: number) => void;
+  onSkip: () => void;
 }
 
 export const OnboardingStepNav = ({
@@ -18,6 +21,7 @@ export const OnboardingStepNav = ({
   steps,
   reservesTitlebar,
   onStepSelect,
+  onSkip,
 }: OnboardingStepNavProps) => (
   <aside className="border-surface-300 dark:border-surface-700 dark:bg-surface-800 flex w-60 shrink-0 flex-col border-r bg-white">
     {reservesTitlebar ? (
@@ -92,8 +96,11 @@ export const OnboardingStepNav = ({
       </ol>
     </nav>
 
-    <p className="text-surface-500 dark:text-surface-400 mt-4 px-6 pb-5 text-xs leading-5">
-      You can change these later in Settings.
-    </p>
+    <div className="border-surface-300 dark:border-surface-700 shrink-0 border-t px-5 py-4">
+      <ModalButton variant="secondary" onClick={onSkip} className="h-9 w-full justify-start">
+        <SkipForward className="h-4 w-4" />
+        Skip setup
+      </ModalButton>
+    </div>
   </aside>
 );

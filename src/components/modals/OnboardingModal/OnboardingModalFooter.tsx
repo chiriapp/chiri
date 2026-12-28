@@ -9,7 +9,6 @@ interface OnboardingModalFooterProps {
   footerButtonClassName: string;
   onAddAccount: () => void;
   onNext: () => void;
-  onSkip: () => void;
 }
 
 export const OnboardingModalFooter = ({
@@ -20,17 +19,13 @@ export const OnboardingModalFooter = ({
   footerButtonClassName,
   onAddAccount,
   onNext,
-  onSkip,
 }: OnboardingModalFooterProps) => (
   <div className="flex items-center gap-2">
     {hasConnectedCalDAVHome && isHomeStep && (
       <ModalButton variant="secondary" onClick={onAddAccount} className={footerButtonClassName}>
-        Add more
+        Add account
       </ModalButton>
     )}
-    <ModalButton variant="secondary" onClick={onSkip} className={footerButtonClassName}>
-      Set up later
-    </ModalButton>
     <ModalButton
       onClick={needsCalDAVConnection ? onAddAccount : onNext}
       className={footerButtonClassName}

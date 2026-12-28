@@ -39,12 +39,12 @@ interface OnboardingModalProps {
 
 const STEPS: readonly OnboardingStep[] = [
   { id: 'welcome', label: 'Welcome' },
-  { id: 'home', label: 'Task home' },
-  { id: 'theme', label: 'Theme' },
-  { id: 'region-time', label: 'Region & time' },
+  { id: 'home', label: 'Where tasks live' },
+  { id: 'theme', label: 'Appearance' },
+  { id: 'region-time', label: 'Date & time' },
   { id: 'notifications', label: 'Notifications' },
   { id: 'startup-window', label: 'Startup & window' },
-  { id: 'ready', label: 'Ready' },
+  { id: 'ready', label: 'All set' },
 ];
 const STEP_COUNT = STEPS.length;
 const FINISH_ANIMATION_MS = 200;
@@ -70,25 +70,22 @@ const renderOnboardingStepHeader = (
       return (
         <OnboardingStepHeader
           icon={hasConnectedCalDAVHome ? <Cloud className="h-8 w-8" /> : undefined}
-          title={hasConnectedCalDAVHome ? 'Connected' : 'Choose where tasks live'}
+          title={hasConnectedCalDAVHome ? 'Connected' : 'Where tasks live'}
           description={
             hasConnectedCalDAVHome
-              ? `Your CalDAV ${calDAVAccountCount === 1 ? 'account has' : 'accounts have'} been added. You can add more accounts, or continue with onboarding.`
-              : 'Connect your CalDAV account now, or keep tasks local and add sync later.'
+              ? `Your CalDAV ${calDAVAccountCount === 1 ? 'account is' : 'accounts are'} connected. You can add more accounts or continue.`
+              : 'Connect a CalDAV account now, or start with local tasks and add sync later.'
           }
         />
       );
     case 2:
       return (
-        <OnboardingStepHeader
-          title="Set the vibe"
-          description="Pick the default theme and colors before Chiri opens."
-        />
+        <OnboardingStepHeader title="Appearance" description="Pick and choose how Chiri looks." />
       );
     case 3:
       return (
         <OnboardingStepHeader
-          title="Set your defaults"
+          title="Date & time"
           description="Review the date and time defaults Chiri picked up from your system."
         />
       );
@@ -96,25 +93,25 @@ const renderOnboardingStepHeader = (
       return (
         <OnboardingStepHeader
           title="Notifications"
-          description="Choose how Chiri nudges you about due tasks."
+          description="Choose when Chiri sends notifications about tasks."
         />
       );
     case 5:
       return (
         <OnboardingStepHeader
           title="Startup & window"
-          description="Choose how Chiri starts up and behaves in the background."
+          description="Set whether Chiri starts at login and stays in the system tray."
         />
       );
     case 6:
       return (
         <OnboardingStepHeader
           icon={<Check className="h-8 w-8" />}
-          title="Ready when you are"
+          title="All set"
           description={
             hasConnectedCalDAVHome
-              ? 'Finish setup and Chiri will open with your synced task lists.'
-              : 'Finish setup and Chiri will open straight into your local task list.'
+              ? 'Chiri will open with your synced task lists.'
+              : 'Chiri will open with your local task list.'
           }
         />
       );
@@ -205,7 +202,7 @@ export const OnboardingModal = ({
     finishOnboarding(() => {
       completeOnboarding();
       if (!isRerun) {
-        toastManager.info('Setup skipped', 'You can revisit these options in Settings.', {
+        toastManager.info('Setup skipped', 'You can change these options later in Settings.', {
           groupKey: 'onboarding-skipped',
         });
       }
@@ -283,6 +280,7 @@ export const OnboardingModal = ({
           steps={STEPS}
           reservesTitlebar={reservesTitlebar}
           onStepSelect={setCurrentStep}
+          onSkip={handleSkip}
         />
 
         <div
@@ -364,7 +362,6 @@ export const OnboardingModal = ({
                 footerButtonClassName={footerButtonClassName}
                 onAddAccount={onAddAccount}
                 onNext={handleNext}
-                onSkip={handleSkip}
               />
             </div>
           </div>

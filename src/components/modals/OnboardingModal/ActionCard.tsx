@@ -26,7 +26,7 @@ export const ActionCard = ({
       type="button"
       onClick={onClick}
       aria-pressed={selected}
-      className={`group focus-visible:ring-primary-ink flex min-h-48 flex-col rounded-lg border p-4 text-left outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset ${
+      className={`group focus-visible:ring-primary-ink flex flex-col rounded-lg border p-4 text-left outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-inset ${
         isPrimary
           ? 'border-primary-ink bg-primary-500/10 hover:bg-primary-500/15 dark:bg-primary-500/15'
           : 'border-surface-300 hover:bg-surface-50 dark:border-surface-700 dark:bg-surface-800 dark:hover:bg-surface-700/60 bg-white'
