@@ -72,6 +72,11 @@ describe('parseVTodo', () => {
     expect(result.categories).toEqual(['a, b', 'c', 'd, e']);
   });
 
+  it('collects CATEGORIES from repeated properties', () => {
+    const result = parseVTodo(['UID:1', 'CATEGORIES:Deals', 'CATEGORIES:Privat,work'].join('\r\n'));
+    expect(result.categories).toEqual(['Deals', 'Privat', 'work']);
+  });
+
   it('parses DTSTART and DUE with date-only VALUE param', () => {
     const result = parseVTodo(
       ['UID:1', 'DTSTART;VALUE=DATE:20251225', 'DUE;VALUE=DATE:20251231'].join('\r\n'),
