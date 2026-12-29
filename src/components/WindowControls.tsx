@@ -1,7 +1,13 @@
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
 import { getCurrentWindow } from '@tauri-apps/api/window';
-import { type ReactNode, useEffect, useState, useSyncExternalStore } from 'react';
+import {
+  type ReactNode,
+  type PointerEvent as ReactPointerEvent,
+  useEffect,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import { settingsStore } from '$context/settingsContext';
 import { useWindowFullscreen } from '$hooks/system/useWindowFullscreen';
 import { isWindowsPlatform } from '$utils/platform';
@@ -90,25 +96,36 @@ const showWindowSystemMenu = (anchor?: 'top-left') => {
   });
 };
 
-const getCaptionButtonClassName = (variant: 'default' | 'close', hovered: boolean) => {
+const getCaptionButtonClassName = (
+  variant: 'default' | 'close',
+  hovered: boolean,
+  pressed: boolean,
+) => {
   if (variant === 'close') {
     return `${buttonBaseClassName} ${
-      hovered
-        ? 'bg-[#c42b1c] text-white'
-        : 'text-surface-700 hover:bg-[#c42b1c] hover:text-white dark:text-surface-200'
-    } active:bg-[#c42b1c]/90`;
+      pressed
+        ? 'bg-[#c42b1c]/90 text-white'
+        : hovered
+          ? 'bg-[#c42b1c] text-white'
+          : 'text-surface-700 dark:text-surface-200'
+    }`;
   }
 
   return `${buttonBaseClassName} text-surface-700 dark:text-surface-200 ${
-    hovered
-      ? 'bg-surface-200 dark:bg-surface-700'
-      : 'hover:bg-surface-200 dark:hover:bg-surface-700'
-  } active:bg-surface-300 dark:active:bg-surface-600`;
+    pressed
+      ? 'bg-surface-300 dark:bg-surface-600'
+      : hovered
+        ? 'bg-surface-200 dark:bg-surface-700'
+        : ''
+  }`;
 };
 
 const WindowsWindowControls = () => {
   const [isMaximized, setIsMaximized] = useState(false);
-  const [hoveredButton, setHoveredButton] = useState<CaptionButton | null>(null);
+  const [nativeHoveredButton, setNativeHoveredButton] = useState<CaptionButton | null>(null);
+  const [pointerHoveredButton, setPointerHoveredButton] = useState<CaptionButton | null>(null);
+  const [pressedButton, setPressedButton] = useState<CaptionButton | null>(null);
+  const hoveredButton = nativeHoveredButton ?? pointerHoveredButton;
   const isFullscreen = useWindowFullscreen();
 
   useEffect(() => {
@@ -133,10 +150,27 @@ const WindowsWindowControls = () => {
 
   useEffect(() => {
     const unlistenPromise = listen<CaptionButton | null>('caption-button-hover', (event) => {
-      setHoveredButton(event.payload);
+      setNativeHoveredButton(event.payload);
     });
 
     return () => {
+      void unlistenPromise.then((unlisten) => unlisten());
+    };
+  }, []);
+
+  useEffect(() => {
+    // the webview can keep its hover/active state when a caption button hides
+    // or minimizes the window before it receives the matching pointer leave
+    const clearInteraction = () => {
+      setNativeHoveredButton(null);
+      setPointerHoveredButton(null);
+      setPressedButton(null);
+    };
+    const unlistenPromise = getCurrentWindow().onFocusChanged(clearInteraction);
+    window.addEventListener('blur', clearInteraction);
+
+    return () => {
+      window.removeEventListener('blur', clearInteraction);
       void unlistenPromise.then((unlisten) => unlisten());
     };
   }, []);
@@ -198,6 +232,19 @@ const WindowsWindowControls = () => {
       });
   };
 
+  const getInteractionHandlers = (button: CaptionButton) => ({
+    onPointerEnter: () => setPointerHoveredButton(button),
+    onPointerLeave: () => {
+      setPointerHoveredButton((current) => (current === button ? null : current));
+      setPressedButton((current) => (current === button ? null : current));
+    },
+    onPointerDown: (event: ReactPointerEvent<HTMLButtonElement>) => {
+      if (event.button === 0) setPressedButton(button);
+    },
+    onPointerUp: () => setPressedButton((current) => (current === button ? null : current)),
+    onPointerCancel: () => setPressedButton((current) => (current === button ? null : current)),
+  });
+
   return (
     <div className="app-window-controls fixed top-0 right-0 z-80 flex h-(--app-header-height)">
       <button
@@ -205,7 +252,12 @@ const WindowsWindowControls = () => {
         aria-label="Minimize"
         data-hovered={hoveredButton === 'minimize' ? 'true' : undefined}
         onClick={handleMinimize}
-        className={getCaptionButtonClassName('default', hoveredButton === 'minimize')}
+        {...getInteractionHandlers('minimize')}
+        className={getCaptionButtonClassName(
+          'default',
+          hoveredButton === 'minimize',
+          pressedButton === 'minimize',
+        )}
       >
         <MinimizeGlyph />
       </button>
@@ -214,7 +266,12 @@ const WindowsWindowControls = () => {
         aria-label={isMaximized ? 'Restore' : 'Maximize'}
         data-hovered={hoveredButton === 'maximize' ? 'true' : undefined}
         onClick={handleToggleMaximize}
-        className={getCaptionButtonClassName('default', hoveredButton === 'maximize')}
+        {...getInteractionHandlers('maximize')}
+        className={getCaptionButtonClassName(
+          'default',
+          hoveredButton === 'maximize',
+          pressedButton === 'maximize',
+        )}
       >
         {isMaximized ? <RestoreGlyph /> : <MaximizeGlyph />}
       </button>
@@ -223,7 +280,12 @@ const WindowsWindowControls = () => {
         aria-label="Close"
         data-hovered={hoveredButton === 'close' ? 'true' : undefined}
         onClick={handleClose}
-        className={getCaptionButtonClassName('close', hoveredButton === 'close')}
+        {...getInteractionHandlers('close')}
+        className={getCaptionButtonClassName(
+          'close',
+          hoveredButton === 'close',
+          pressedButton === 'close',
+        )}
       >
         <CloseGlyph />
       </button>

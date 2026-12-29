@@ -1,0 +1,23 @@
+/* hover feedback eases in slightly, but vanishes almost immediately when the
+   pointer leaves: sweeping quickly across adjacent controls otherwise leaves
+   several of them mid-fade and reads as ghost hovers */
+@media (prefers-reduced-motion: no-preference) {
+  .transition-colors:not([class*="duration-"]) {
+    transition-duration: 30ms;
+  }
+
+  .transition-colors:not([class*="duration-"]):hover {
+    transition-duration: 110ms;
+  }
+
+  .app-window-controls button {
+    transition:
+      background-color 30ms ease-out,
+      color 30ms ease-out;
+  }
+
+  .app-window-controls button:hover,
+  .app-window-controls button[data-hovered="true"] {
+    transition-duration: 110ms;
+  }
+}

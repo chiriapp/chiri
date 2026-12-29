@@ -14,18 +14,6 @@ body:has(.app-window-controls) *[data-tauri-drag-region] {
   app-region: none;
 }
 
-/* prevent ghost hover effects */
-.app-window-controls button {
-  transition:
-    background-color 30ms ease-out,
-    color 30ms ease-out;
-}
-
-.app-window-controls button:hover,
-.app-window-controls button[data-hovered="true"] {
-  transition-duration: 110ms;
-}
-
 .app-shell {
   --app-header-divider: var(--color-surface-300);
   --app-traffic-light-offset: 0px;

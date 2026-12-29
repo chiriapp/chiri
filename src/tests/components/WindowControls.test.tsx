@@ -10,6 +10,7 @@ let mockPlatform = 'windows';
 let mockMaximized = false;
 let mockFullscreen = false;
 let resizeListeners: Array<() => void> = [];
+let focusListeners: Array<(event: { payload: boolean }) => void> = [];
 let eventListeners = new Map<string, (event: { payload: unknown }) => void>();
 
 const mockWindow = {
@@ -22,6 +23,12 @@ const mockWindow = {
     resizeListeners.push(listener);
     return () => {
       resizeListeners = resizeListeners.filter((entry) => entry !== listener);
+    };
+  }),
+  onFocusChanged: vi.fn(async (listener: (event: { payload: boolean }) => void) => {
+    focusListeners.push(listener);
+    return () => {
+      focusListeners = focusListeners.filter((entry) => entry !== listener);
     };
   }),
 };
@@ -78,6 +85,7 @@ describe('WindowControls', () => {
     mockMaximized = false;
     mockFullscreen = false;
     resizeListeners = [];
+    focusListeners = [];
     eventListeners = new Map();
     mockSettings.windowDecorationStyle = 'integrated';
     vi.clearAllMocks();
@@ -152,6 +160,44 @@ describe('WindowControls', () => {
     });
 
     expect(getButton('Maximize')?.classList.contains('bg-surface-200')).toBe(false);
+  });
+
+  it('highlights caption buttons from pointer interaction', async () => {
+    await renderControls();
+    const minimize = getButton('Minimize');
+
+    await act(async () => {
+      minimize?.dispatchEvent(new MouseEvent('pointerover', { bubbles: true }));
+    });
+    expect(minimize?.classList.contains('bg-surface-200')).toBe(true);
+
+    await act(async () => {
+      minimize?.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, button: 0 }));
+    });
+    expect(minimize?.classList.contains('bg-surface-300')).toBe(true);
+
+    await act(async () => {
+      minimize?.dispatchEvent(new MouseEvent('pointerout', { bubbles: true }));
+    });
+    expect(minimize?.classList.contains('bg-surface-300')).toBe(false);
+    expect(minimize?.classList.contains('bg-surface-200')).toBe(false);
+  });
+
+  it('clears hover and pressed styles when the window loses focus', async () => {
+    await renderControls();
+    const minimize = getButton('Minimize');
+
+    await act(async () => {
+      minimize?.dispatchEvent(new MouseEvent('pointerover', { bubbles: true }));
+      minimize?.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, button: 0 }));
+    });
+    expect(minimize?.classList.contains('bg-surface-300')).toBe(true);
+
+    await act(async () => {
+      for (const listener of focusListeners) listener({ payload: false });
+    });
+    expect(minimize?.classList.contains('bg-surface-300')).toBe(false);
+    expect(minimize?.classList.contains('bg-surface-200')).toBe(false);
   });
 
   it('opens the window system menu on right-clicking a titlebar drag region', async () => {
