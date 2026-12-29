@@ -18,7 +18,6 @@ import {
   deleteTask,
   getAllTasks,
   getChildTasks,
-  getFilteredTasks,
   getSortedTasks,
   getTaskById,
   permanentlyDeleteTask,
@@ -29,31 +28,11 @@ import {
   updateTasks,
 } from '$lib/store/tasks';
 import { buildStatusUpdates, getTaskStatusAfterCompletionToggle } from '$lib/task/status';
-import type { DataStore } from '$types/store/state';
 import type { FlattenedTask } from '$types/store/tasks';
 import type { TaskCreationOptions } from '$types/task/creation';
 import type { Task } from '$types/task/model';
 
 const dateTime = (date: Date | undefined) => date?.getTime();
-
-const selectFilteredTaskDependencies = (data: DataStore) =>
-  [
-    data.tasks,
-    data.filters,
-    data.ui.activeView,
-    data.ui.activeAccountId,
-    data.ui.activeCalendarId,
-    data.ui.activeTagId,
-    data.ui.activeFilterId,
-    data.ui.searchQuery,
-    data.ui.showCompletedTasks,
-    data.ui.showUnstartedTasks,
-  ] as const;
-
-const equalDependencies = (
-  previous: ReturnType<typeof selectFilteredTaskDependencies>,
-  next: ReturnType<typeof selectFilteredTaskDependencies>,
-) => previous.every((value, index) => Object.is(value, next[index]));
 
 const hasReorderPersistenceChange = (before: Task | undefined, after: Task) => {
   if (!before) return false;
@@ -98,27 +77,6 @@ export const useTasks = () => {
     queryFn: () => getAllTasks(),
     initialData: getAllTasks,
     staleTime: Infinity, // Data is managed by our data layer
-  });
-};
-
-/**
- * hook to get filtered tasks based on current UI state
- */
-export const useFilteredTasks = () => {
-  const queryClient = useQueryClient();
-
-  useEffect(() => {
-    return dataStore.subscribe(
-      () => queryClient.invalidateQueries({ queryKey: queryKeys.filteredTasks }),
-      selectFilteredTaskDependencies,
-      equalDependencies,
-    );
-  }, [queryClient]);
-
-  return useQuery({
-    queryKey: queryKeys.filteredTasks,
-    queryFn: () => getFilteredTasks(),
-    staleTime: Infinity,
   });
 };
 
@@ -216,7 +174,6 @@ export const useBatchUpdateTasks = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.tasks.all });
-      queryClient.invalidateQueries({ queryKey: queryKeys.filteredTasks });
       queryClient.invalidateQueries({ queryKey: queryKeys.taskHistory.all });
     },
   });
@@ -267,7 +224,6 @@ export const useRestoreTask = () => {
     },
     onSuccess: (task) => {
       queryClient.invalidateQueries({ queryKey: queryKeys.tasks.all });
-      queryClient.invalidateQueries({ queryKey: queryKeys.filteredTasks });
       if (task?.uid) {
         queryClient.invalidateQueries({ queryKey: queryKeys.taskHistory.byTask(task.uid) });
       }
@@ -289,7 +245,6 @@ export const usePermanentDeleteTask = () => {
     },
     onSuccess: (task) => {
       queryClient.invalidateQueries({ queryKey: queryKeys.tasks.all });
-      queryClient.invalidateQueries({ queryKey: queryKeys.filteredTasks });
       if (task?.parentUid) {
         queryClient.invalidateQueries({ queryKey: queryKeys.taskHistory.byTask(task.parentUid) });
       }
@@ -355,7 +310,6 @@ export const useReorderTasks = () => {
       };
 
       queryClient.setQueryData<Task[]>(queryKeys.tasks.all, reorderCachedTasks);
-      queryClient.setQueryData<Task[]>(queryKeys.filteredTasks, reorderCachedTasks);
     },
     mutationFn: async ({
       activeId,

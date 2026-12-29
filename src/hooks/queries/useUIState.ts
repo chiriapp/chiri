@@ -240,7 +240,6 @@ export const useSetActiveCalendar = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.uiState.all });
-      queryClient.invalidateQueries({ queryKey: queryKeys.filteredTasks });
     },
   });
 };
@@ -258,7 +257,6 @@ export const useSetActiveTag = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.uiState.all });
-      queryClient.invalidateQueries({ queryKey: queryKeys.filteredTasks });
     },
   });
 };
@@ -276,7 +274,6 @@ export const useSetActiveFilter = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.uiState.all });
-      queryClient.invalidateQueries({ queryKey: queryKeys.filteredTasks });
     },
   });
 };
@@ -294,7 +291,6 @@ export const useSetAllTasksView = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.uiState.all });
-      queryClient.invalidateQueries({ queryKey: queryKeys.filteredTasks });
     },
   });
 };
@@ -312,7 +308,6 @@ export const useSetRecentlyDeletedView = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.uiState.all });
-      queryClient.invalidateQueries({ queryKey: queryKeys.filteredTasks });
     },
   });
 };
@@ -487,7 +482,6 @@ export const useSetShowCompletedTasks = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.uiState.all });
-      queryClient.invalidateQueries({ queryKey: queryKeys.filteredTasks });
     },
   });
 };
@@ -522,7 +516,6 @@ export const useSetShowUnstartedTasks = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.uiState.all });
-      queryClient.invalidateQueries({ queryKey: queryKeys.filteredTasks });
     },
   });
 };

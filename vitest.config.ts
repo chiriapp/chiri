@@ -69,6 +69,7 @@ export default defineConfig({
             'src/tests/hooks/system/useFileDrop.test.ts',
             'src/tests/hooks/system/useTray.test.ts',
             'src/tests/hooks/ui/useContextMenu.test.ts',
+            'src/tests/hooks/queries/useVisibleTaskGroups.test.tsx',
             'src/tests/hooks/ui/useTaskListSelection.test.tsx',
             'src/tests/hooks/ui/useTaskBatchActions.test.tsx',
             'src/tests/hooks/useSidebarModals.test.tsx',

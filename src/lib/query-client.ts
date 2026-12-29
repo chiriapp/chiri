@@ -56,7 +56,6 @@ export const queryKeys = {
     byConfig: (providerConfigKey: string) =>
       ['push-provider-availability', providerConfigKey] as const,
   },
-  filteredTasks: ['filteredTasks'] as const,
   taskHistory: {
     all: ['taskHistory'] as const,
     byTask: (taskUid: string) => ['taskHistory', taskUid] as const,

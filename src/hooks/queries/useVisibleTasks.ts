@@ -1,12 +1,12 @@
-import { useMemo } from 'react';
+import { useCallback, useMemo, useRef, useSyncExternalStore } from 'react';
 import { DEFAULT_SORT_CONFIG, DEFAULT_TASK_GROUP_CONFIG } from '$constants';
-import { useFilteredTasks } from '$hooks/queries/useTasks';
 import { useUIState } from '$hooks/queries/useUIState';
 import { dataStore } from '$lib/store';
+import { getFilteredTasks } from '$lib/store/tasks';
 import { getEffectiveTaskGroupConfig, groupTasks, type TaskGroup } from '$lib/task/grouping';
 import { sortTasks } from '$lib/task/sorting';
 import type { SortConfig, TaskGroupConfig } from '$types/sort';
-import type { UIState } from '$types/store/state';
+import type { DataStore, UIState } from '$types/store/state';
 import type { FlattenedTask } from '$types/store/tasks';
 import type { Task } from '$types/task/model';
 import { flattenTasks } from '$utils/sortable';
@@ -91,6 +91,45 @@ export const getVisibleTasks = (options: VisibleTasksOptions) => {
   return getVisibleTaskGroups(options).flatMap((group) => group.tasks);
 };
 
+const selectFilteredTaskDependencies = (data: DataStore) =>
+  [
+    data.tasks,
+    data.filters,
+    data.ui.activeView,
+    data.ui.activeAccountId,
+    data.ui.activeCalendarId,
+    data.ui.activeTagId,
+    data.ui.activeFilterId,
+    data.ui.searchQuery,
+    data.ui.showCompletedTasks,
+    data.ui.showUnstartedTasks,
+  ] as const;
+
+type FilteredTaskDependencies = ReturnType<typeof selectFilteredTaskDependencies>;
+
+const equalFilteredTaskDependencies = (
+  previous: FilteredTaskDependencies,
+  next: FilteredTaskDependencies,
+) => previous.every((value, index) => Object.is(value, next[index]));
+
+const subscribeToDataStore = (listener: () => void) => dataStore.subscribe(listener);
+
+const useFilteredTasks = () => {
+  const cacheRef = useRef<{ dependencies: FilteredTaskDependencies; tasks: Task[] } | null>(null);
+  const getSnapshot = useCallback(() => {
+    const dependencies = selectFilteredTaskDependencies(dataStore.load());
+    const cached = cacheRef.current;
+    if (cached && equalFilteredTaskDependencies(cached.dependencies, dependencies)) {
+      return cached.tasks;
+    }
+    const tasks = getFilteredTasks();
+    cacheRef.current = { dependencies, tasks };
+    return tasks;
+  }, []);
+
+  return useSyncExternalStore(subscribeToDataStore, getSnapshot, getSnapshot);
+};
+
 const getCalendarNames = () => {
   const calendarNames = new Map<string, string>();
   for (const account of dataStore.load().accounts) {
@@ -103,7 +142,7 @@ const getCalendarNames = () => {
 
 export const useVisibleTaskGroups = () => {
   const { data: uiState } = useUIState();
-  const { data: filteredTasks = [] } = useFilteredTasks();
+  const filteredTasks = useFilteredTasks();
 
   const sortConfig = uiState?.sortConfig ?? DEFAULT_SORT_CONFIG;
   const taskGroupConfig = uiState?.taskGroupConfig ?? DEFAULT_TASK_GROUP_CONFIG;
