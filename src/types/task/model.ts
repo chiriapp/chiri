@@ -4,6 +4,7 @@ export type Status = 'needs-action' | 'in-process' | 'completed' | 'cancelled';
 
 export interface Reminder {
   id: string;
+  description?: string; // message from an imported DISPLAY alarm
   trigger: Date; // absolute date/time when the reminder fires (resolved from relative if needed)
   relativeOffset?: number; // milliseconds; if set, this was a relative trigger and should round-trip as one
   relatedTo?: 'start' | 'end'; // which date the offset is relative to (RELATED=START/END)
